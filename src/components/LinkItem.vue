@@ -101,17 +101,27 @@
           :class="dropdownOnLeft ? 'right-0' : 'left-0'"
         >
           <div class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-lg dark:shadow-xl dark:shadow-black/30 py-1 min-w-[180px] max-w-[300px]">
-            <a
-              v-for="(subLink, index) in link.sub_links"
-              :key="index"
-              :href="subLink.sub_url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="block px-3 py-2 text-sm text-gray-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-700 hover:text-blue-600 dark:hover:text-violet-400 transition-colors truncate"
-              :title="subLink.sub_title"
-            >
-              {{ subLink.sub_title || t('collection.unnamedSubLink') }}
-            </a>
+            <template v-for="(subLink, index) in link.sub_links" :key="index">
+              <a
+                v-if="subLink.sub_url?.trim()"
+                :href="subLink.sub_url.trim()"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block px-3 py-2 text-sm text-gray-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-700 hover:text-blue-600 dark:hover:text-violet-400 transition-colors truncate"
+                :title="subLink.sub_title"
+              >
+                {{ subLink.sub_title || t('collection.unnamedSubLink') }}
+              </a>
+              <span
+                v-else
+                role="link"
+                aria-disabled="true"
+                class="block px-3 py-2 text-sm text-gray-500 dark:text-slate-400 cursor-default truncate"
+                :title="subLink.sub_title"
+              >
+                {{ subLink.sub_title || t('collection.unnamedSubLink') }}
+              </span>
+            </template>
           </div>
         </div>
       </div>
