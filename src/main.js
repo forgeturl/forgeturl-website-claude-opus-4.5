@@ -1,4 +1,4 @@
-import { createApp } from 'vue'
+import { createApp, h, render } from 'vue'
 import { createPinia } from 'pinia'
 import { useAuthStore } from './stores/auth'
 import router from './router'
@@ -75,7 +75,31 @@ if (window.location.hostname === 'localhost') {
     // Keep the prerendered content in place while loading the first view.
     document.documentElement.lang = i18n.global.locale.value
     useAuthStore(pinia).init()
+
+    // An open tab can still reference a lazy chunk removed by a new release.
+    // Let Vue Router report the intended URL, including any selected page.
+    const failedImports = new WeakSet()
+    window.addEventListener('vite:preloadError', ({ payload }) => {
+        if (payload instanceof Error) failedImports.add(payload)
+    })
+    router.onError((error, to, from) => {
+        // A fresh document starts with an unnamed route. Never reload it again
+        // automatically, even if the server keeps returning an error.
+        if (from.name && to.name === 'MySpace' && failedImports.has(error)) {
+            window.location.assign(to.fullPath)
+            return
+        }
+        console.error(error)
+    })
     app.use(router)
-    router.isReady().then(() => app.mount('#app'))
+    router.isReady().then(() => app.mount('#app'), () => {
+        const root = document.getElementById('app')
+        if (root.hasChildNodes()) return // Keep the prerendered public page.
+        const { t } = i18n.global
+        render(h('main', { class: 'flex min-h-screen flex-col items-center justify-center gap-4' }, [
+            h('p', { role: 'alert' }, t('page.failedToLoadPage')),
+            h('button', { class: 'btn btn-primary', onClick: () => window.location.reload() }, t('page.retry'))
+        ]), root)
+    })
 }
 
