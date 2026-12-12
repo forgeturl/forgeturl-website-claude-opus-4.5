@@ -2,15 +2,16 @@
   <section class="demo" id="demo" ref="panel" :aria-label="t('home.samples')">
     <div class="demo-bar">
       <div class="boards" role="group" :aria-label="t('home.samples')">
-        <button v-for="board in boards" :key="board.name" type="button"
-          :aria-pressed="active === board.name" @click="changeBoard(board.name)">
+        <button v-for="(board, index) in boards" :key="board.name" type="button"
+          :aria-pressed="active === index" @click="changeBoard(index)">
+          <span v-if="active === index" class="board-marker" aria-hidden="true"></span>
           <component :is="board.icon" aria-hidden="true" /> {{ t('home.' + board.name) }}
         </button>
       </div>
       <BookmarkSearch ref="search" v-model="query" :placeholder="t('home.demoSearch')" />
       <ViewSwitch v-model="compact" />
     </div>
-    <div v-if="filtered.length" class="demo-grid" :class="{ compact }">
+    <div v-if="filtered.length" :key="boards[active].name" class="demo-grid" :class="{ compact }">
       <section v-for="{ name, items, color } in filtered" :key="name" class="demo-column" :class="color">
         <h3>
           <button type="button" :aria-expanded="!collapsed.has(name)" @click="toggle(name)">
@@ -41,7 +42,7 @@
 </template>
 
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUpdate, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ArrowUpRightIcon, BookOpenIcon, ChevronDownIcon, CodeBracketIcon, MagnifyingGlassIcon, Squares2X2Icon } from '@heroicons/vue/24/outline'
 import BookmarkSearch from './BookmarkSearch.vue'
@@ -54,7 +55,7 @@ const panel = ref(null)
 const search = ref(null)
 const query = ref('')
 const compact = ref(false)
-const active = ref('tools')
+const active = ref(0)
 const collapsed = ref(new Set())
 const boards = [
   { name: 'tools', icon: Squares2X2Icon, groups: {
@@ -75,7 +76,7 @@ const boards = [
 ]
 const filtered = computed(() => {
   const term = query.value.trim()
-  const { groups } = boards.find(board => board.name === active.value)
+  const { groups } = boards[active.value]
   return Object.entries(groups).map(([name, links], i) => {
     const tags = [t('home.' + name), name]
     const items = links.map(([title, path]) => ({ title, host: path.split('/')[0], url: 'https://' + path, tags }))
@@ -84,10 +85,56 @@ const filtered = computed(() => {
 })
 watch(query, () => collapsed.value.clear())
 
-function changeBoard(name) {
-  active.value = name
+// Release the temporary height before a new search, layout or board is rendered.
+let resize
+onBeforeUpdate(() => resize?.cancel())
+
+async function changeBoard(index) {
+  const direction = Math.sign(index - active.value)
+  const animate = direction && panel.value.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  // Measure the marker in flight so a second click can redirect it immediately.
+  const from = animate && panel.value.querySelector('.board-marker').getBoundingClientRect()
+  const height = animate && panel.value.getBoundingClientRect().height
+  active.value = index
   query.value = ''
   collapsed.value.clear()
+  if (!animate) return
+
+  await nextTick()
+  if (!panel.value || active.value !== index) return
+  const marker = panel.value.querySelector('.board-marker')
+  const to = marker.getBoundingClientRect()
+  const newHeight = panel.value.getBoundingClientRect().height
+  const spring = 'cubic-bezier(.2,.88,.28,1.14)'
+  marker.animate([
+    { transform: `translateX(${from.left - to.left}px) scaleX(${from.width / to.width})` },
+    { transform: 'none' }
+  ], { duration: 340, easing: spring })
+  marker.parentElement.querySelector('svg').animate([
+    { transform: 'scale(.8)' },
+    { transform: `translateY(-3px) rotate(${-14 * direction}deg) scale(1.16)`, offset: .38 },
+    { transform: 'none' }
+  ], { duration: 370, easing: 'ease-out' })
+
+  if (height !== newHeight) {
+    resize = panel.value.animate({ height: [height + 'px', newHeight + 'px'], overflow: ['clip', 'clip'] },
+      { duration: 320, easing: 'cubic-bezier(.25,.75,.25,1)' })
+  }
+  const columns = [...panel.value.querySelectorAll('.demo-column')]
+  const stacked = window.matchMedia('(max-width: 760px)').matches
+  if (direction < 0 && !stacked) columns.reverse()
+  columns.forEach((column, i) => {
+    const delay = i * 45
+    column.animate([
+      { opacity: .08, transform: `translate(${direction * (stacked ? 14 : 26)}px, 7px) scale(.975)` },
+      { opacity: 1, transform: 'none' }
+    ], { duration: 350, delay, fill: 'backwards', easing: spring })
+    column.querySelector('.folder').animate([
+      { transform: 'scale(.85)' },
+      { transform: `rotate(${-12 * direction}deg) scale(1.16)` },
+      { transform: 'none' }
+    ], { duration: 300, delay: delay + 55, easing: 'ease-out' })
+  })
 }
 function toggle(name) {
   if (collapsed.value.has(name)) collapsed.value.delete(name)
@@ -114,17 +161,27 @@ defineExpose({ explore })
 :global(.dark .demo) { box-shadow: 0 0 0 7px #ffffff09, 0 0 0 8px #ffffff10, 0 18px 50px #0003; }
 .demo-bar, .boards, .boards button, h3 button, .links a { display: flex; align-items: center; }
 .demo-bar { gap: 14px; padding: 20px 0; }
-.boards { gap: 6px; margin-right: auto; }
-.boards button { font-size: 14px; font-weight: 550; color: var(--muted); gap: 7px; padding: 10px 13px; border-radius: 9px; line-height: 1.3; }
-.boards button:hover { background: var(--hover); }
-.boards button[aria-pressed=true] { color: var(--accent); background: var(--tint); font-weight: 620; }
+.boards { gap: 6px; margin-right: auto; isolation: isolate; }
+.boards button { position: relative; font-size: 14px; font-weight: 550; color: var(--muted); gap: 7px; padding: 10px 13px; border-radius: 9px; line-height: 1.3; }
+.boards button[aria-pressed=true] { color: var(--accent); font-weight: 620; }
+.board-marker { position: absolute; inset: 0; border-radius: inherit; background: var(--tint); z-index: -1; transform-origin: left center; pointer-events: none; }
+.boards button:hover { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .demo * { transition-property: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .boards button:active svg { scale: .9; }
+  .boards button { transition: color .18s; }
+  .boards svg { transition: scale .13s; }
+  .fold { transition: transform .2s; }
+}
 .boards svg { width: 18px; flex: none; stroke-width: 1.8; }
 .bookmark-search { width: min(310px, 30%); background: var(--canvas); border-color: var(--line); border-radius: 10px; }
 .bookmark-search:focus-within { border-color: var(--accent); background: var(--panel); }
 .demo-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; align-items: start; }
 .demo-column { border: 1px solid var(--line); border-radius: 13px; background: var(--panel); padding: 0 17px; }
 h3 button { gap: 9px; width: 100%; font-weight: 620; font-size: 15px; min-height: 52px; letter-spacing: -.02em; }
-.folder { width: 21px; fill: #3676fc; }
+.folder { transform-origin: 50% 80%; width: 21px; fill: #3676fc; }
 .violet .folder { fill: #885bee; }
 .amber .folder { fill: #ef9a17; }
 h3 span { color: var(--muted); font-size: 12px; font-weight: 500; }
