@@ -1,10 +1,10 @@
 <template>
-  <Dialog v-if="showLogin" :open="true" class="fixed inset-0 z-50" @close="showLogin = false">
+  <Dialog v-if="loginTarget" :open="true" class="fixed inset-0 z-50" @close="loginTarget = ''">
     <div class="fixed inset-0 bg-slate-950/30 backdrop-blur-sm" aria-hidden="true"></div>
     <div class="fixed inset-0 overflow-y-auto">
       <div class="flex min-h-full items-center justify-center p-4">
         <DialogPanel id="login" class="sign-in">
-          <button type="button" class="icon-control absolute top-3 right-3" :aria-label="t('modal.close')" @click="showLogin = false"><XMarkIcon /></button>
+          <button type="button" class="icon-control absolute top-3 right-3" :aria-label="t('modal.close')" @click="loginTarget = ''"><XMarkIcon /></button>
           <img src="/favicon.svg" width="40" height="40" alt="" class="mx-auto">
           <DialogTitle as="h2">{{ t('auth.getStarted') }}</DialogTitle>
           <p>{{ t('auth.chooseLogin') }}</p>
@@ -13,9 +13,9 @@
           <p v-if="error" role="alert">{{ error }}</p>
           <small>
             {{ t('auth.termsAgreement') }}
-            <RouterLink @click="showLogin = false" :to="pageLink('/terms')">{{ t('auth.termsOfService') }}</RouterLink>
+            <RouterLink @click="loginTarget = ''" :to="pageLink('/terms')">{{ t('auth.termsOfService') }}</RouterLink>
             {{ t('auth.and') }}
-            <RouterLink @click="showLogin = false" :to="pageLink('/privacy')">{{ t('auth.privacyPolicy') }}</RouterLink>
+            <RouterLink @click="loginTarget = ''" :to="pageLink('/privacy')">{{ t('auth.privacyPolicy') }}</RouterLink>
           </small>
         </DialogPanel>
       </div>
@@ -38,7 +38,8 @@ import { Dialog, DialogPanel, DialogTitle } from '@headlessui/vue'
 import { XMarkIcon } from '@heroicons/vue/24/outline'
 import LoginProviders from './LoginProviders.vue'
 
-const showLogin = defineModel({ type: Boolean, required: true })
+// An empty target closes the dialog without changing the current URL or the next sign-in.
+const loginTarget = defineModel({ type: String, required: true })
 const { startAuth } = useAuth()
 const route = useRoute()
 const { t } = useI18n()
@@ -52,11 +53,12 @@ const handleLogin = async (provider) => {
   error.value = ''
 
   try {
-    if (route.query.redirect) sessionStorage.set(STORAGE_KEYS.LOGIN_REDIRECT, safeLoginRedirect(route.query.redirect))
+    const target = loginTarget.value || route.query.redirect
+    if (target) sessionStorage.set(STORAGE_KEYS.LOGIN_REDIRECT, safeLoginRedirect(target))
     await startAuth(provider)
   } catch (err) {
     console.error('Login error:', err)
-    showLogin.value = true
+    loginTarget.value ||= safeLoginRedirect(route.query.redirect)
     error.value = err.message || t('auth.loginFailed')
     loading.value = false
   }
@@ -82,7 +84,7 @@ onMounted(() => {
       return
     }
   } catch (err) {
-    showLogin.value = true
+    loginTarget.value ||= safeLoginRedirect(route.query.redirect)
     error.value = err.message || t('auth.loginFailed')
     return
   }
@@ -91,7 +93,7 @@ onMounted(() => {
     handleLogin('wechat')
     return
   }
-  if (!authStore.isLoggedIn && (route.hash === '#login' || route.query.redirect)) showLogin.value = true
+  if (!authStore.isLoggedIn && (route.hash === '#login' || route.query.redirect)) loginTarget.value ||= safeLoginRedirect(route.query.redirect)
 })
 </script>
 

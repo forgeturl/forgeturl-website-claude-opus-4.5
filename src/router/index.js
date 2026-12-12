@@ -93,7 +93,11 @@ const router = createRouter({
     scrollBehavior(to, from, saved) {
         if (saved) return saved
         if (to.hash === '#guides' || to.hash === '#demo') return { el: to.hash, top: 84 }
-        if ((to.path !== from.path || from.hash === '#guides') && !to.hash && !to.query.redirect) return { top: 0 }
+        if (to.hash === '#profile' && (to.path === '/' || to.path === '/zh/')) {
+            const animate = from.path === to.path && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            return { el: to.hash, top: 72, behavior: animate ? 'smooth' : 'instant' }
+        }
+        if ((to.path !== from.path || from.hash === '#guides' || from.hash === '#profile') && !to.hash && !to.query.redirect) return { top: 0 }
     },
     routes
 })

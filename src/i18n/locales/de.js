@@ -9,6 +9,17 @@ export default {
     backToHome: 'Start'
   },
   home: {
+    profile: {
+      teaser: 'Links teilen',
+      heading: 'Ein Link für alle deine Profile',
+      summary: 'Zeige Instagram, YouTube, GitHub und deine Website auf einer Seite. Über den Link oder QR-Code können alle sie ohne Anmeldung öffnen.',
+      privacy: 'Nur veröffentlichte Angaben sind sichtbar. Deine Lesezeichen bleiben privat.',
+      create: 'Profil erstellen',
+      manage: 'Profil verwalten',
+      example: 'Beispiel',
+      tryColor: 'Farbe testen',
+      colors: { blue: 'Himmelblau', violet: 'Violett', coral: 'Koralle', amber: 'Bernstein', slate: 'Graphit' }
+    },
     guides: 'Anleitungen',
     tools: 'Tools',
     daily: 'Alltag',

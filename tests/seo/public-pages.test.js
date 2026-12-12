@@ -39,6 +39,25 @@ test('both homepages contain indexable product content without running JavaScrip
   }
 })
 
+test('the homepage introduces public profiles with a local example and no development URLs', () => {
+  for (const [file, link, title, feature] of [
+    ['zh/index.html', '/zh/#profile', '一个链接，让朋友找到你', '个人主页'],
+    ['index.html', '/#profile', 'One link to all your profiles', 'public profile']
+  ]) {
+    const html = read(file)
+    assert.ok(html.includes(`href="${link}"`))
+    assert.match(html, /<section [^>]*id="profile"/)
+    assert.ok(html.includes(title))
+    assert.ok(html.includes('src="/profile-example.svg"'))
+    assert.doesNotMatch(html, /\/(node_modules|src)\/|href="\/@miko"/)
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1])
+    const app = schema['@graph'].find(item => item['@type'] === 'SoftwareApplication')
+    assert.ok(app.featureList.some(text => text.toLowerCase().includes(feature)))
+    assert.ok(app.description.includes(feature))
+  }
+  assert.match(read('profile-example.svg'), /<svg /)
+})
+
 test('every public document renders the same localized navigation and sign-in action before JS', () => {
   for (const path of PUBLIC_PAGES) {
     const html = read(path.slice(1) + (path.endsWith('/') ? 'index.html' : '.html'))

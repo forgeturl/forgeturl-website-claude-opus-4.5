@@ -60,6 +60,17 @@ export default {
     backToHome: 'Home'
   },
   home: {
+    profile: {
+      teaser: 'Share your social links',
+      heading: 'One link to all your profiles',
+      summary: 'Put Instagram, YouTube, GitHub and your website on one page. Share a link or QR code so anyone can visit without signing in.',
+      privacy: 'Only what you publish is visible. Your bookmarks stay private.',
+      create: 'Create my profile',
+      manage: 'Manage my profile',
+      example: 'Example',
+      tryColor: 'Try a color',
+      colors: { blue: 'Sky blue', violet: 'Iris', coral: 'Coral', amber: 'Amber', slate: 'Graphite' }
+    },
     guides: 'Guides',
     tools: 'Toolkit',
     daily: 'Everyday',

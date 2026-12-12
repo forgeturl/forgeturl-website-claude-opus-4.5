@@ -7,14 +7,14 @@ export const PUBLIC_PAGES = ['/', '/zh/', ...documents.flatMap(path => [path, '/
 export const homeContent = {
   en: {
     title: 'ForgetURL — Online Bookmark Manager & Link Organizer',
-    description: 'ForgetURL is a free, open-source bookmark manager. Import browser bookmarks, search by URL or tag, and share pages across devices. Try it without signing in.',
+    description: 'ForgetURL is a free, open-source bookmark manager. Import, search and share bookmarks, or create a public profile with one link to your social accounts.',
     heading: 'How to use ForgetURL',
     intro: 'ForgetURL is an open-source online bookmark manager. Give each project its own page and group related links into collections.',
     faqTitle: 'Questions about ForgetURL',
     sourceLabel: 'Explore the open-source project',
     sourceText: 'Read the source code, report an issue, or follow product updates on GitHub.',
     faq: [
-      ['What can I do with ForgetURL?', 'Create bookmark pages, group links into collections, add titles and tags, and drag links to reorder them. Search a page by bookmark title, URL, tags, or sub-links.'],
+      ['What can I do with ForgetURL?', 'Create bookmark pages, group links into collections, add titles and tags, and drag links to reorder them. Search by title, URL, tags or sub-links. You can also put your social accounts and website on a public profile at forgeturl.com/@username.'],
       ['How do I import browser bookmarks?', 'Export bookmarks from your browser as an HTML file. In ForgetURL, open Add Link, choose Import, select the file, and review the folders and links before saving. Nested folders are flattened into their parent.'],
       ['Can I share a bookmark collection?', 'Yes. Generate a sharing link for a page and choose the available sharing permission. Visitors can browse a valid shared page without signing in. Editing requires sign-in and an editable share. Treat sharing links as access links and send them only to the intended people.'],
       ['Can I access bookmarks on different devices?', 'Yes. Sign in to the same account in a browser on another device to access your saved pages and collections. No browser extension is required to use the website.'],
@@ -24,14 +24,14 @@ export const homeContent = {
   },
   'zh-CN': {
     title: 'ForgetURL — 在线书签管理工具，整理、搜索与分享链接',
-    description: 'ForgetURL 是免费的开源在线书签管理工具。导入浏览器 HTML 书签，按标题、网址或标签搜索，在手机和电脑上访问收藏。可创建只读或可编辑的分享页，首页无需登录即可试用。',
+    description: 'ForgetURL 是免费的开源在线书签管理工具。导入浏览器 HTML 书签，按标题、网址或标签搜索，跨设备访问和分享收藏。创建个人主页，用一个链接或二维码分享你的社交账号和个人网站。',
     heading: '使用指南',
     intro: 'ForgetURL 是开源的在线书签管理工具。一个项目建一页，相关链接放进同一个合集。',
     faqTitle: '常见问题',
     sourceLabel: '查看开源项目',
     sourceText: '在 GitHub 查看源码、提交问题，或关注产品更新。',
     faq: [
-      ['ForgetURL 可以用来做什么？', '你可以创建书签页、用合集整理链接、添加标题和标签，并拖拽调整顺序。页面内搜索支持书签标题、网址、标签和子链接。'],
+      ['ForgetURL 可以用来做什么？', '你可以创建书签页、用合集整理链接、添加标题和标签，并拖拽调整顺序。搜索支持标题、网址、标签和子链接。还可以创建个人主页，通过 forgeturl.com/@用户名 分享社交账号和个人网站。'],
       ['如何导入浏览器书签？', '先在浏览器中将书签导出为 HTML 文件。在 ForgetURL 打开“添加链接”，选择“导入”并选取文件，检查文件夹和链接预览后保存。嵌套文件夹会合并到上一级。'],
       ['可以把收藏分享给别人吗？', '可以。为页面生成分享链接，并选择可用的分享权限。访客无需登录即可浏览有效的分享页面；编辑需要登录，且分享本身必须允许编辑。请只把链接发给预期的接收者。'],
       ['可以跨设备使用吗？', '可以。在其他设备的浏览器中登录同一账号，即可访问已保存的页面和合集。使用网站无需安装浏览器扩展。'],
@@ -84,7 +84,7 @@ export function pageSeo(path, locale = 'en') {
         { '@type': 'ListItem', position: 2, name: guide.label, item: canonical }
       ] }
     ] : []),
-    ...(isHome ? [{ '@type': 'SoftwareApplication', '@id': `${SITE_URL}/#application`, name: 'ForgetURL', url: `${SITE_URL}/`, applicationCategory: 'ProductivityApplication', operatingSystem: 'Web browser', description, sameAs: ['https://github.com/forgeturl/forgeturl-server', 'https://github.com/forgeturl/forgeturl-website-claude-opus-4.5'], featureList: language === 'zh-CN' ? ['书签页与合集', '页面内搜索', 'HTML 书签导入', '书签页分享'] : ['Bookmark pages and collections', 'Link search', 'Browser bookmark HTML import', 'Page sharing'], inLanguage: ['en', 'zh-CN'] }] : [])
+    ...(isHome ? [{ '@type': 'SoftwareApplication', '@id': `${SITE_URL}/#application`, name: 'ForgetURL', url: `${SITE_URL}/`, applicationCategory: 'ProductivityApplication', operatingSystem: 'Web browser', description, sameAs: ['https://github.com/forgeturl/forgeturl-server', 'https://github.com/forgeturl/forgeturl-website-claude-opus-4.5'], featureList: language === 'zh-CN' ? ['书签页与合集', '页面内搜索', 'HTML 书签导入', '书签页分享', '个人主页与社交链接分享'] : ['Bookmark pages and collections', 'Link search', 'Browser bookmark HTML import', 'Page sharing', 'Public profiles with social links'], inLanguage: ['en', 'zh-CN'] }] : [])
   ] : []
   return { title, description, canonical, language, alternates, graph, robots: indexable ? 'index, follow, max-image-preview:large' : 'noindex, nofollow' }
 }

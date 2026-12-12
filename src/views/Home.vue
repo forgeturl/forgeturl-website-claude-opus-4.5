@@ -1,10 +1,14 @@
 <template>
   <div class="home">
-    <SiteHeader v-model:show-login="showLogin" />
+    <SiteHeader v-model:login-target="loginTarget" />
     <main>
       <div class="hero">
         <div class="intro">
           <BookmarkOrbit />
+          <RouterLink class="profile-teaser" :to="{ path: route.path, query: route.query, hash: '#profile' }">
+            <AtSymbolIcon aria-hidden="true" />{{ t('pageTitles.profile') }}
+            <span>{{ t('home.profile.teaser') }}</span><ChevronRightIcon aria-hidden="true" />
+          </RouterLink>
           <h1>
             <span class="sr-only">{{ t('home.productType') }} </span>
             <span class="lead">{{ t('home.heading') }}</span>
@@ -15,12 +19,13 @@
           <p>{{ t('home.summary') }}</p>
           <div class="hero-actions">
             <RouterLink v-if="isLoggedIn" class="cta" to="/my">{{ t('home.goToMySpace') }} <ArrowRightIcon /></RouterLink>
-            <button v-else class="cta" @click="showLogin = true">{{ t('home.getStarted') }} <ArrowRightIcon /></button>
+            <button v-else class="cta" @click="loginTarget = '/my'">{{ t('home.getStarted') }} <ArrowRightIcon /></button>
             <button class="cta secondary" @click="demo.explore()"><CursorArrowRaysIcon /> {{ t('home.tryDemo') }}</button>
           </div>
         </div>
         <BookmarkDemo ref="demo" />
       </div>
+      <HomeProfile @create="loginTarget = '/profile'" />
       <HomeInformation />
     </main>
     <SiteFooter />
@@ -30,18 +35,21 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
-import { ArrowRightIcon, CursorArrowRaysIcon } from '@heroicons/vue/24/outline'
+import { ArrowRightIcon, AtSymbolIcon, ChevronRightIcon, CursorArrowRaysIcon } from '@heroicons/vue/24/outline'
 import SiteHeader from '@/components/SiteHeader.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
 import BookmarkDemo from '@/components/BookmarkDemo.vue'
 import BookmarkOrbit from '@/components/BookmarkOrbit.vue'
+import HomeProfile from '@/components/HomeProfile.vue'
 import HomeInformation from '@/components/HomeInformation.vue'
 
 const { t } = useI18n()
 const authStore = useAuthStore()
 const isLoggedIn = computed(() => authStore.isLoggedIn)
-const showLogin = ref(false)
+const route = useRoute()
+const loginTarget = ref('')
 const demo = ref(null)
 </script>
 
@@ -64,7 +72,21 @@ const demo = ref(null)
 .hero::before, .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .hero::before { background: radial-gradient(ellipse 63% 53% at 18% 61%, var(--wash), transparent), radial-gradient(ellipse 65% 50% at 87% 63%, var(--glow), transparent), linear-gradient(to bottom, transparent 0%,color-mix(in srgb,var(--wash) 40%,transparent) 58%,transparent 100%); }
 .hero::after { background-image: radial-gradient(circle, color-mix(in srgb, var(--blue) 16%, transparent) .95px, transparent 1.15px); background-size: 19px 19px; mask-image: linear-gradient(transparent 2%, #000 47%, transparent 95%); }
-.intro { position: relative; text-align: center; padding: 78px 16px 54px; }
+.intro { position: relative; text-align: center; padding: 35px 16px 54px; }
+.profile-teaser {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 33px; padding: 6px 10px 6px 12px;
+  background: color-mix(in srgb, var(--tint) 60%, var(--panel)); border-radius: 99px;
+  border: 1px solid color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent);
+  font-size: 13px; font-weight: 620; line-height: 1.2; margin-bottom: 21px;
+}
+.profile-teaser svg { width: 17px; flex: none; stroke-width: 2; }
+.profile-teaser span { border-left: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); margin-left: 4px; padding-left: 10px; font-weight: 510; }
+.profile-teaser svg:last-child { width: 14px; }
+.profile-teaser:hover { background: var(--tint); }
+@media (prefers-reduced-motion: no-preference) {
+  .profile-teaser svg:last-child { transition: transform .18s; }
+  .profile-teaser:hover svg:last-child { transform: translateX(3px); }
+}
 h1 { font-weight: 700; font-size: clamp(42px, 4.8vw, 70px); line-height: 1.12; letter-spacing: -.05em; text-wrap: balance; }
 em { position: relative; display: inline-block; color: var(--blue); font-style: normal; margin-left: .21em; }
 em svg { position: absolute; fill: currentColor; width: 98%; height: .21em; bottom: -.17em; left: 2%; opacity: .43; }
@@ -76,12 +98,14 @@ em svg { position: absolute; fill: currentColor; width: 98%; height: .21em; bott
   h1:not(:lang(en), :lang(zh)) { font-size: clamp(33px, 3.65vw,56px); max-width: 68%; margin-inline: auto; }
 }
 @media (max-width: 1050px) {
-  .intro { padding: 62px 14px 46px; }
+  .intro { padding: 26px 14px 46px; }
   .intro p { max-width: 60%; font-size: 17px; }
 }
 @media (max-width: 760px) {
   .hero { padding-bottom: 40px; }
-  .intro { padding: 52px 15px 38px; }
+  .intro { padding: 23px 15px 38px; }
+  .profile-teaser { min-height: 31px; font-size: 12px; margin-bottom: 16px; padding: 5px 8px; gap: 4px; }
+  .profile-teaser span { margin-left: 2px; padding-left: 6px; }
   h1 { font-size: clamp(32px, 7vw, 46px); }
   .lead, em { display: block; width: fit-content; margin-inline: auto; }
   :lang(zh) h1, :lang(ja) h1 { font-size: clamp(36px, 9.6vw, 49px); line-height: 1.22; }
@@ -92,10 +116,12 @@ em svg { position: absolute; fill: currentColor; width: 98%; height: .21em; bott
   .cta { min-height: 44px; padding: 0 16px; font-size: 14px; gap: 7px; }
 }
 @media (max-width: 490px) {
+  .profile-teaser:not(:lang(zh)) span { display: none; }
   .cta { max-width: calc(50% - 6px); padding-inline: 13px; line-height: 1.2; }
   .cta svg { flex: none; width: 16px; }
 }
 @media (max-width: 370px) {
+  .profile-teaser span { display: none; }
   .cta { padding-inline: 9px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .cta { transition: none; transform: none; } }

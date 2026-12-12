@@ -9,6 +9,17 @@ export default {
     backToHome: '首頁'
   },
   home: {
+    profile: {
+      teaser: '分享社群帳號',
+      heading: '一個連結，讓朋友找到你',
+      summary: '把微信、小紅書、GitHub 和個人網站放在同一頁。分享專屬連結或 QR 碼，朋友無需登入就能查看。',
+      privacy: '個人主頁不會公開你的私人書籤。',
+      create: '建立我的主頁',
+      manage: '管理我的主頁',
+      example: '範例',
+      tryColor: '試試主題色',
+      colors: { blue: '晴空藍', violet: '鳶尾紫', coral: '珊瑚粉', amber: '琥珀橘', slate: '石墨灰' }
+    },
     guides: '使用指南',
     tools: '常用工具',
     daily: '日常生活',

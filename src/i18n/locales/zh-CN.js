@@ -60,6 +60,17 @@ export default {
     backToHome: '首页'
   },
   home: {
+    profile: {
+      teaser: '分享社交账号',
+      heading: '一个链接，让朋友找到你',
+      summary: '把微信、小红书、GitHub 和个人网站放在同一页。分享专属链接或二维码，朋友无需登录就能查看。',
+      privacy: '个人主页不会公开你的私人书签。',
+      create: '创建我的主页',
+      manage: '管理我的主页',
+      example: '示例',
+      tryColor: '试试主题色',
+      colors: { blue: '晴空蓝', violet: '鸢尾紫', coral: '珊瑚粉', amber: '琥珀橙', slate: '石墨灰' }
+    },
     guides: '使用指南',
     tools: '常用工具',
     daily: '日常生活',

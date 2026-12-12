@@ -9,6 +9,17 @@ export default {
     backToHome: 'Inicio'
   },
   home: {
+    profile: {
+      teaser: 'Comparte tus enlaces',
+      heading: 'Un enlace para todas tus redes',
+      summary: 'Reúne Instagram, YouTube, GitHub y tu sitio web en una página. Comparte el enlace o el código QR para que cualquiera pueda verla sin iniciar sesión.',
+      privacy: 'Solo se muestra lo que publicas. Tus marcadores siguen siendo privados.',
+      create: 'Crear mi perfil',
+      manage: 'Gestionar mi perfil',
+      example: 'Ejemplo',
+      tryColor: 'Prueba un color',
+      colors: { blue: 'Azul cielo', violet: 'Violeta', coral: 'Coral', amber: 'Ámbar', slate: 'Grafito' }
+    },
     guides: 'Guías',
     tools: 'Herramientas',
     daily: 'Día a día',

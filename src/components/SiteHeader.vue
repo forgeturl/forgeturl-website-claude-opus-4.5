@@ -22,7 +22,7 @@
         <LanguageSwitcher class="header-language" />
         <ThemeButton />
         <RouterLink v-if="auth.isLoggedIn" class="nav-login" to="/my">{{ t('home.mySpace') }}</RouterLink>
-        <button v-else type="button" class="nav-login" @click="showLogin = true">{{ t('home.signIn') }}</button>
+        <button v-else type="button" class="nav-login" @click="loginTarget = '/my'">{{ t('home.signIn') }}</button>
         <Popover class="relative lg:hidden">
           <PopoverButton as="template"><button type="button" class="icon-control" :aria-label="t('home.menu')"><Bars3Icon /></button></PopoverButton>
           <PopoverPanel v-slot="{ close }"><div class="site-popover">
@@ -38,7 +38,7 @@
       </div>
     </div>
   </header>
-  <SiteLoginDialog v-model="showLogin" />
+  <SiteLoginDialog v-model="loginTarget" />
 </template>
 
 <script setup>
@@ -54,7 +54,7 @@ import BrandLogo from './BrandLogo.vue'
 import ThemeButton from './ThemeButton.vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
 
-const showLogin = defineModel('showLogin', { type: Boolean, default: false })
+const loginTarget = defineModel('loginTarget', { type: String, default: '' })
 const auth = useAuthStore()
 const route = useRoute()
 const { homeLink, pageLink } = useLocale()

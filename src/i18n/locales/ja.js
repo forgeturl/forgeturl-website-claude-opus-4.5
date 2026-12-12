@@ -9,6 +9,17 @@ export default {
     backToHome: 'ホーム'
   },
   home: {
+    profile: {
+      teaser: 'SNSをまとめて共有',
+      heading: 'ひとつのリンクで、あなたとつながる',
+      summary: 'Instagram、YouTube、GitHub、個人サイトを1ページにまとめて、リンクやQRコードで共有。見る人はログイン不要です。',
+      privacy: '公開した情報だけが表示され、個人のブックマークは非公開のままです。',
+      create: 'プロフィールを作成',
+      manage: 'プロフィールを管理',
+      example: 'サンプル',
+      tryColor: 'テーマカラーを試す',
+      colors: { blue: 'ブルー', violet: 'パープル', coral: 'コーラル', amber: 'アンバー', slate: 'グレー' }
+    },
     guides: '使い方',
     tools: 'ツール',
     daily: '日常',
