@@ -331,6 +331,7 @@ export default {
     daysAgo: '{n} day ago | {n} days ago'
   },
   pageTitles: {
+    profile: 'Public profile',
     home: 'ForgetURL - Save links, free your mind',
     mySpace: 'My Space',
     signingIn: 'Signing In...',

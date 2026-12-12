@@ -297,6 +297,7 @@ export default {
     daysAgo: 'Il y a {n} jour | Il y a {n} jours'
   },
   pageTitles: {
+    profile: 'Profil public',
     home: 'ForgetURL - Enregistrez vos liens, libérez votre esprit',
     mySpace: 'Mon espace',
     signingIn: 'Connexion...',

@@ -1,5 +1,8 @@
 /en / 301
 /en/ / 301
+/profile /app-shell 200
+/profile/ /app-shell 200
+/@* /app-shell 200
 /my /app-shell 200
 /my/ /app-shell 200
 /page/* /app-shell 200

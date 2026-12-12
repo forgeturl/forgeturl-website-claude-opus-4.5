@@ -33,6 +33,18 @@ const routes = [
         meta: { titleKey: 'pageTitles.home' }
     },
     {
+        path: '/profile',
+        name: 'EditProfile',
+        component: () => import('@/views/EditProfile.vue'),
+        meta: { requiresAuth: true, titleKey: 'pageTitles.profile' }
+    },
+    {
+        path: '/@:handle',
+        name: 'PublicProfile',
+        component: () => import('@/views/PublicProfile.vue'),
+        meta: { titleKey: 'pageTitles.profile' }
+    },
+    {
         path: '/my',
         name: 'MySpace',
         component: () => import('@/views/MySpace.vue'),

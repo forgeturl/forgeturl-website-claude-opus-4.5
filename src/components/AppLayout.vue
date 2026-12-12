@@ -49,6 +49,10 @@
       </nav>
 
       <div class="account">
+        <RouterLink to="/profile" class="profile-entry" :title="t('pageTitles.profile')">
+          <AtSymbolIcon class="size-5" />
+          <span>{{ t('pageTitles.profile') }}</span>
+        </RouterLink>
         <div class="preferences">
           <LanguageSwitcher />
           <ThemeButton />
@@ -75,7 +79,7 @@ import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/vue'
 import {
-  ArrowLeftStartOnRectangleIcon, Bars3Icon, ChevronDoubleLeftIcon, ChevronDoubleRightIcon,
+  ArrowLeftStartOnRectangleIcon, AtSymbolIcon, Bars3Icon, ChevronDoubleLeftIcon, ChevronDoubleRightIcon,
   ChevronUpDownIcon, DocumentTextIcon, PlusIcon, TrashIcon, UsersIcon, XMarkIcon,
 } from '@heroicons/vue/24/outline'
 import BrandLogo from './BrandLogo.vue'
@@ -138,6 +142,9 @@ nav { flex: 1; min-height: 0; overflow-y: auto; }
 .remove svg { width: 16px; height: 16px; }
 .remove:hover { color: #d84040; background: #e1525210; }
 @media (hover: hover) { .page-row:not(:hover):not(:focus-within) .remove { opacity: 0; } }
+.profile-entry { display: flex; align-items: center; gap: 10px; padding: 9px 10px; margin-bottom: 4px; border-radius: 9px; font-weight: 550; font-size: 14px; }
+.profile-entry svg { color: var(--accent); }
+.profile-entry:hover { color: var(--accent); background: var(--tint); }
 .account { padding: 12px 0 max(16px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
 .preferences { padding: 0 4px; margin-bottom: 4px; }
 .profile { width: 100%; padding: 8px; border-radius: 10px; font-size: 14px; font-weight: 550; gap: 10px; }
@@ -148,8 +155,8 @@ nav { flex: 1; min-height: 0; overflow-y: auto; }
 @media (min-width: 768px) {
   .collapsed { --sidebar: 68px; }
   .collapsed aside { padding: 0 8px; }
-  .collapsed :is(.brand-logo,.sidebar-label span,.page-name svg,.page-name span,.remove,.profile .truncate,.profile svg) { display: none; }
-  .collapsed :is(.sidebar-top,.sidebar-label,.page-name,.page-row,.preferences) { justify-content: center; padding-inline: 0; }
+  .collapsed :is(.brand-logo,.sidebar-label span,.page-name svg,.page-name span,.remove,.profile .truncate,.profile svg,.profile-entry span) { display: none; }
+  .collapsed :is(.sidebar-top,.sidebar-label,.page-name,.page-row,.preferences,.profile-entry) { justify-content: center; padding-inline: 0; }
   .collapsed .page-name b { display: block; }
   .collapsed .preferences { flex-direction: column; gap: 6px; }
 }

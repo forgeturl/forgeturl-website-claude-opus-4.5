@@ -1,0 +1,90 @@
+.editor { min-height: 100vh; background: var(--canvas); font-size: 14px; }
+.tools { position: sticky; top: 0; z-index: 10; background: var(--panel); border-bottom: 1px solid var(--line); }
+.tools > div, .back, .heading, .live-bar, .live-bar a, .photo-row, .outline-btn, .palette, .link-heading, li, .link-button, .add, .empty-add, .preview-bar, .toast { display: flex; align-items: center; }
+.tools > div { max-width: 1132px; margin: auto; padding: 12px 24px; gap: 14px; }
+.back { margin-right: auto; gap: 7px; font-weight: 550; }
+.back:hover { color: var(--accent); }
+.back svg, .outline-btn svg, .preview-bar svg, .add svg, .empty-add svg, .privacy svg, .pencil { width: 18px; flex: none; }
+.preview-switch { display: none; }
+main { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(340px,1fr); max-width: 1060px; margin: auto; padding: 36px 24px 64px; gap: clamp(28px,5vw,75px); }
+.heading { gap: 13px; }
+h1 { font-size: 28px; font-weight: 700; letter-spacing: -.035em; }
+.heading span { font-size: 12px; line-height: 24px; border-radius: 16px; padding: 0 10px; color: var(--muted); background: var(--hover); }
+.heading .live, .live-bar a, .add { color: var(--accent); }
+.heading .live { background: var(--tint); }
+.intro { color: var(--muted); margin: 5px 0 22px; }
+.live-bar { gap: 14px; margin-top: -6px; }
+.live-bar a { min-width: 0; gap: 4px; font-weight: 600; overflow-wrap: anywhere; }
+.live-bar svg { width: 15px; flex: none; }
+.live-bar button { white-space: nowrap; }
+.hide { margin-left: auto; }
+.hide, .subtle { color: var(--muted); font-size: 13px; }
+.hide:hover, .subtle:hover { color: #e14444; }
+.block-panel { background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 18px; margin-top: 18px; padding: 22px 24px; }
+h2 { font-size: 17px; font-weight: 650; letter-spacing: -.02em; }
+h2 span { color: var(--muted); font-size: 13px; font-weight: 400; padding-left: 6px; }
+.photo-row { gap: 14px; margin-top: 16px; }
+.photo-row img, .photo-row span { width: 52px; height: 52px; border-radius: 50%; color: white; font-size: 22px; display: grid; place-items: center; font-weight: 600; }
+.outline-btn { border-radius: 9px; padding: 7px 11px; font-weight: 500; font-size: 13px; border: 1px solid var(--line); gap: 7px; }
+.outline-btn:hover { background: var(--canvas); }
+label { display: block; margin-top: 17px; font-weight: 550; }
+.input { display: block; width: 100%; margin-top: 7px; font-weight: 400; padding: 10px 12px; font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; outline: none; }
+textarea { resize: vertical; min-height: 72px; }
+.input:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--tint); }
+.address { display: flex; align-items: center; }
+.address span { flex: none; color: var(--muted); }
+.address input { flex: 1; min-width: 0; outline: none; background: transparent; }
+small, .counter { display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 5px; }
+.counter { float: right; }
+.palette { gap: 13px; margin-top: 20px; flex-wrap: wrap; }
+.palette b, .link-button b { font-weight: 550; overflow-wrap: anywhere; }
+.palette b { margin-right: 5px; }
+.palette button { width: 26px; height: 26px; border-radius: 100%; background: var(--swatch); padding: 5px; color: white; }
+.palette button[aria-pressed=true] { box-shadow: 0 0 0 3px var(--panel),0 0 0 4.5px var(--swatch); }
+.palette svg { stroke-width: 3; }
+.link-heading { justify-content: space-between; margin-bottom: 8px; }
+.add { gap: 5px; font-weight: 600; }
+.empty-add { width: 100%; background: var(--canvas); color: var(--accent); font-size: 14px; border: 1px dashed color-mix(in srgb,var(--accent) 34%,var(--line)); padding: 19px 4px; gap: 6px; justify-content: center; border-radius: 12px; margin-top: 14px; }
+.empty-add:hover { background: var(--tint); }
+li + li { border-top: 1px solid var(--line); }
+li { padding: 6px 0; }
+.link-button { flex: 1; min-width: 0; text-align: left; gap: 11px; padding: 6px 7px 6px 0; }
+.link-button small { margin-top: 0; }
+.link-button .service-icon { font-size: 17px; }
+.link-button:hover, .link-button:hover .pencil { color: var(--accent); }
+.pencil { color: var(--muted); }
+li button:disabled, .add:disabled { opacity: .3; cursor: default; }
+.privacy { color: var(--muted); font-size: 13px; display: flex; align-items: flex-start; gap: 7px; margin: 16px 4px; line-height: 1.6; }
+.privacy svg { margin-top: 1px; }
+aside { position: sticky; top: 102px; align-self: start; min-width: 0; }
+.preview-bar { margin: 4px 4px 16px; gap: 7px; font-weight: 550; }
+.preview-bar span { color: var(--muted); font-size: 12px; font-weight: 400; margin-left: auto; }
+.profile-surface { border-radius: 30px; min-height: min(580px,70dvh); max-height: calc(100dvh - 188px); overflow: auto; scrollbar-width: thin; border: 6px solid var(--panel); box-shadow: 0 0 0 1px var(--line),0 18px 38px #132b530c; }
+.toast { z-index: 30; position: fixed; bottom: max(22px,env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: max-content; max-width: 92vw; padding: 7px 9px 7px 18px; background: var(--ink); color: var(--panel); border-radius: 14px; box-shadow: 0 8px 30px #1113; gap: 10px; }
+.toast .icon-control { color: inherit; }
+.toast .icon-control:hover { color: var(--ink); }
+.toast.error { background: #ab3434; color: white; }
+@media (prefers-reduced-motion:no-preference) {
+  .link-list-move { transition: transform .22s ease; }
+  .link-list-enter-active { animation: add .25s ease-out; }
+  @keyframes add { from { opacity: 0; transform: translateY(-8px); } }
+}
+@media (max-width: 800px) {
+  .tools > div { padding: 10px 12px; gap: 5px; }
+  .preview-switch { display: inline-flex; }
+  .tools .btn { padding-inline: 10px; font-size: 13px; }
+  .back { gap: 3px; }
+  main { padding: 22px 14px 44px; max-width: 580px; display: block; }
+  main:not(.showing) aside, .showing .fields { display: none; }
+  aside { position: static; max-width: 410px; margin: auto; }
+  .profile-surface { max-height: none; }
+  .block-panel { padding: 18px 16px; border-radius: 15px; }
+  .input { font-size: 16px; }
+  textarea.input { min-height: 96px; }
+  .address span { font-size: 14px; }
+  h1 { font-size: 24px; }
+  .live-bar { gap: 8px; }
+  .palette { gap: 11px; }
+  .palette button { width: 24px; height: 24px; }
+  .link-button { gap: 8px; }
+}

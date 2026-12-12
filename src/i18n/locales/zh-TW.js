@@ -282,6 +282,7 @@ export default {
     daysAgo: '{n} 天前 | {n} 天前'
   },
   pageTitles: {
+    profile: '個人主頁',
     home: 'ForgetURL - 儲存連結，解放思緒',
     mySpace: '我的空間',
     signingIn: '正在登入...',

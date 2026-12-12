@@ -2,6 +2,12 @@
   X-Robots-Tag: noindex, nofollow
 /app-shell.html
   X-Robots-Tag: noindex, nofollow
+/profile
+  X-Robots-Tag: noindex, nofollow
+/profile/
+  X-Robots-Tag: noindex, nofollow
+/@*
+  X-Robots-Tag: noindex, nofollow
 /my
   X-Robots-Tag: noindex, nofollow
 /my/*

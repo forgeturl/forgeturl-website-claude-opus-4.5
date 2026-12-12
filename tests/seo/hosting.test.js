@@ -24,7 +24,7 @@ test('public pages return indexable HTML with the expected canonical', async () 
 })
 
 test('private, edit, share and OAuth URLs are noindex before JavaScript runs', async () => {
-  for (const path of ['/my', '/my/', '/page/seo-fixture', '/share/seo-fixture?token=fake', '/auth/callback/google?code=fake', '/login']) {
+  for (const path of ['/my', '/my/', '/profile', '/@profile-fixture', '/page/seo-fixture', '/share/seo-fixture?token=fake', '/auth/callback/google?code=fake', '/login']) {
     const { response, body } = await get(path)
     assert.equal(response.status, 200, path)
     assert.match(response.headers.get('x-robots-tag') || '', /noindex/)

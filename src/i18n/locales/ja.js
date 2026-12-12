@@ -285,6 +285,7 @@ export default {
     daysAgo: '{n}日前'
   },
   pageTitles: {
+    profile: '公開プロフィール',
     home: 'ForgetURL - リンクを保存して、頭をスッキリ',
     mySpace: 'マイスペース',
     signingIn: 'ログイン中...',

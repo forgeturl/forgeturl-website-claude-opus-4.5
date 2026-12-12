@@ -6,7 +6,7 @@ import { API_BASE_URL, STORAGE_KEYS } from './config'
 import { storage, sessionStorage as sessionStore } from './storage'
 import i18n from '@/i18n'
 
-const isWorkspaceRead = url => url === '/space/getMySpace' || url === '/space/getPage'
+const isWorkspaceRead = url => url === '/space/getMySpace' || url === '/space/getPage' || url === '/space/profile'
 
 // 创建axios实例
 const request = axios.create({
@@ -78,7 +78,7 @@ request.interceptors.response.use(
     (error) => {
         // Let the workspace handle a 401 just like code 40001, keeping the return URL.
         if (error.response?.status === 401 && isWorkspaceRead(error.config?.url)
-            && /^\/(?:my\/?$|page\/)/.test(window.location.pathname)) {
+            && /^\/(?:my\/?$|profile\/?$|page\/)/.test(window.location.pathname)) {
             return Promise.reject(error)
         }
         console.error('Response error:', error)
@@ -123,4 +123,3 @@ request.interceptors.response.use(
 )
 
 export default request
-

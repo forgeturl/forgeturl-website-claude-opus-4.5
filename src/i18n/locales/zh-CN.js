@@ -333,6 +333,7 @@ export default {
     daysAgo: '{n} 天前 | {n} 天前'
   },
   pageTitles: {
+    profile: '个人主页',
     home: 'ForgetURL - 保存链接，解放思绪',
     mySpace: '我的空间',
     signingIn: '正在登录...',

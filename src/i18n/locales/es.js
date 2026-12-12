@@ -290,6 +290,7 @@ export default {
     daysAgo: 'hace {n} día | hace {n} días'
   },
   pageTitles: {
+    profile: 'Perfil público',
     home: 'ForgetURL - Guarda enlaces, libera tu mente',
     mySpace: 'Mi espacio',
     signingIn: 'Iniciando sesión...',
