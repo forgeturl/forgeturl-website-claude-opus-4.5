@@ -3,7 +3,7 @@
     <span v-if="canEdit" class="link-drag-handle" :title="t('linkEditor.drag')">
       <Bars2Icon />
     </span>
-    <component :is="effectiveUrl ? 'a' : 'span'" class="bookmark" :href="effectiveUrl || undefined"
+    <component :is="effectiveUrl ? 'a' : 'span'" class="bookmark" data-bookmark :href="effectiveUrl || undefined"
       :target="effectiveUrl ? '_blank' : undefined" :rel="effectiveUrl ? 'noopener noreferrer' : undefined"
       :aria-label="label" :title="label" @click="handleClick"
       @mousedown="handleMouseDown" @mouseup="handleMouseUp" @mouseleave="handleMouseLeave"
@@ -195,9 +195,11 @@ const handleClick = (e) => {
 </script>
 
 <style scoped>
-.bookmark-row { position: relative; width: 100%; max-width: 100%; display: flex; align-items: center; min-height: 42px; gap: 3px; padding: 0 4px 0 8px; border-radius: 9px; }
+.bookmark-row { position: relative; width: 100%; max-width: 100%; display: flex; align-items: center; min-height: var(--row-height); gap: 3px; padding: 0 6px; border-radius: 6px; }
 .bookmark-row:hover, .bookmark-row:focus-within { background: var(--canvas); }
-.bookmark { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; min-width: 0; flex: 1; padding: 10px 0; }
+.bookmark { scroll-margin-top: 85px; display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 450; min-width: 0; flex: 1; min-height: var(--row-height); }
+.bookmark:focus-visible { outline: none; color: var(--accent); }
+.bookmark-row:has(.bookmark:focus-visible) { background: var(--tint); outline: 2px solid var(--accent); }
 .can-edit .bookmark { user-select: none; }
 span.bookmark { opacity: .5; }
 a.bookmark:hover { color: var(--accent); }
@@ -213,13 +215,13 @@ mark { background: #ffe6a4; color: #493811; border-radius: 3px; }
 .sub-links-trigger.matched { background: #ffe6a4; color: #784209; }
 .sub-menu { position: relative; margin-left: auto; display: flex; }
 .sub-links-dropdown { position: absolute; z-index: 15; top: 100%; width: min(210px, 85vw); padding-top: 4px; }
-.sub-links-dropdown > div { background: var(--panel); border: 1px solid var(--line); padding: 4px; border-radius: 12px; box-shadow: 0 9px 30px #00130e21; max-height: 240px; overflow-y: auto; }
+.sub-links-dropdown > div { background: var(--panel); border: 1px solid var(--line); padding: 4px; border-radius: 12px; box-shadow: 0 9px 30px #1013201a; max-height: 240px; overflow-y: auto; }
 .sub-links-dropdown :is(a,span) { display: block; font-size: 14px; line-height: 1.4; padding: 9px 12px; border-radius: 7px; overflow-wrap: anywhere; }
 .sub-links-dropdown a:hover { background: var(--tint); color: var(--accent); }
 .sub-links-dropdown span { opacity: .55; cursor: default; }
-.compact .bookmark-row { width: auto; padding-right: 0; min-height: 34px; }
+.compact .bookmark-row { width: auto; padding-right: 0; }
 .compact .host { display: none; }
-.compact .bookmark { padding: 6px 0; gap: 7px; }
+.compact .bookmark { gap: 6px; font-size: 13px; }
 @media (hover: hover) {
   .bookmark-row:not(:hover):not(:focus-within) .edit-link { opacity: 0; pointer-events: none; }
   .can-edit:not(:has(.sub-menu)) .host { margin-right: -30px; }
@@ -227,7 +229,7 @@ mark { background: #ffe6a4; color: #493811; border-radius: 3px; }
 }
 @media (pointer: coarse) {
   .link-drag-handle { position: static; opacity: 1 !important; background: transparent; width: 22px; margin-left: -6px; color: var(--muted); }
-  .bookmark-row { min-height: 46px; }
+  .bookmark { scroll-margin-top: 120px; }
   .icon-control { width: 32px; height: 36px; }
   .can-edit .host { display: none; }
 }

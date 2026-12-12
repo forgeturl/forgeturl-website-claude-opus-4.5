@@ -1,15 +1,15 @@
 <template>
   <Dialog :open="show" @close="() => {}" class="relative z-50">
-    <div class="fixed inset-0 bg-slate-950/35 backdrop-blur-sm" aria-hidden="true" />
+    <div class="fixed inset-0 bg-slate-950/35 backdrop-blur-[2px]" aria-hidden="true" />
     <div class="fixed inset-0 flex items-end justify-center sm:items-center sm:p-6">
       <DialogPanel ref="panel" data-edit-dialog class="edit-dialog flex w-full flex-col overflow-hidden rounded-t-2xl bg-white text-slate-900 shadow-2xl sm:rounded-2xl dark:bg-slate-800 dark:text-slate-100" :style="{ maxWidth: width }">
-        <header :inert="confirmClose" class="flex shrink-0 items-start gap-3 border-b border-slate-100 px-5 py-5 sm:px-6 dark:border-slate-700">
-          <div class="min-w-0 flex-1"><DialogTitle class="text-xl font-semibold tracking-tight">{{ title }}</DialogTitle><DialogDescription v-if="description" class="mt-1.5 break-words text-sm leading-6 text-slate-500 dark:text-slate-400">{{ description }}</DialogDescription></div>
+        <header :inert="confirmClose" class="flex shrink-0 items-center gap-3 border-b border-slate-100 px-5 py-3 sm:px-6 dark:border-slate-700">
+          <div class="min-w-0 flex-1"><DialogTitle class="text-lg font-semibold tracking-tight">{{ title }}</DialogTitle><DialogDescription v-if="description" class="mt-1.5 break-words text-sm leading-6 text-slate-500 dark:text-slate-400">{{ description }}</DialogDescription></div>
           <span v-if="dirty" class="mt-1 shrink-0 text-xs text-amber-600 dark:text-amber-400">{{ t('unsaved') }}</span>
           <button type="button" class="editor-icon" :aria-label="t('close')" :disabled="busy" @click="requestClose"><XMarkIcon class="size-5" /></button>
         </header>
         <form ref="form" :inert="confirmClose" class="flex min-h-0 flex-1 flex-col" @submit.prevent="submit">
-          <div class="min-h-0 overflow-y-auto p-5 sm:p-6"><fieldset :disabled="busy" class="min-w-0 space-y-5"><slot /></fieldset></div>
+          <div class="min-h-0 overflow-y-auto p-5 sm:px-6"><fieldset :disabled="busy" class="min-w-0 space-y-5"><slot /></fieldset></div>
           <footer class="shrink-0 border-t border-slate-100 bg-slate-50/70 p-4 sm:px-6 dark:border-slate-700 dark:bg-slate-900/30">
             <p v-if="error" role="alert" class="mb-3 text-sm leading-5 text-red-600 dark:text-red-400">{{ error }}</p>
             <div class="flex flex-wrap items-center justify-end gap-2.5"><div class="mr-auto text-xs text-slate-500 dark:text-slate-400" role="status"><slot name="status"><span v-if="busy">{{ t('saving') }}</span><span v-else-if="dirty">{{ t('guardHint') }}</span></slot></div><button v-if="showCancel" type="button" class="editor-secondary" :disabled="busy" @click="requestClose">{{ t('cancel') }}</button><button type="submit" class="editor-primary" :disabled="busy || !canSubmit">{{ busy ? t('saving') : submitLabel || t('save') }}</button></div>

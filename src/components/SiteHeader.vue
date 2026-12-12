@@ -56,20 +56,24 @@ const repos = [
 </script>
 
 <style scoped>
-.public-header { position: sticky; top: 0; z-index: 30; background: var(--mist); border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent); }
-.public-bar { width: min(1220px, 92%); height: 72px; margin: auto; display: flex; align-items: center; justify-content: space-between; }
+.public-header { position: sticky; top: 0; z-index: 30; background: var(--panel); border-bottom: 1px solid var(--line); }
+.public-bar { width: min(1060px, 90%); height: 64px; margin: auto; display: flex; align-items: center; justify-content: space-between; }
 .public-links, .header-actions { display: flex; align-items: center; }
-.public-links { gap: clamp(20px, 2.5vw, 42px); font-size: 14px; font-weight: 550; }
+.public-links { margin-left: auto; gap: 26px; font-size: 14px; font-weight: 500; color: var(--muted); }
 .public-links a, .site-popover a { display: flex; align-items: center; gap: .25rem; }
 .public-links svg, .site-popover svg { width: 14px; height: 14px; }
-.public-links a:hover, .public-links button:hover, .public-links .router-link-active { color: var(--accent); }
-.header-actions { gap: 7px; }
-.site-popover { position: absolute; right: 0; top: calc(100% + 12px); width: max-content; min-width: 170px; max-width: 85vw; padding: 6px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 28px #0b3b2921; border-radius: 14px; font-size: 14px; }
+.public-links a:hover, .public-links button:hover, .public-links .router-link-active { color: var(--ink); }
+.header-actions { gap: 6px; }
+@media (min-width: 1024px) {
+  .header-actions { margin-left: 22px; }
+  .header-actions::before { content: ''; height: 20px; border-left: 1px solid var(--line); margin-right: 8px; }
+}
+.site-popover { position: absolute; right: 0; top: calc(100% + 12px); width: max-content; min-width: 170px; max-width: 85vw; padding: 6px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 28px #12161f17; border-radius: 14px; font-size: 14px; }
 .site-popover a { justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 8px; }
 .site-popover a:hover { background: var(--tint); }
 @media (max-width: 1023px) { .public-links { display: none; } }
 @media (max-width: 639px) {
-  .public-bar { height: 60px; width: calc(100% - 24px); }
+  .public-bar { height: 54px; width: calc(100% - 24px); }
   .header-actions { gap: 0; }
 }
 </style>

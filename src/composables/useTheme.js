@@ -36,11 +36,8 @@ const saveTheme = (dark) => {
 const applyTheme = (dark) => {
   if (typeof document === 'undefined') return
   
-  if (dark) {
-    document.documentElement.classList.add('dark')
-  } else {
-    document.documentElement.classList.remove('dark')
-  }
+  document.documentElement.classList.toggle('dark', dark)
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1b1d21' : '#ffffff')
 }
 
 // 立即初始化（在模块加载时）

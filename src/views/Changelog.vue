@@ -12,10 +12,10 @@
 
         <article class="mb-6 rounded-2xl border border-brand-100 bg-brand-50 px-6 py-5 dark:border-brand-900 dark:bg-brand-900/20">
           <time datetime="2026-12-12" class="text-sm font-semibold text-brand-700 dark:text-brand-300">2026-12-12</time>
-          <h2 class="mt-3 text-xl font-semibold">A new look for your bookmarks</h2>
+          <h2 class="mt-3 text-xl font-semibold">Faster bookmark navigation</h2>
           <p class="mt-2 leading-relaxed text-gray-600 dark:text-slate-300">
-            Try the sample collections on the homepage. In your workspace, press / to search, filter by sub-link,
-            or switch between list and compact views. ForgetURL remembers your view on this device.
+            The streamlined workspace keeps search in reach while you scroll. Press / to search, use the arrow keys
+            to choose a bookmark, then press Enter to open it. Switch to compact view to see more links at once.
           </p>
         </article>
 

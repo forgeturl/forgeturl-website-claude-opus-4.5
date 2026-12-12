@@ -5,34 +5,36 @@
 /* 全局样式 */
 @layer base {
     :root {
-        --canvas: #f6f8f7;
+        --canvas: #f8f9fb;
         --panel: #fff;
-        --ink: #132f2c;
-        --muted: #5b716b;
-        --line: #dce5e1;
-        --accent: #08735d;
-        --tint: #e2f3eb;
-        --mist: #fbf7ed;
-        --landscape: url('./lake.webp');
-        --shadow: 0 1px 2px #102f2310, 0 6px 18px #12332605;
+        --ink: #181a20;
+        --muted: #656b78;
+        --line: #e4e6eb;
+        --hover: #f2f3f6;
+        --accent: #3159dc;
+        --tint: #edf2ff;
+        --primary: #305be5;
+        --primary-hover: #244ac7;
+        --shadow: 0 1px 2px #141b2d08;
     }
 
     .dark {
         color-scheme: dark;
-        --canvas: #0f2224;
-        --panel: #192f30;
-        --ink: #f1f6f3;
-        --muted: #adc0bb;
-        --line: #304844;
-        --accent: #80d6b8;
-        --tint: #18443d;
-        --mist: #082327;
-        --landscape: url('./lake-night.webp');
-        --shadow: 0 3px 14px #0001;
+        --canvas: #121316;
+        --panel: #1b1d21;
+        --ink: #f1f2f5;
+        --muted: #a7aeba;
+        --line: #31343b;
+        --hover: #282b31;
+        --accent: #9eb8ff;
+        --tint: #253253;
+        --primary: #4169ed;
+        --primary-hover: #365cdb;
+        --shadow: none;
     }
 
     :focus-visible {
-        outline: 3px solid var(--accent);
+        outline: 2px solid var(--accent);
         outline-offset: 3px;
     }
 
@@ -253,9 +255,9 @@ aside::-webkit-scrollbar-thumb:hover {
     flex: none;
     width: 36px;
     height: 36px;
-    border-radius: 9px;
+    border-radius: 7px;
     color: var(--muted);
     transition: background-color .15s, color .15s;
 }
-.icon-control:hover, .icon-control[aria-expanded=true] { background: var(--tint); color: var(--accent); }
+.icon-control:hover, .icon-control[aria-expanded=true] { background: var(--hover); color: var(--ink); }
 .icon-control svg { width: 19px; height: 19px; }

@@ -62,7 +62,7 @@ export default {
   home: {
     heading: 'Save links.',
     accent: 'Find them faster.',
-    summary: 'Organize bookmarks into collections, search across a page and share it with one link.',
+    summary: 'Group your bookmarks, search by keyword and share a whole page.',
     samples: 'Sample bookmarks',
     design: 'Design',
     development: 'Development',

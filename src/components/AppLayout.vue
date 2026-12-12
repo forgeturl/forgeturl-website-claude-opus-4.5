@@ -118,20 +118,20 @@ onUnmounted(() => desktop.removeEventListener('change', closeMobile))
 </script>
 
 <style scoped>
-.workspace { --sidebar: 234px; min-height: 100vh; }
-aside { display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; z-index: 35; width: var(--sidebar); border-right: 1px solid var(--line); background: var(--panel); padding: 0 14px; }
+.workspace { --sidebar: 216px; --mobile-bar-height: 52px; min-height: 100vh; }
+aside { display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; z-index: 35; width: var(--sidebar); border-right: 1px solid var(--line); background: var(--panel); padding: 0 12px; }
 main { margin-left: var(--sidebar); min-height: 100vh; }
 .mobile-bar, .mobile-backdrop, .mobile-close { display: none; }
 .sidebar-top, .sidebar-label, .preferences, .page-row, .profile { display: flex; align-items: center; justify-content: space-between; }
-.sidebar-top { min-height: 84px; padding-left: 7px; }
+.sidebar-top { min-height: 70px; padding-left: 7px; }
 .desktop-toggle :deep(svg) { width: 16px; }
-.sidebar-label { margin: 10px 0 6px; padding-left: 12px; color: var(--muted); font-weight: 600; letter-spacing: .05em; font-size: 12px; }
+.sidebar-label { margin: 3px 0 5px; padding-left: 12px; color: var(--muted); font-weight: 600; letter-spacing: .05em; font-size: 12px; }
 nav { flex: 1; min-height: 0; overflow-y: auto; }
-.page-row { margin-bottom: 4px; color: var(--muted); border-radius: 10px; padding-right: 4px; }
+.page-row { margin-bottom: 2px; color: var(--muted); border-radius: 7px; padding-right: 4px; }
 .page-row:hover, .profile:hover { background: var(--canvas); }
 .selected, .selected:hover { color: var(--accent); background: var(--tint); font-weight: 600; }
-.page-name { display: flex; align-items: center; text-align: left; font-size: 14px; gap: 12px; flex: 1; min-width: 0; padding: 11px 0 11px 12px; border-radius: inherit; }
-.page-name svg { flex: none; width: 18px; height: 18px; }
+.page-name { display: flex; align-items: center; text-align: left; font-size: 14px; gap: 10px; flex: 1; min-width: 0; padding: 8px 0 8px 11px; border-radius: inherit; }
+.page-name svg { flex: none; width: 17px; height: 17px; }
 .page-name b { display: none; }
 .page-name:focus-visible { outline-offset: -3px; }
 .remove { width: 32px; height: 32px; }
@@ -139,7 +139,7 @@ nav { flex: 1; min-height: 0; overflow-y: auto; }
 .remove:hover { color: #d84040; background: #e1525210; }
 @media (hover: hover) { .page-row:not(:hover):not(:focus-within) .remove { opacity: 0; } }
 .account { padding: 12px 0 max(16px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
-.preferences { padding: 0 4px; margin-bottom: 10px; }
+.preferences { padding: 0 4px; margin-bottom: 4px; }
 .profile { width: 100%; padding: 8px; border-radius: 10px; font-size: 14px; font-weight: 550; gap: 10px; }
 .avatar { display: grid; flex: none; place-items: center; width: 34px; height: 34px; object-fit: cover; border-radius: 50%; background: var(--tint); color: var(--accent); }
 .profile-menu { position: absolute; left: 0; bottom: calc(100% + 8px); border-radius: 12px; padding: 5px; min-width: 160px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); }
@@ -155,12 +155,13 @@ nav { flex: 1; min-height: 0; overflow-y: auto; }
 }
 @media (max-width: 767px) {
   main { margin: 0; }
-  .mobile-bar { position: sticky; top: 0; z-index: 25; display: flex; align-items: center; justify-content: space-between; background: var(--panel); border-bottom: 1px solid var(--line); height: 58px; padding: 0 12px 0 18px; }
+  .mobile-bar { position: sticky; top: 0; z-index: 25; display: flex; align-items: center; justify-content: space-between; background: var(--panel); border-bottom: 1px solid var(--line); height: var(--mobile-bar-height); padding: 0 10px; }
   .mobile-close { display: inline-flex; }
-  .mobile-backdrop { display: block; position: fixed; inset: 0; background: #041b1970; z-index: 30; }
+  .mobile-backdrop { display: block; position: fixed; inset: 0; background: #17192266; z-index: 30; }
   aside { display: none; width: min(86vw,310px); }
   aside.visible { display: flex; }
   .desktop-toggle { display: none; }
   .sidebar-top { min-height: 62px; }
+  .page-name { padding-block: 12px; }
 }
 </style>

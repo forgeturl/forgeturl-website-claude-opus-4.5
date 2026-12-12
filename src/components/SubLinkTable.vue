@@ -1,7 +1,7 @@
 <template>
   <section ref="root" class="sublink-editor" :aria-label="t('title')">
-    <div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-      <h4 class="text-sm font-semibold sm:text-base">{{ t('title') }} <span class="ml-1 text-slate-500 dark:text-slate-400">({{ items.length }})</span></h4>
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-2" :class="{ 'mb-4': !compact || items.length }">
+      <h4 v-if="!compact || items.length" class="text-sm font-semibold sm:text-base">{{ t('title') }} <span class="ml-1 text-slate-500 dark:text-slate-400">({{ items.length }})</span></h4>
       <p v-if="items.length" class="order-3 w-full text-xs text-slate-500 dark:text-slate-400 sm:order-none sm:w-auto">{{ t('hint') }}</p>
       <button type="button" class="ml-auto flex items-center gap-1 rounded text-sm font-medium text-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 disabled:opacity-40 dark:text-brand-300" :disabled="disabled" @click="add"><PlusIcon class="size-4" />{{ t('add') }}</button>
     </div>
@@ -22,7 +22,7 @@
         </draggable>
       </table>
     </div>
-    <p v-else class="py-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{{ t('empty') }}</p>
+    <p v-else-if="!compact" class="py-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{{ t('empty') }}</p>
     <p v-if="items.length" class="mt-2 text-xs text-slate-500 dark:text-slate-400">{{ t('keys') }}</p>
     <p v-if="removed" class="mt-3 flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400" role="status">{{ t('removed') }}<button type="button" class="rounded font-medium text-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 disabled:opacity-40 dark:text-brand-300" :disabled="disabled" @click="undo">{{ t('undo') }}</button></p>
     <p class="sr-only" aria-live="polite">{{ announcement }}</p>
@@ -35,7 +35,7 @@ import { useI18n } from 'vue-i18n'
 import { ArrowDownIcon, ArrowUpIcon, Bars3Icon, PlusIcon, TrashIcon } from '@heroicons/vue/24/outline'
 import draggable from 'vuedraggable'
 import { moveSubLink } from '@/utils/linkEditor'
-const props = defineProps({ modelValue: { type: Array, default: () => [] }, disabled: Boolean, resetKey: [String, Number, Boolean] })
+const props = defineProps({ compact: Boolean, modelValue: { type: Array, default: () => [] }, disabled: Boolean, resetKey: [String, Number, Boolean] })
 const emit = defineEmits(['update:modelValue'])
 const items = computed({ get: () => props.modelValue, set: value => emit('update:modelValue', value) })
 const root = ref(null), removed = ref(null), announcement = ref('')
@@ -114,7 +114,7 @@ defineExpose({ focusField })
 .sublink-table th { height: 46px; padding: 8px 13px; font-size: 13px; font-weight: 600; }
 .sublink-table :is(th, td) + :is(th, td) { border-left: 1px solid #e2e8f0; }
 .sublink-row { border-top: 1px solid #e2e8f0; transition: background-color .15s; }
-.sublink-row:focus-within { background: #f5f3ff; }
+.sublink-row:focus-within { background: var(--tint); }
 .sublink-table td { padding: 8px 6px; }
 .cell-input { width: 100%; min-width: 0; height: 38px; padding: 7px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: inherit; outline: none; font-size: 14px; }
 .cell-input:hover { background: rgb(148 163 184 / .07); }

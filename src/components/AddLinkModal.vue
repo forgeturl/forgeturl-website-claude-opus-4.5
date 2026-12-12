@@ -1,5 +1,5 @@
 <template>
-  <EditDialog v-model:show="dialogOpen" :title="t('modal.addLink')" :description="activeTab === 'single' ? lt('addEditor.description') : ''" :dirty="dirty" :busy="busy" :error="error" :submit-label="submitLabel" :can-submit="canSubmit" width="720px" @submit="save" @discard="discardDraft" @closed="invalidateFileRead">
+  <EditDialog v-model:show="dialogOpen" :title="t('modal.addLink')" :dirty="dirty" :busy="busy" :error="error" :submit-label="submitLabel" :can-submit="canSubmit" :width="activeTab === 'single' && single.sub_links.length ? '720px' : '564px'" @submit="save" @discard="discardDraft" @closed="invalidateFileRead">
     <div class="add-link-editor">
       <div v-if="recovery" class="mb-5 rounded-xl bg-amber-50 p-4 text-sm dark:bg-amber-950/40" role="status">
         <p class="font-medium">{{ lt('addEditor.foundDraft') }}</p>
@@ -22,7 +22,7 @@
                 <SiteMark v-if="single.url.trim()" :title="single.title" :url="single.url.trim()" />
                 <LinkIcon v-else class="size-5" />
               </span>
-              <input id="new-bookmark-url" v-model="single.url" data-add-url type="text" inputmode="url"
+              <input id="new-bookmark-url" ref="urlField" v-model="single.url" data-add-url type="text" inputmode="url"
                 autocomplete="url" autocapitalize="off" spellcheck="false" :required="activeTab === 'single'"
                 class="editor-control !pl-11" :placeholder="t('modal.linkUrl')" @input="updateSuggestedTitle" />
             </div>
@@ -34,16 +34,13 @@
         </div>
         <label class="editor-field">
           <span>{{ t('modal.title') }} <span class="font-normal text-slate-500 dark:text-slate-400">{{ lt('addEditor.optional') }}</span></span>
-          <input v-model="single.title" type="text" class="editor-control" :placeholder="t('modal.linkTitle')" @input="titleEdited = true" />
+          <input v-model="single.title" type="text" class="editor-control" :placeholder="lt('addEditor.description')" @input="titleEdited = true" />
         </label>
-        <div>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
           <button type="button" class="flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-brand-600 dark:text-slate-400" :aria-expanded="showTags" aria-controls="add-link-tags" @click="showTags = !showTags"><ChevronDownIcon class="size-4 transition-transform" :class="showTags ? 'rotate-180' : ''" />{{ t('modal.tags') }}<span v-if="tags" class="size-1.5 rounded-full bg-brand-500" /></button>
-          <label v-if="showTags" id="add-link-tags" class="editor-field mt-3"><span class="sr-only">{{ t('modal.tags') }}</span><input v-model="tags" class="editor-control" :placeholder="t('modal.tagsPlaceholder')" /></label>
+          <label v-if="showTags" id="add-link-tags" class="editor-field w-full"><span class="sr-only">{{ t('modal.tags') }}</span><input v-model="tags" class="editor-control" :placeholder="t('modal.tagsPlaceholder')" /></label>
+          <SubLinkTable compact :class="{ 'w-full': single.sub_links.length }" ref="subLinksTable" v-model="single.sub_links" :disabled="busy || Boolean(recovery)" :reset-key="tableEpoch" />
         </div>
-
-        <section class="border-t border-slate-100 pt-3 dark:border-slate-700">
-          <SubLinkTable ref="subLinksTable" v-model="single.sub_links" :disabled="busy || Boolean(recovery)" :reset-key="tableEpoch" />
-        </section>
       </section>
 
       <section v-show="activeTab === 'batch'" id="add-link-panel-batch" role="tabpanel" aria-labelledby="add-link-tab-batch" class="space-y-4">
@@ -70,7 +67,7 @@
       </section>
       </fieldset>
     </div>
-    <template #status><span>{{ saving ? lt('addEditor.saving') : dirty ? lt(draftSaved ? 'addEditor.draftSaved' : 'addEditor.unsaved') : lt('addEditor.safeHint') }}</span></template>
+    <template #status><span>{{ saving ? lt('addEditor.saving') : dirty ? lt(draftSaved ? 'addEditor.draftSaved' : 'addEditor.unsaved') : '' }}</span></template>
   </EditDialog>
 </template>
 
@@ -89,7 +86,7 @@ const emit = defineEmits(['update:show', 'add', 'batch-add'])
 const { t } = useI18n({ useScope: 'global' })
 const { t: lt } = useI18n({ useScope: 'local', fallbackLocale: 'en', messages: {
   'zh-CN': { addEditor: {
-    description: '粘贴网址后会自动填入标题，你可以随时修改。', optional: '选填', paste: '从剪贴板粘贴', draft: '有未保存内容',
+    description: '根据网址自动填写', optional: '选填', paste: '从剪贴板粘贴', draft: '有未保存内容',
     remove: '移除',
     batchPlaceholder: '每行一个网址，或粘贴包含网址的文字\nhttps://example.com\nhttps://example.org', batchHint: '自动去重；添加前可以修改每条链接的标题。', noBatchLinks: '未识别到有效的 http 或 https 网址，请检查粘贴内容。',
     reading: '正在读取…', importSummary: '{folders} 个文件夹 · {links} 条链接', moreLinks: '还有 {count} 条链接', importHint: '在浏览器的书签管理器中导出 HTML 文件。导入前会展示文件夹和链接预览；嵌套文件夹会合并到上一级。',
@@ -99,7 +96,7 @@ const { t: lt } = useI18n({ useScope: 'local', fallbackLocale: 'en', messages: {
     remainingDraft: '已保存。其他添加方式中还有未保存内容，已为你保留。', importUnavailable: '暂时无法导入，请稍后重试。', importIntoCollection: '导入的所有书签将加入当前合集。', collectionUnavailable: '合集已不可用'
   } },
   en: { addEditor: {
-    description: 'Paste a URL to suggest a title, then edit it if you like.', optional: 'optional', paste: 'Paste from clipboard', draft: 'Unsaved content',
+    description: 'Suggested from the URL', optional: 'optional', paste: 'Paste from clipboard', draft: 'Unsaved content',
     remove: 'Remove',
     batchPlaceholder: 'One URL per line, or paste text containing URLs\nhttps://example.com\nhttps://example.org', batchHint: 'Duplicates are removed. You can edit each title before adding.', noBatchLinks: 'No valid http or https URLs found. Check the pasted text.',
     reading: 'Reading file…', importSummary: '{folders} folders · {links} links', moreLinks: '{count} more links', importHint: 'Export an HTML file from your browser’s bookmark manager. Preview folders and links before importing. Nested folders are flattened into their parent.',
@@ -136,6 +133,7 @@ const error = ref('')
 const savedNotice = ref('')
 const draftSaved = ref(false)
 const recovery = ref(null)
+const urlField = ref(null)
 const draftKey = ref('')
 let fileReadGeneration = 0
 let initializing = false
@@ -168,6 +166,10 @@ function keepDraft() {
   if (!dirty.value) { if (!recovery.value) deleteStoredDraft(); return }
   try { sessionStorage.setItem(draftKey.value, JSON.stringify(draft.value)); draftSaved.value = true } catch { draftSaved.value = false }
 }
+// Focus the paste target on desktop without summoning the mobile keyboard.
+watch(urlField, field => {
+  if (field && !recovery.value && window.matchMedia('(pointer: fine)').matches) field.focus({ preventScroll: true })
+}, { flush: 'post' })
 watch(draft, keepDraft, { deep: true, flush: 'sync' })
 watch(() => props.show, open => {
   if (!open) { invalidateFileRead(); return }
@@ -266,7 +268,7 @@ async function save() {
 
 <style scoped>
 .add-link-editor { min-width: 0; }
-.add-link-editor :is(button, input, select, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.add-link-editor button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .add-icon-button { display: inline-flex; flex: 0 0 auto; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 8px; color: #64748b; }
 .add-icon-button:hover { background: rgb(148 163 184 / 12%); }
 .add-icon-button:disabled { opacity: .25; cursor: not-allowed; }

@@ -135,9 +135,10 @@ async (page) => {
   await page.getByText('已加入我的空间', { exact: true }).waitFor()
   check(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'mobile share header overflows')
   await page.getByRole('button', { name: '在我的空间打开', exact: true }).click()
+  // The share and the workspace have the same heading. Wait for the actual navigation.
+  await page.waitForURL(origin + '/my?page_id=Eabc')
   await page.getByRole('heading', { name: /^Shared original/ }).waitFor()
-  // Mobile navigation's menu button is the first icon button in the header.
-  await page.locator('header button').first().click()
+  await page.getByRole('button', { name: '页面', exact: true }).click()
   await page.getByRole('button', { name: '从我的空间移除', exact: true }).first().click()
   await page.getByRole('dialog').getByRole('button', { name: '从我的空间移除', exact: true }).click()
   await page.getByRole('heading', { name: '暂无页面', exact: true }).waitFor()

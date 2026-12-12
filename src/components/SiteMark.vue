@@ -1,7 +1,7 @@
 <template>
   <span class="site-mark" aria-hidden="true">
     <img v-if="icon" :src="'/sites/' + icon + '.svg'" alt="" loading="lazy" width="18" height="18">
-    <span v-else class="monogram" :data-color="host.length % 4" :data-initial="initial"></span>
+    <span v-else class="monogram" :data-initial="initial"></span>
   </span>
 </template>
 
@@ -34,11 +34,8 @@ const sites = {
 <style scoped>
 .site-mark, .monogram { width: 22px; height: 22px; display: inline-grid; place-items: center; flex: none; border-radius: 6px; }
 .site-mark img { width: 18px; height: 18px; object-fit: contain; }
-.dark .site-mark:has(img) { background: #f4f8f7; }
+.dark .site-mark:has(img) { background: #f4f5f7; }
 .dark .site-mark img { width: 16px; height: 16px; }
 .monogram::before { content: attr(data-initial); }
-.monogram { background: #dcefe4; color: #146451; font-size: 12px; font-weight: 650; }
-.monogram[data-color="1"] { background: #e0edff; color: #305fa6; }
-.monogram[data-color="2"] { background: #ffeed5; color: #974c0d; }
-.monogram[data-color="3"] { background: #efebff; color: #694eaa; }
+.monogram { background: var(--hover); color: var(--muted); font-size: 12px; font-weight: 600; }
 </style>

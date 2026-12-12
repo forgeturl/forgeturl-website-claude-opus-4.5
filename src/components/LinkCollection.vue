@@ -7,7 +7,7 @@
   >
     <header class="collection-head">
       <div :class="{ 'collection-drag-handle': canEdit }" :title="canEdit ? t('linkEditor.drag') : undefined">
-        <FolderIcon class="folder" :class="folderColors[collectionIndex % folderColors.length]" />
+        <FolderIcon class="folder" />
         <ArrowsPointingOutIcon v-if="canEdit" class="move" />
       </div>
       <h3 :title="collection.title || t('collection.unnamedCollection')"
@@ -108,9 +108,8 @@
 </template>
 
 <script setup>
-import { FolderIcon } from '@heroicons/vue/24/solid'
 import { matchesBookmark } from '@/utils/bookmarkSearch'
-import { ArrowsPointingOutIcon, DocumentDuplicateIcon, PencilSquareIcon, PlusIcon } from '@heroicons/vue/24/outline'
+import { FolderIcon, ArrowsPointingOutIcon, DocumentDuplicateIcon, PencilSquareIcon, PlusIcon } from '@heroicons/vue/24/outline'
 import { ref, watch, computed, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import draggable from 'vuedraggable'
@@ -164,7 +163,6 @@ watch(() => props.collection.links, (newLinks) => {
   localLinks.value = JSON.parse(JSON.stringify(newLinks || []))
 }, { immediate: true, deep: true })
 
-const folderColors = ['text-amber-500', 'text-blue-500', 'text-emerald-500', 'text-violet-400', 'text-rose-400', 'text-orange-400']
 const filteredLinksWithSublink = computed(() =>
   localLinks.value.filter(link => matchesBookmark(link, props.searchQuery, props.activeSublink))
 )
@@ -294,17 +292,17 @@ const handleLinksChange = (evt) => {
 <style scoped>
 .collection {
   min-width: 0; position: relative; display: flex; flex-direction: column;
-  border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow);
+  border-radius: 11px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow);
   transition: border-color .15s;
 }
-.collection:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
-.collection-head { display: flex; align-items: center; gap: 9px; margin: 0 16px; padding: 13px 0; min-height: 58px; border-bottom: 1px solid var(--line); }
+.collection:hover { border-color: color-mix(in srgb, var(--ink) 12%, var(--line)); }
+.collection-head { display: flex; align-items: center; gap: 8px; margin: 0 15px; padding: 7px 0; min-height: 46px; border-bottom: 1px solid var(--line); }
 .collection-head > div:first-child { flex: none; padding: 4px 0; }
-.folder, .move { width: 21px; height: 21px; }
+.folder, .move { width: 18px; height: 18px; stroke-width: 1.8; color: var(--muted); }
 .collection-drag-handle { cursor: grab; touch-action: none; }
 .move, .collection-drag-handle:hover .folder { display: none; }
 .collection-drag-handle:hover .move { display: block; color: var(--accent); }
-h3 { min-width: 0; font-weight: 650; font-size: 16px; letter-spacing: -.015em; user-select: none; overflow-wrap: anywhere; }
+h3 { min-width: 0; font-weight: 620; font-size: 15px; letter-spacing: -.015em; user-select: none; overflow-wrap: anywhere; }
 .link-count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .collection-actions { display: flex; margin-left: auto; margin-right: -6px; }
 .collection-actions .icon-control { width: 31px; height: 31px; }
@@ -313,11 +311,12 @@ h3 { min-width: 0; font-weight: 650; font-size: 16px; letter-spacing: -.015em; u
 @media (hover: hover) {
   .collection:not(:hover):not(:focus-within) .collection-actions button:not(:last-child) { opacity: 0; }
 }
-.bookmark-list { flex: 1; position: relative; display: flex; flex-direction: column; align-items: flex-start; align-content: flex-start; gap: 1px; padding: 8px 10px 12px; min-height: 68px; }
-.compact .bookmark-list { flex-flow: row wrap; column-gap: 8px; }
+.bookmark-list { --row-height: 36px; flex: 1; position: relative; display: flex; flex-direction: column; align-items: flex-start; align-content: flex-start; gap: 0; padding: 5px 8px 7px; min-height: 52px; }
+.compact .bookmark-list { --row-height: 32px; flex-flow: row wrap; column-gap: 8px; }
 @media (pointer: coarse) {
+  .bookmark-list, .compact .bookmark-list { --row-height: 44px; }
   .collection-actions .icon-control { width: 35px; height: 36px; }
-  .collection-head { padding-block: 9px; }
+  .collection-head { padding-block: 5px; }
 }
 
 /* Hide empty state hint when there are items being dragged in */
@@ -347,7 +346,7 @@ h3 { min-width: 0; font-weight: 650; font-size: 16px; letter-spacing: -.015em; u
 
 /* Keep the target height stable when moving a row between collections. */
 .link-drop-indicator {
-  height: 42px !important;
+  height: var(--row-height) !important;
   border: 1px dashed var(--accent);
   background: var(--tint);
   border-radius: 8px;

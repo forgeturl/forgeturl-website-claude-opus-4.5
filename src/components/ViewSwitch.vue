@@ -20,7 +20,8 @@ const views = [
 </script>
 
 <style scoped>
-.view-switch { display: inline-flex; align-items: center; padding: 3px; border: 1px solid var(--line); background: var(--panel); border-radius: 11px; }
-button { border-radius: 7px; width: 36px; height: 34px; }
+.view-switch { display: inline-flex; align-items: center; gap: 2px; }
+button { border-radius: 7px; width: 36px; height: 36px; }
+button svg { width: 18px; height: 18px; }
 button[aria-pressed=true] { background: var(--tint); color: var(--accent); }
 </style>
