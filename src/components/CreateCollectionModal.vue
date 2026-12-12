@@ -13,7 +13,7 @@
   >
     <div class="space-y-5">
       <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900/30">
-        <LinkIcon class="size-5 shrink-0 text-violet-600 dark:text-violet-300" />
+        <LinkIcon class="size-5 shrink-0 text-brand-600 dark:text-brand-300" />
         <p class="min-w-0 truncate text-sm font-medium text-slate-700 dark:text-slate-200" :title="linkTitle">{{ linkTitle || t('modal.unnamed') }}</p>
       </div>
       <label class="editor-field">

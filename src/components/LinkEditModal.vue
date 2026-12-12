@@ -13,13 +13,13 @@
           <div class="editor-body overflow-y-auto px-5 py-5 sm:px-7">
             <div v-if="recoverable" class="mb-5 rounded-lg bg-amber-50 p-3 text-sm dark:bg-amber-950/40">
               <p>{{ t('linkEditor.foundDraft') }}</p>
-              <div class="mt-2 flex gap-4"><button type="button" class="text-violet-700 dark:text-violet-300" :disabled="saving" @click="restoreDraft">{{ t('linkEditor.restore') }}</button><button type="button" :disabled="saving" @click="discardRecovery">{{ t('linkEditor.discard') }}</button></div>
+              <div class="mt-2 flex gap-4"><button type="button" class="text-brand-700 dark:text-brand-300" :disabled="saving" @click="restoreDraft">{{ t('linkEditor.restore') }}</button><button type="button" :disabled="saving" @click="discardRecovery">{{ t('linkEditor.discard') }}</button></div>
             </div>
             <fieldset :disabled="saving" class="min-w-0">
               <div class="space-y-4">
                 <label class="main-field"><span>{{ t('modal.title') }}</span><input v-model="form.title" class="editor-input" :placeholder="t('modal.linkTitle')" /></label>
                 <label class="main-field"><span>{{ t('modal.url') }}</span><input v-model="form.url" class="editor-input" type="text" inputmode="url" :placeholder="t('modal.linkUrl')" /></label>
-                <div class="main-field"><label for="link-editor-tags">{{ t('modal.tags') }}</label><input v-if="showTags" id="link-editor-tags" v-model="tags" class="editor-input" :placeholder="t('modal.tagsPlaceholder')" /><button v-else type="button" class="justify-self-start text-sm text-violet-600 dark:text-violet-300" @click="showTags = true"><PlusIcon class="mr-1 inline size-4" />{{ t('linkEditor.addTags') }}</button></div>
+                <div class="main-field"><label for="link-editor-tags">{{ t('modal.tags') }}</label><input v-if="showTags" id="link-editor-tags" v-model="tags" class="editor-input" :placeholder="t('modal.tagsPlaceholder')" /><button v-else type="button" class="justify-self-start text-sm text-brand-600 dark:text-brand-300" @click="showTags = true"><PlusIcon class="mr-1 inline size-4" />{{ t('linkEditor.addTags') }}</button></div>
               </div>
               <section class="mt-6 border-t border-slate-100 pt-5 dark:border-slate-700">
                 <SubLinkTable v-model="form.sub_links" :disabled="saving" :reset-key="tableEpoch" />
@@ -195,12 +195,12 @@ onUnmounted(() => { keepDraft(); removeGuard(); window.removeEventListener('befo
 
 <style scoped>
 .editor-panel { max-height: min(940px, 92dvh); }
-.editor-input { @apply w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:focus:ring-violet-900; }
+.editor-input { @apply w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:focus:ring-brand-900; }
 .main-field { @apply grid grid-cols-[48px_minmax(0,1fr)] items-center gap-3 text-sm text-slate-600 dark:text-slate-300; }
-.icon-button { @apply flex size-8 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500 disabled:cursor-not-allowed disabled:opacity-30 dark:hover:bg-slate-700 dark:hover:text-slate-100; }
+.icon-button { @apply flex size-8 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 disabled:cursor-not-allowed disabled:opacity-30 dark:hover:bg-slate-700 dark:hover:text-slate-100; }
 .icon-button svg { @apply size-[18px]; }
-.primary-button { @apply rounded-lg bg-violet-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-violet-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 disabled:cursor-not-allowed disabled:opacity-50; }
-.secondary-button { @apply rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500 disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200; }
+.primary-button { @apply rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:cursor-not-allowed disabled:opacity-50; }
+.secondary-button { @apply rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200; }
 @media (max-width: 639px) {
   .editor-panel { max-height: 95dvh; }
   .icon-button { @apply size-8; }

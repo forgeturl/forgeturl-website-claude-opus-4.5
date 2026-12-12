@@ -1,3 +1,8 @@
+const neutral = {
+    50: '#f6f8f7', 100: '#edf2ef', 200: '#dce5e1', 300: '#c0cfca', 400: '#839692',
+    500: '#5e736e', 600: '#485f5a', 700: '#304844', 800: '#192f30', 900: '#0f2224', 950: '#071618',
+}
+
 /** @type {import('tailwindcss').Config} */
 export default {
     darkMode: 'class',
@@ -8,17 +13,12 @@ export default {
     theme: {
         extend: {
             colors: {
-                primary: {
-                    50: '#f0f9ff',
-                    100: '#e0f2fe',
-                    200: '#bae6fd',
-                    300: '#7dd3fc',
-                    400: '#38bdf8',
-                    500: '#0ea5e9',
-                    600: '#0284c7',
-                    700: '#0369a1',
-                    800: '#075985',
-                    900: '#0c4a6e',
+                gray: neutral,
+                slate: neutral,
+                brand: {
+                    50: '#edf9f4', 100: '#d2f1e4', 200: '#aae4cd', 300: '#80d6b8',
+                    400: '#51c6a3', 500: '#259b80', 600: '#08735d', 700: '#075d4d',
+                    800: '#114c41', 900: '#113e37', 950: '#062a25',
                 }
             },
             animation: {

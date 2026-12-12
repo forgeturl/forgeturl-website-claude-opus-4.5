@@ -9,6 +9,19 @@ export default {
     backToHome: 'Start'
   },
   home: {
+    heading: 'Links speichern.',
+    accent: 'Schnell finden.',
+    summary: 'Sortiere Lesezeichen in Sammlungen, durchsuche und teile ganze Seiten.',
+    samples: 'Beispiele',
+    design: 'Design',
+    development: 'Entwicklung',
+    productivity: 'Produktivität',
+    list: 'Listenansicht',
+    compact: 'Kompakte Ansicht',
+    empty: 'Füge einen Link hinzu oder importiere deine Lesezeichen.',
+    tryDemo: 'Ausprobieren',
+    menu: 'Menü',
+    productType: 'Online-Lesezeichenverwaltung',
     tagline: 'Links speichern, Kopf frei',
     description:
       'Ein schlanker, eleganter Lesezeichen-Manager. Schluss mit dem Chaos in den Browser-Favoriten — organisieren Sie alles mit smarten Sammlungen und finden Sie jeden Link in Sekunden.',

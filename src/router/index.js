@@ -83,6 +83,10 @@ const routes = [
 // 创建路由实例
 const router = createRouter({
     history: createWebHistory(),
+    scrollBehavior(to, from, saved) {
+        if (saved) return saved
+        if (to.path !== from.path && !to.hash && !to.query.redirect) return { top: 0 }
+    },
     routes
 })
 

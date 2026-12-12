@@ -47,6 +47,7 @@ export function useLocale() {
   const isZh = computed(() => locale.value.startsWith('zh'))
 
   return {
+    homeLink: computed(() => locale.value === 'zh-CN' ? '/zh/' : locale.value === 'en' ? '/' : { path: '/', query: { lang: locale.value } }),
     currentLocale,
     currentLocaleShort,
     supportedLocales,

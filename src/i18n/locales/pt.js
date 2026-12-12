@@ -9,6 +9,19 @@ export default {
     backToHome: 'Início'
   },
   home: {
+    heading: 'Salve seus links.',
+    accent: 'Encontre rápido.',
+    summary: 'Organize favoritos em coleções, pesquise e compartilhe páginas em um clique.',
+    samples: 'Exemplos',
+    design: 'Design',
+    development: 'Desenvolvimento',
+    productivity: 'Produtividade',
+    list: 'Lista',
+    compact: 'Modo compacto',
+    empty: 'Adicione um link ou importe os favoritos do navegador.',
+    tryDemo: 'Experimentar',
+    menu: 'Menu',
+    productType: 'Gerenciador de favoritos online',
     tagline: 'Salve links, libere a mente',
     description:
       'Um gerenciador de favoritos limpo e elegante. Diga adeus aos favoritos bagunçados no navegador — organize com coleções inteligentes e encontre qualquer coisa em segundos.',

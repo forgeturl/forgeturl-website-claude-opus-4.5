@@ -9,6 +9,19 @@ export default {
     backToHome: 'ホーム'
   },
   home: {
+    heading: 'リンクを保存。',
+    accent: 'すぐに見つかる。',
+    summary: 'ブックマークをコレクションにまとめて、検索も共有も簡単に。',
+    samples: 'サンプル',
+    design: 'デザイン',
+    development: '開発ツール',
+    productivity: '仕事効率化',
+    list: 'リスト表示',
+    compact: 'コンパクト表示',
+    empty: 'リンクを追加するか、ブックマークをインポートしましょう。',
+    tryDemo: '試してみる',
+    menu: 'メニュー',
+    productType: 'オンラインブックマーク管理',
     tagline: 'リンクを保存して、頭をスッキリ',
     description:
       'シンプルで美しいブックマーク管理ツール。散らかったブラウザのお気に入りはもう卒業 — スマートなコレクションで整理して、欲しいリンクがすぐ見つかる。',

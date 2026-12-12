@@ -9,6 +9,19 @@ export default {
     backToHome: 'Inicio'
   },
   home: {
+    heading: 'Guarda enlaces.',
+    accent: 'Encuéntralos al instante.',
+    summary: 'Organiza tus marcadores en colecciones, busca y comparte páginas con un clic.',
+    samples: 'Ejemplos',
+    design: 'Diseño',
+    development: 'Desarrollo',
+    productivity: 'Productividad',
+    list: 'Vista de lista',
+    compact: 'Vista compacta',
+    empty: 'Añade un enlace o importa los marcadores del navegador.',
+    tryDemo: 'Probar la demo',
+    menu: 'Menú',
+    productType: 'Gestor de marcadores en línea',
     tagline: 'Guarda enlaces, libera tu mente',
     description:
       'Un gestor de marcadores limpio y elegante. Di adiós a los favoritos desordenados del navegador: organízalos con colecciones inteligentes y encuentra cualquier cosa en segundos.',

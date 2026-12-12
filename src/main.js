@@ -1,5 +1,6 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
+import { useAuthStore } from './stores/auth'
 import router from './router'
 import i18n from './i18n'
 import App from './App.vue'
@@ -70,9 +71,11 @@ if (window.location.hostname === 'localhost') {
 
     app.use(pinia)
     app.use(i18n)
+    // Resolve the UI language and session before the initial route guard.
+    // Keep the prerendered content in place while loading the first view.
+    document.documentElement.lang = i18n.global.locale.value
+    useAuthStore(pinia).init()
     app.use(router)
-
-    app.mount('#app')
-    console.log('✅ [Main.js] App mounted')
+    router.isReady().then(() => app.mount('#app'))
 }
 

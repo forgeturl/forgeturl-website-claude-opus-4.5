@@ -13,7 +13,7 @@
   >
     <div class="space-y-5">
       <label class="editor-field">
-        <span>{{ t('modal.pageName') }} <span class="text-violet-500" aria-hidden="true">*</span></span>
+        <span>{{ t('modal.pageName') }} <span class="text-brand-500" aria-hidden="true">*</span></span>
         <input v-model="localTitle" class="editor-control" required autofocus :placeholder="t('modal.enterPageName')" />
       </label>
       <label class="editor-field">

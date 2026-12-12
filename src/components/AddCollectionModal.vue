@@ -18,8 +18,8 @@
       <fieldset>
         <legend class="mb-3 text-sm font-medium text-slate-700 dark:text-slate-200">{{ t('modal.position') }}</legend>
         <div class="grid grid-cols-2 gap-3">
-          <label v-for="option in ['head', 'tail']" :key="option" class="relative flex cursor-pointer flex-col items-start gap-3 rounded-xl border p-4 transition-colors" :class="position === option ? 'border-violet-400 bg-violet-50 text-violet-700 dark:border-violet-500 dark:bg-violet-950/30 dark:text-violet-200' : 'border-slate-200 text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:text-slate-300'">
-            <input v-model="position" type="radio" name="collection-position" :value="option" class="absolute right-4 top-4 size-4 accent-violet-600" />
+          <label v-for="option in ['head', 'tail']" :key="option" class="relative flex cursor-pointer flex-col items-start gap-3 rounded-xl border p-4 transition-colors" :class="position === option ? 'border-brand-400 bg-brand-50 text-brand-700 dark:border-brand-500 dark:bg-brand-950/30 dark:text-brand-200' : 'border-slate-200 text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:text-slate-300'">
+            <input v-model="position" type="radio" name="collection-position" :value="option" class="absolute right-4 top-4 size-4 accent-brand-600" />
             <ArrowUpOnSquareIcon v-if="option === 'head'" class="size-6" /><ArrowDownOnSquareIcon v-else class="size-6" />
             <span class="text-sm font-medium">{{ t(option === 'head' ? 'modal.addToHead' : 'modal.addToTail') }}</span>
           </label>

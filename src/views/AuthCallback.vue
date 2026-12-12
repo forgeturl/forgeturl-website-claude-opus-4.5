@@ -1,11 +1,11 @@
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-gray-50">
+  <div class="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-900">
     <div class="text-center">
       <!-- Loading -->
       <div v-if="!error" class="animate-fade-in">
-        <div class="inline-block animate-spin rounded-full h-16 w-16 border-b-2 border-gray-900 mb-4"></div>
-        <h2 class="text-xl font-semibold text-gray-900 mb-2">{{ t('auth.signingIn') }}</h2>
-        <p class="text-gray-600">{{ t('auth.processingLogin') }}</p>
+        <div class="inline-block animate-spin rounded-full h-16 w-16 border-b-2 border-brand-600 dark:border-brand-300 mb-4"></div>
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-slate-100 mb-2">{{ t('auth.signingIn') }}</h2>
+        <p class="text-gray-600 dark:text-slate-300">{{ t('auth.processingLogin') }}</p>
       </div>
 
       <!-- Error -->
@@ -20,8 +20,8 @@
             />
           </svg>
         </div>
-        <h2 class="text-xl font-semibold text-gray-900 mb-2">{{ t('auth.loginFailedTitle') }}</h2>
-        <p class="text-gray-600 mb-6">{{ error }}</p>
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-slate-100 mb-2">{{ t('auth.loginFailedTitle') }}</h2>
+        <p class="text-gray-600 dark:text-slate-300 mb-6">{{ error }}</p>
         <button @click="goToLogin" class="btn btn-primary">
           {{ t('auth.backToHome') }}
         </button>

@@ -3,7 +3,10 @@ import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
 
 export default defineConfig({
-    plugins: [vue()],
+    // Prerender uses Vite in middleware mode. Use the same scope IDs and
+    // include route styles in the initial HTML, even without JavaScript.
+    plugins: [vue({ features: { componentIdGenerator: 'filepath' } })],
+    build: { cssCodeSplit: false },
     resolve: {
         alias: {
             '@': fileURLToPath(new URL('./src', import.meta.url))

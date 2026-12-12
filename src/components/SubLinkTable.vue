@@ -2,8 +2,8 @@
   <section ref="root" class="sublink-editor" :aria-label="t('title')">
     <div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
       <h4 class="text-sm font-semibold sm:text-base">{{ t('title') }} <span class="ml-1 text-slate-500 dark:text-slate-400">({{ items.length }})</span></h4>
-      <p class="order-3 w-full text-xs text-slate-500 dark:text-slate-400 sm:order-none sm:w-auto">{{ t('hint') }}</p>
-      <button type="button" class="ml-auto flex items-center gap-1 rounded text-sm font-medium text-violet-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500 disabled:opacity-40 dark:text-violet-300" :disabled="disabled" @click="add"><PlusIcon class="size-4" />{{ t('add') }}</button>
+      <p v-if="items.length" class="order-3 w-full text-xs text-slate-500 dark:text-slate-400 sm:order-none sm:w-auto">{{ t('hint') }}</p>
+      <button type="button" class="ml-auto flex items-center gap-1 rounded text-sm font-medium text-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 disabled:opacity-40 dark:text-brand-300" :disabled="disabled" @click="add"><PlusIcon class="size-4" />{{ t('add') }}</button>
     </div>
     <div v-if="items.length" class="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-600">
       <table class="sublink-table w-full table-fixed border-collapse text-sm">
@@ -24,7 +24,7 @@
     </div>
     <p v-else class="py-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{{ t('empty') }}</p>
     <p v-if="items.length" class="mt-2 text-xs text-slate-500 dark:text-slate-400">{{ t('keys') }}</p>
-    <p v-if="removed" class="mt-3 flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400" role="status">{{ t('removed') }}<button type="button" class="rounded font-medium text-violet-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500 disabled:opacity-40 dark:text-violet-300" :disabled="disabled" @click="undo">{{ t('undo') }}</button></p>
+    <p v-if="removed" class="mt-3 flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400" role="status">{{ t('removed') }}<button type="button" class="rounded font-medium text-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 disabled:opacity-40 dark:text-brand-300" :disabled="disabled" @click="undo">{{ t('undo') }}</button></p>
     <p class="sr-only" aria-live="polite">{{ announcement }}</p>
   </section>
 </template>
@@ -118,21 +118,21 @@ defineExpose({ focusField })
 .sublink-table td { padding: 8px 6px; }
 .cell-input { width: 100%; min-width: 0; height: 38px; padding: 7px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: inherit; outline: none; font-size: 14px; }
 .cell-input:hover { background: rgb(148 163 184 / .07); }
-.cell-input:focus { border-color: #8b5cf6; background: white; box-shadow: 0 0 0 1px #8b5cf6; }
+.cell-input:focus { border-color: var(--accent); background: white; box-shadow: 0 0 0 1px var(--accent); }
 .cell-input::placeholder { color: #94a3b8; }
 .table-icon { display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 7px; color: #64748b; transition: background-color .15s; }
 .table-icon svg { width: 18px; height: 18px; }
 .order-icon { border: 1px solid #e2e8f0; background: rgb(255 255 255 / .7); }
 .table-icon:hover { background: #f1f5f9; }
-.table-icon:focus-visible { outline: 2px solid #8b5cf6; outline-offset: 2px; }
+.table-icon:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .table-icon:disabled { opacity: .3; cursor: not-allowed; }
 .sublink-table-ghost { opacity: .35; }
 .dark .sublink-table :is(th, td), .dark .sublink-row, .dark .order-icon { border-color: #475569; }
-.dark .sublink-row:focus-within { background: rgb(76 29 149 / .2); }
-.dark .cell-input:focus { background: #1e293b; }
+.dark .sublink-row:focus-within { background: var(--tint); }
+.dark .cell-input:focus { background: var(--panel); }
 .dark .table-icon { color: #94a3b8; }
-.dark .order-icon { background: #1e293b; }
-.dark .table-icon:hover { background: #334155; }
+.dark .order-icon { background: var(--panel); }
+.dark .table-icon:hover { background: var(--line); }
 @media (max-width: 639px) {
   .sublink-table, .sublink-table tbody { display: block; }
   .sublink-table colgroup, .sublink-table thead { display: none; }

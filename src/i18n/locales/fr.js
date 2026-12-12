@@ -9,6 +9,19 @@ export default {
     backToHome: 'Accueil'
   },
   home: {
+    heading: 'Gardez vos liens.',
+    accent: 'Retrouvez-les vite.',
+    summary: 'Classez vos favoris par collection, lancez une recherche et partagez une page en un clic.',
+    samples: 'Exemples de favoris',
+    design: 'Design',
+    development: 'Développement',
+    productivity: 'Productivité',
+    list: 'Vue liste',
+    compact: 'Vue compacte',
+    empty: 'Ajoutez un lien ou importez vos favoris.',
+    tryDemo: 'Essayer',
+    menu: 'Menu',
+    productType: 'Gestionnaire de favoris en ligne',
     tagline: 'Enregistrez vos liens, libérez votre esprit',
     description:
       'Un gestionnaire de favoris sobre et élégant. Dites adieu aux signets encombrés du navigateur — organisez-les avec des collections intelligentes et retrouvez tout en quelques secondes.',

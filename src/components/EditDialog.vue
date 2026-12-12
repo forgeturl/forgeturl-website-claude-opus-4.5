@@ -4,7 +4,7 @@
     <div class="fixed inset-0 flex items-end justify-center sm:items-center sm:p-6">
       <DialogPanel ref="panel" data-edit-dialog class="edit-dialog flex w-full flex-col overflow-hidden rounded-t-2xl bg-white text-slate-900 shadow-2xl sm:rounded-2xl dark:bg-slate-800 dark:text-slate-100" :style="{ maxWidth: width }">
         <header :inert="confirmClose" class="flex shrink-0 items-start gap-3 border-b border-slate-100 px-5 py-5 sm:px-6 dark:border-slate-700">
-          <div class="min-w-0 flex-1"><DialogTitle class="text-lg font-semibold tracking-tight">{{ title }}</DialogTitle><DialogDescription v-if="description" class="mt-1.5 text-sm leading-6 text-slate-500 dark:text-slate-400">{{ description }}</DialogDescription></div>
+          <div class="min-w-0 flex-1"><DialogTitle class="text-xl font-semibold tracking-tight">{{ title }}</DialogTitle><DialogDescription v-if="description" class="mt-1.5 break-words text-sm leading-6 text-slate-500 dark:text-slate-400">{{ description }}</DialogDescription></div>
           <span v-if="dirty" class="mt-1 shrink-0 text-xs text-amber-600 dark:text-amber-400">{{ t('unsaved') }}</span>
           <button type="button" class="editor-icon" :aria-label="t('close')" :disabled="busy" @click="requestClose"><XMarkIcon class="size-5" /></button>
         </header>
@@ -70,9 +70,9 @@ onUnmounted(() => { removeGuard(); decideNavigation?.(false); window.removeEvent
 <style>
 .edit-dialog { position: relative; max-height: 92dvh; }
 .editor-field { @apply grid min-w-0 gap-2 text-sm font-medium text-slate-600 dark:text-slate-300; }
-.editor-control { @apply block w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm font-normal text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-100 disabled:opacity-60 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:focus:ring-violet-900; }
-.editor-primary { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-violet-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 disabled:cursor-not-allowed disabled:opacity-50; }
-.editor-secondary { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200; }
-.editor-icon { @apply flex size-9 shrink-0 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500 disabled:opacity-40 dark:text-slate-400 dark:hover:bg-slate-700; }
-@media (max-width: 639px) { .edit-dialog { max-height: 95dvh; } .edit-dialog footer { padding-bottom: max(1rem, env(safe-area-inset-bottom)); } }
+.editor-control { @apply block w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm font-normal text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 disabled:opacity-60 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:focus:ring-brand-900; }
+.editor-primary { @apply inline-flex min-w-20 items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:cursor-not-allowed disabled:opacity-50; }
+.editor-secondary { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200; }
+.editor-icon { @apply flex size-9 shrink-0 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 disabled:opacity-40 dark:text-slate-400 dark:hover:bg-slate-700; }
+@media (max-width: 639px) { .edit-dialog { max-height: 95dvh; } .edit-dialog .editor-control { font-size: 16px; } .edit-dialog footer { padding-bottom: max(1rem, env(safe-area-inset-bottom)); } }
 </style>

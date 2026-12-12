@@ -1,51 +1,20 @@
 <template>
   <div class="min-h-screen bg-gray-50 dark:bg-slate-900">
-    <!-- Navigation Bar -->
-    <nav class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg border-b border-gray-200/50 dark:border-slate-700 sticky top-0 z-10">
-      <div class="max-w-6xl mx-auto px-6 lg:px-8">
-        <div class="flex flex-wrap justify-between items-center gap-3 min-h-14 py-3">
-          <!-- Logo -->
-          <router-link to="/" class="group flex items-center gap-2.5 select-none">
-            <!-- Logo Icon -->
-            <div class="relative w-8 h-8 flex-shrink-0">
-              <div class="absolute inset-0 bg-gradient-to-br from-violet-500/20 to-fuchsia-500/20 rounded-lg blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              <div class="relative w-full h-full bg-gradient-to-br from-violet-500 via-purple-500 to-fuchsia-500 rounded-lg shadow-md shadow-purple-500/20 flex items-center justify-center overflow-hidden group-hover:shadow-purple-500/30 transition-shadow duration-300">
-                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
-                <svg class="w-4 h-4 text-white relative z-10" viewBox="0 0 24 24" fill="none">
-                  <circle cx="17" cy="7" r="4" fill="currentColor" opacity="0.3" class="animate-pulse-slow"/>
-                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-            </div>
-            <!-- Brand text -->
-            <span class="text-lg font-bold tracking-tight">
-              <span class="bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 bg-clip-text text-transparent">Forget</span><span class="text-gray-800 dark:text-slate-100">URL</span>
-            </span>
-          </router-link>
-          
-          <!-- Save Status -->
-          <div class="flex items-center gap-3">
-            <SaveStatus :saving="autoSave.isSaving.value" :saved="autoSave.showSavedMessage.value" :error="autoSave.saveError.value" @retry="retrySave" />
-
-            <span
-              v-if="pageConf"
-              class="px-3 py-1 text-xs font-medium rounded-full"
-              :class="{
-                'bg-blue-50 text-blue-600': pageConf.can_edit,
-                'bg-gray-100 text-gray-600': pageConf.read_only
-              }"
-            >
-              {{ pageConf.read_only ? t('page.readOnly') : pageConf.can_edit ? t('page.editable') : t('page.view') }}
-            </span>
-          </div>
-          <SharedSpaceAction v-if="/^[REA]/.test(String(route.params.pageId || ''))" class="w-full sm:w-auto sm:ml-auto" :page-id="String(route.params.pageId)" :page="page" :before-action="autoSave.flush" :unavailable="loading || !!error && !needLogin" />
+    <nav class="sticky top-0 z-20 border-b border-gray-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3 sm:px-8">
+        <BrandLogo />
+        <span v-if="pageConf" class="rounded-md bg-brand-50 px-2 py-1 text-xs font-medium text-brand-700 dark:bg-brand-900 dark:text-brand-200">
+          {{ pageConf.read_only ? t('page.readOnly') : pageConf.can_edit ? t('page.editable') : t('page.view') }}
+        </span>
+        <div class="ml-auto flex items-center gap-1">
+          <LanguageSwitcher />
+          <ThemeButton />
         </div>
+        <SharedSpaceAction v-if="/^[REA]/.test(String(route.params.pageId || ''))" class="w-full sm:w-auto max-sm:[&>button]:w-full" :page-id="String(route.params.pageId)" :page="page" :before-action="autoSave.flush" :unavailable="loading || !!error && !needLogin" />
       </div>
     </nav>
-
-    <!-- Main Content -->
-    <main class="max-w-6xl mx-auto px-6 lg:px-8 py-8">
+    <SaveStatus :saving="autoSave.isSaving.value" :saved="autoSave.showSavedMessage.value" :error="autoSave.saveError.value" @retry="retrySave" />
+    <main class="board !max-w-7xl" :class="{ compact }">
       <!-- Loading -->
       <div v-if="loading" class="flex justify-center py-24">
         <div class="animate-spin rounded-full h-10 w-10 border-2 border-gray-900 border-t-transparent"></div>
@@ -77,79 +46,29 @@
 
       <!-- Page Content -->
       <div v-else-if="page" class="animate-fade-in">
-        <!-- Search Bar -->
-        <div 
-          v-if="showSearchBar"
-          ref="searchContainerRef"
-          class="mb-6 animate-fade-in"
+        <BoardHeader
+          v-model:query="searchQuery"
+          v-model:sublink="activeSublink"
+          v-model:compact="compact"
+          :page="page"
+          :collections="localCollections"
         >
-          <div class="relative max-w-2xl mx-auto">
-            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-              <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </div>
-            <input
-              ref="searchInputRef"
-              v-model="searchQuery"
-              type="text"
-              :placeholder="t('page.searchPlaceholder')"
-              :aria-label="t('page.searchPlaceholder')"
-              class="w-full pl-12 pr-10 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-all text-gray-900 placeholder-gray-400 dark:bg-slate-800 dark:text-slate-100 dark:border-slate-600 dark:focus:ring-violet-500"
-            />
-            <button
-              v-if="searchQuery"
-              :aria-label="t('modal.clear')"
-              @click="clearSearch"
-              class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-600 transition-colors"
-            >
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-          <p v-if="searchQuery && filteredCollectionsCount === 0" class="text-center text-gray-500 mt-4">
-            {{ t('page.noMatchingLinks') }}
-          </p>
-        </div>
-
-        <!-- Header -->
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between mb-8">
-          <div class="flex-1">
-            <h1 class="text-3xl font-bold text-gray-900 dark:text-slate-100 mb-2">{{ page.title }}</h1>
-            <p v-if="page.brief" class="text-gray-500 dark:text-slate-400">{{ page.brief }}</p>
-          </div>
-          
-          <!-- Search Button -->
-          <div class="flex items-center gap-1.5 sm:ml-6">
-            <button v-if="pageConf?.can_edit && !authStore.isLoggedIn" class="btn-compact btn-primary" @click="goToLogin">
-              {{ t('sharedSpace.loginToEdit') }}
-            </button>
-            <button
-              :aria-label="t('page.searchPlaceholder')"
-                :aria-expanded="showSearchBar"
-                @click="toggleSearch"
-              data-search-button
-              class="btn-compact btn-secondary flex items-center justify-center w-8 h-8 focus:ring-0 focus:ring-offset-0"
-              :class="{ 'bg-gray-900 text-white hover:bg-gray-800': showSearchBar }"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </button>
-          </div>
-        </div>
+          <button v-if="pageConf?.can_edit && !authStore.isLoggedIn" class="btn-compact btn-primary" @click="goToLogin">
+            {{ t('sharedSpace.loginToEdit') }}
+          </button>
+        </BoardHeader>
 
         <!-- Collections Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="collections-grid">
           <LinkCollection
             v-for="(collection, index) in localCollections"
             :key="collection.__idx"
             :collection="collection"
             :collectionIndex="index"
-              :page-key="page?.page_id"
+            :page-key="page?.page_id"
             :canEdit="canEdit"
             :searchQuery="searchQuery"
+            :activeSublink="activeSublink"
             :transfer-label="t('collection.duplicateCollection')"
             @update-title="(title, done) => updateCollectionTitle(index, title, done)"
             @update-link="(linkIndex, link, done) => updateLink(index, linkIndex, link, done)"
@@ -160,7 +79,7 @@
         </div>
 
         <!-- Page Info -->
-        <div class="mt-8 pt-6 border-t border-gray-200 text-sm text-gray-400">
+        <div v-if="page.update_time" class="mt-8 pt-6 border-t border-gray-200 dark:border-slate-700 text-sm text-gray-500 dark:text-slate-400">
           <p>{{ t('page.updated') }} {{ formatDate(page.update_time) }}</p>
         </div>
       </div>
@@ -179,12 +98,17 @@
 </template>
 
 <script setup>
+import BoardHeader from '@/components/BoardHeader.vue'
+import { useBoardView } from '@/composables/useBoardView'
+import BrandLogo from '@/components/BrandLogo.vue'
+import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
+import ThemeButton from '@/components/ThemeButton.vue'
 import SaveStatus from '@/components/SaveStatus.vue'
 import SharedSpaceAction from '@/components/SharedSpaceAction.vue'
 import { persistPageMutation, appendLinks } from '@/utils/pageMutation'
 import { onBeforeRouteLeave, onBeforeRouteUpdate } from 'vue-router'
 import { persistLinkEdit } from '@/utils/linkEditor'
-import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { getPage, updatePage } from '@/api/space'
@@ -203,7 +127,7 @@ import {
 
 const route = useRoute()
 const router = useRouter()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const authStore = useAuthStore()
 
 const page = ref(null)
@@ -211,69 +135,7 @@ const loading = ref(false)
 const error = ref('')
 const needLogin = ref(false)
 
-// Search state
-const showSearchBar = ref(false)
-const searchQuery = ref('')
-const searchInputRef = ref(null)
-const searchContainerRef = ref(null)
-
-// Handle click outside to close search bar
-const handleClickOutside = (event) => {
-  if (!showSearchBar.value) return
-  
-  // Check if click is outside search container and search button
-  const isOutsideContainer = searchContainerRef.value && !searchContainerRef.value.contains(event.target)
-  const isOutsideButton = !event.target.closest('[data-search-button]')
-  
-  if (isOutsideContainer && isOutsideButton) {
-    showSearchBar.value = false
-    searchQuery.value = ''
-  }
-}
-
-// Toggle search bar
-const toggleSearch = () => {
-  showSearchBar.value = !showSearchBar.value
-  if (showSearchBar.value) {
-    nextTick(() => {
-      searchInputRef.value?.focus()
-      document.addEventListener('click', handleClickOutside)
-    })
-  } else {
-    searchQuery.value = ''
-    document.removeEventListener('click', handleClickOutside)
-  }
-}
-
-// Clear search
-const clearSearch = () => {
-  searchQuery.value = ''
-  searchInputRef.value?.focus()
-}
-
-// Count filtered collections (for showing "no results" message)
-const filteredCollectionsCount = computed(() => {
-  if (!searchQuery.value) return localCollections.value.length
-  
-  const query = searchQuery.value.toLowerCase()
-  return localCollections.value.filter(collection => {
-    const links = collection.links || []
-    return links.some(link => {
-      // Check title
-      if (link.title?.toLowerCase().includes(query)) return true
-      // Check URL
-      if (link.url?.toLowerCase().includes(query)) return true
-      // Check tags
-      if (link.tags?.some(tag => tag.toLowerCase().includes(query))) return true
-      // Check sub_links title and url
-      if (link.sub_links?.some(subLink => 
-        subLink.sub_title?.toLowerCase().includes(query) ||
-        subLink.sub_url?.toLowerCase().includes(query)
-      )) return true
-      return false
-    })
-  }).length
-})
+const { searchQuery, activeSublink, compact } = useBoardView(() => route.params.pageId)
 
 // Page config
 const pageConf = computed(() => page.value?.page_conf)
@@ -351,7 +213,7 @@ watch(() => page.value, (newPage) => {
 const formatDate = (timestamp) => {
   if (!timestamp) return '-'
   const date = new Date(timestamp * 1000)
-  return date.toLocaleString('zh-CN')
+  return date.toLocaleString(locale.value)
 }
 
 const goToLogin = () => {
@@ -442,8 +304,4 @@ const copyCollection = (index) => {
 
 watch(() => route.params.pageId, loadPage, { immediate: true })
 
-// Cleanup event listener on unmount
-onUnmounted(() => {
-  document.removeEventListener('click', handleClickOutside)
-})
 </script>

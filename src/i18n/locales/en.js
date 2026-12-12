@@ -60,6 +60,18 @@ export default {
     backToHome: 'Home'
   },
   home: {
+    heading: 'Save links.',
+    accent: 'Find them faster.',
+    summary: 'Organize bookmarks into collections, search across a page and share it with one link.',
+    samples: 'Sample bookmarks',
+    design: 'Design',
+    development: 'Development',
+    productivity: 'Productivity',
+    list: 'List view',
+    compact: 'Compact view',
+    empty: 'Add a link or import your browser bookmarks to get started.',
+    tryDemo: 'Try the demo',
+    menu: 'Navigation menu',
     productType: 'Online bookmark manager',
     tagline: 'Save links, free your mind',
     description: 'An open-source online bookmark manager. Organize links into pages and collections, search your saved resources, and share them with others.',

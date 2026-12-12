@@ -14,7 +14,7 @@
   >
     <div class="space-y-5">
       <label class="editor-field">
-        <span>{{ t('modal.pageName') }} <span class="text-violet-500" aria-hidden="true">*</span></span>
+        <span>{{ t('modal.pageName') }} <span class="text-brand-500" aria-hidden="true">*</span></span>
         <input v-model="form.title" class="editor-control" required autofocus :placeholder="t('modal.enterPageTitle')" />
       </label>
       <label class="editor-field">
@@ -23,7 +23,7 @@
       </label>
       <section class="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
         <button type="button" class="flex w-full items-center gap-3 bg-slate-50/70 px-4 py-4 text-left dark:bg-slate-900/30" :aria-expanded="showFirstLink" @click="showFirstLink = !showFirstLink">
-          <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-violet-600 shadow-sm dark:bg-slate-800 dark:text-violet-300"><LinkIcon class="size-5" /></span>
+          <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-brand-600 shadow-sm dark:bg-slate-800 dark:text-brand-300"><LinkIcon class="size-5" /></span>
           <span class="min-w-0 flex-1"><span class="block text-sm font-semibold">{{ t('modal.addFirstLink') }}</span><span class="mt-1 block text-xs text-slate-500 dark:text-slate-400">{{ copy.firstLink }}</span></span>
           <ChevronUpIcon v-if="showFirstLink" class="size-4 text-slate-400" /><ChevronDownIcon v-else class="size-4 text-slate-400" />
         </button>

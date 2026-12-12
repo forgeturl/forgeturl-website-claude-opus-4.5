@@ -1,139 +1,48 @@
 <template>
-  <div 
-    class="group flex items-center gap-1 relative max-w-full"
-    :class="{ 'cursor-grab': canEdit }"
-  >
-    <!-- Drag Handle (visible on hover in edit mode) -->
-    <div 
-      v-if="canEdit"
-      class="link-drag-handle flex-shrink-0 w-4 h-4 flex items-center justify-center cursor-grab opacity-0 group-hover:opacity-100 transition-opacity -ml-5"
-    >
-      <svg class="w-3 h-3 text-gray-300 dark:text-slate-500" fill="currentColor" viewBox="0 0 20 20">
-        <path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/>
-      </svg>
-    </div>
-
-    <!-- Link Text -->
-    <div class="min-w-0 relative flex-1">
-      <!-- Read-only mode: normal link -->
-      <a
-        v-if="!canEdit && isClickable"
-        :href="effectiveUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hover:font-semibold transition-all no-underline block truncate"
-        :class="isActiveSublinkMode ? 'text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300' : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-100'"
-        :title="link.title || t('collection.untitled')"
-      >
-        <span v-if="titleMatchesQuery" v-html="highlightedTitle"></span>
-        <span v-else>{{ link.title || t('collection.untitled') }}</span>
-      </a>
-      
-      <!-- Read-only mode: no link (sub_url is empty) -->
-      <span
-        v-else-if="!canEdit && !isClickable"
-        class="block truncate cursor-default"
-        :class="isActiveSublinkMode ? 'text-amber-600/60 dark:text-amber-400/60' : 'text-gray-400 dark:text-slate-500'"
-        :title="link.title || t('collection.untitled')"
-      >
-        <span v-if="titleMatchesQuery" v-html="highlightedTitle"></span>
-        <span v-else>{{ link.title || t('collection.untitled') }}</span>
-      </span>
-      
-      <!-- Edit mode: click to open, long press to edit -->
-      <a
-        v-else-if="canEdit && isClickable"
-        :href="effectiveUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hover:font-semibold transition-all no-underline select-none block truncate"
-        :class="isActiveSublinkMode ? 'text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300' : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-100'"
-        :title="link.title || t('collection.untitled')"
-        @click="handleClick"
-        @mousedown="handleMouseDown"
-        @mouseup="handleMouseUp"
-        @mouseleave="handleMouseLeave"
-        @touchstart="handleTouchStart"
-        @touchend="handleTouchEnd"
-        @touchmove="handleTouchMove"
-      >
-        <span v-if="titleMatchesQuery" v-html="highlightedTitle"></span>
-        <span v-else>{{ link.title || t('collection.untitled') }}</span>
-      </a>
-      
-      <!-- Edit mode: no link (sub_url is empty), but still allow long press to edit -->
-      <span
-        v-else
-        class="block truncate select-none"
-        :class="isActiveSublinkMode ? 'text-amber-600/60 dark:text-amber-400/60 cursor-default' : 'text-gray-500 dark:text-slate-400 hover:text-gray-900 dark:hover:text-slate-100 cursor-pointer'"
-        :title="link.title || t('collection.untitled')"
-        @mousedown="handleMouseDown"
-        @mouseup="handleMouseUp"
-        @mouseleave="handleMouseLeave"
-        @touchstart="handleTouchStart"
-        @touchend="handleTouchEnd"
-        @touchmove="handleTouchMove"
-      >
-        <span v-if="titleMatchesQuery" v-html="highlightedTitle"></span>
-        <span v-else>{{ link.title || t('collection.untitled') }}</span>
-      </span>
-      
-      <!-- Sub Links Star Icon with Dropdown -->
-      <div 
-        v-if="hasSubLinks" 
-        ref="subLinksContainer"
-        class="absolute -top-1 -right-3 inline-block"
-        @mouseenter="handleMouseEnter"
-        @mouseleave="showSubLinksDropdown = false"
-      >
-        <span 
-          class="sub-links-trigger cursor-pointer transition-colors text-xs"
-          :class="subLinksMatchQuery ? 'text-red-500 hover:text-red-600' : 'text-amber-500 hover:text-amber-600'"
-        >
-          ✦
-        </span>
-        
-        <!-- Sub Links Dropdown -->
-        <div 
-          v-show="showSubLinksDropdown"
-          ref="dropdownRef"
-          class="sub-links-dropdown absolute top-0 pt-5 z-50"
-          :class="dropdownOnLeft ? 'right-0' : 'left-0'"
-        >
-          <div class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-lg dark:shadow-xl dark:shadow-black/30 py-1 min-w-[180px] max-w-[300px]">
-            <template v-for="(subLink, index) in link.sub_links" :key="index">
-              <a
-                v-if="subLink.sub_url?.trim()"
-                :href="subLink.sub_url.trim()"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="block px-3 py-2 text-sm text-gray-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-700 hover:text-blue-600 dark:hover:text-violet-400 transition-colors truncate"
-                :title="subLink.sub_title"
-              >
-                {{ subLink.sub_title || t('collection.unnamedSubLink') }}
-              </a>
-              <span
-                v-else
-                role="link"
-                aria-disabled="true"
-                class="block px-3 py-2 text-sm text-gray-500 dark:text-slate-400 cursor-default truncate"
-                :title="subLink.sub_title"
-              >
-                {{ subLink.sub_title || t('collection.unnamedSubLink') }}
-              </span>
-            </template>
-          </div>
+  <div class="bookmark-row" :class="{ 'can-edit': canEdit, 'sub-selected': activeSublink }">
+    <span v-if="canEdit" class="link-drag-handle" :title="t('linkEditor.drag')">
+      <Bars2Icon />
+    </span>
+    <component :is="effectiveUrl ? 'a' : 'span'" class="bookmark" :href="effectiveUrl || undefined"
+      :target="effectiveUrl ? '_blank' : undefined" :rel="effectiveUrl ? 'noopener noreferrer' : undefined"
+      :aria-label="label" :title="label" @click="handleClick"
+      @mousedown="handleMouseDown" @mouseup="handleMouseUp" @mouseleave="handleMouseLeave"
+      @touchstart="handleTouchStart" @touchend="handleTouchEnd" @touchcancel="handleTouchMove" @touchmove="handleTouchMove">
+      <SiteMark :url="effectiveUrl || link.url" :title="label" />
+      <span class="truncate">{{ highlight.before }}<mark v-if="highlight.match">{{ highlight.match }}</mark>{{ highlight.after }}</span>
+    </component>
+    <span v-if="host" class="host" aria-hidden="true">{{ host }}</span>
+    <div v-if="link.sub_links?.length" ref="container" class="sub-menu"
+      @mouseenter="hoverOpen" @mouseleave="hoverClose" @focusout="focusOut" @keydown.esc.stop="closeMenu">
+      <button type="button" ref="trigger" class="icon-control sub-links-trigger" :aria-expanded="open"
+        :class="{ matched: subMatches }" :title="t('modal.subLinks')" @click="toggle">
+        <SparklesIcon />
+      </button>
+      <div v-if="open" class="sub-links-dropdown" :style="{ right: offset + 'px' }">
+        <div>
+          <template v-for="(sub, index) in link.sub_links" :key="index">
+            <a v-if="sub.sub_url?.trim()" :href="sub.sub_url.trim()" target="_blank" rel="noopener noreferrer" :title="sub.sub_title">
+              {{ sub.sub_title || t('collection.unnamedSubLink') }}
+            </a>
+            <span v-else role="link" aria-disabled="true" :title="sub.sub_title">
+              {{ sub.sub_title || t('collection.unnamedSubLink') }}
+            </span>
+          </template>
         </div>
       </div>
     </div>
-    <button v-if="canEdit" type="button" class="ml-3 flex size-7 shrink-0 items-center justify-center rounded-md text-slate-400 hover:bg-violet-50 hover:text-violet-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500 dark:hover:bg-slate-700 dark:hover:text-violet-300" :aria-label="`${t('modal.editLink')} ${link.title || ''}`" :title="t('modal.editLink')" @click.stop="emit('edit')"><PencilSquareIcon class="size-3.5" /></button>
+    <button v-if="canEdit" type="button" class="icon-control edit-link"
+      :aria-label="t('modal.editLink') + ' ' + label" :title="t('modal.editLink')" @click.stop="emit('edit')">
+      <PencilSquareIcon />
+    </button>
   </div>
 </template>
 
 <script setup>
-import { PencilSquareIcon } from '@heroicons/vue/24/outline'
-import { ref, computed, nextTick } from 'vue'
+import { Bars2Icon, PencilSquareIcon, SparklesIcon } from '@heroicons/vue/24/outline'
+import { ref, computed, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import SiteMark from './SiteMark.vue'
 
 const props = defineProps({
   link: {
@@ -161,89 +70,60 @@ const props = defineProps({
 const { t } = useI18n()
 const emit = defineEmits(['edit'])
 
-// Sub links dropdown state
-const showSubLinksDropdown = ref(false)
-const dropdownOnLeft = ref(false)
-const subLinksContainer = ref(null)
-const dropdownRef = ref(null)
-
-// Check if link has sub_links
-const hasSubLinks = computed(() => {
-  return props.link.sub_links && props.link.sub_links.length > 0
-})
-
-// Check if link is in active sublink mode
-const isActiveSublinkMode = computed(() => {
-  return !!props.activeSublink
-})
-
-// Get the URL to use (original or sublink URL if activeSublink is set)
+const label = computed(() => props.link.title || t('collection.untitled'))
 const effectiveUrl = computed(() => {
-  if (!props.activeSublink) return props.link.url
-  // Find the first sublink with matching title
-  const matchingSublink = props.link.sub_links?.find(
-    subLink => subLink.sub_title?.trim() === props.activeSublink
-  )
-  // Return sublink URL if exists, otherwise null (no navigation)
-  return matchingSublink?.sub_url || null
+  if (!props.activeSublink) return props.link.url?.trim()
+  return props.link.sub_links?.find(sub => sub.sub_title?.trim() === props.activeSublink)?.sub_url?.trim()
+})
+const host = computed(() => {
+  try {
+    const domain = new URL(effectiveUrl.value).hostname.replace(/^www\./, '')
+    return domain === label.value ? '' : domain
+  } catch { return '' }
 })
 
-// Check if the link should be clickable
-const isClickable = computed(() => {
-  return !!effectiveUrl.value
+// Keep all parts of the title as text, including user-provided markup.
+const highlight = computed(() => {
+  const text = label.value
+  const query = props.searchQuery
+  const start = query ? text.toLowerCase().indexOf(query.toLowerCase()) : -1
+  if (start < 0) return { before: text }
+  const end = start + query.length
+  return { before: text.slice(0, start), match: text.slice(start, end), after: text.slice(end) }
+})
+const subMatches = computed(() => {
+  const term = props.searchQuery.toLowerCase()
+  return term && props.link.sub_links?.some(sub =>
+    sub.sub_title?.toLowerCase().includes(term) || sub.sub_url?.toLowerCase().includes(term))
 })
 
-// Highlight matching text in title
-const highlightedTitle = computed(() => {
-  const title = props.link.title || 'Untitled'
-  if (!props.searchQuery) return title
-  
-  const query = props.searchQuery.toLowerCase()
-  const lowerTitle = title.toLowerCase()
-  const index = lowerTitle.indexOf(query)
-  
-  if (index === -1) return title
-  
-  // Return highlighted HTML
-  const before = title.slice(0, index)
-  const match = title.slice(index, index + props.searchQuery.length)
-  const after = title.slice(index + props.searchQuery.length)
-  
-  return `${before}<span class="text-red-500 font-semibold">${match}</span>${after}`
-})
-
-// Check if title matches search query (for determining if we should use v-html)
-const titleMatchesQuery = computed(() => {
-  if (!props.searchQuery) return false
-  const title2 = props.link.title || t('collection.untitled')
-  return title2.toLowerCase().includes(props.searchQuery.toLowerCase())
-})
-
-// Check if sub_links match search query (for highlighting the star icon)
-const subLinksMatchQuery = computed(() => {
-  if (!props.searchQuery) return false
-  const query = props.searchQuery.toLowerCase()
-  return props.link.sub_links?.some(subLink => 
-    subLink.sub_title?.toLowerCase().includes(query)
-  ) || false
-})
-
-// Handle mouse enter - check position and show dropdown
-const handleMouseEnter = () => {
-  showSubLinksDropdown.value = true
-  
-  // Check if dropdown would overflow right side of screen
-  nextTick(() => {
-    if (subLinksContainer.value && dropdownRef.value) {
-      const containerRect = subLinksContainer.value.getBoundingClientRect()
-      const dropdownWidth = 180 // min-w-[180px]
-      const rightSpace = window.innerWidth - containerRect.right
-      
-      // If right space is less than dropdown width, show on left
-      dropdownOnLeft.value = rightSpace < dropdownWidth
-    }
-  })
+const container = ref(null)
+const trigger = ref(null)
+const open = ref(false)
+const offset = ref(0)
+let pinned = false
+function showMenu() {
+  const right = trigger.value.getBoundingClientRect().right
+  offset.value = Math.min(0, right - 222)
+  open.value = true
 }
+function hideMenu() {
+  pinned = false
+  open.value = false
+  document.removeEventListener('pointerdown', outside)
+}
+function outside(event) { if (!container.value?.contains(event.target)) hideMenu() }
+function closeMenu() { hideMenu(); trigger.value?.focus() }
+function toggle() {
+  if (pinned) return hideMenu()
+  pinned = true
+  showMenu()
+  document.addEventListener('pointerdown', outside)
+}
+function hoverOpen() { if (window.matchMedia('(hover: hover)').matches) showMenu() }
+function hoverClose() { if (!pinned && !container.value?.contains(document.activeElement)) hideMenu() }
+function focusOut(event) { if (!container.value?.contains(event.relatedTarget)) hideMenu() }
+onUnmounted(() => { clearTimeout(longPressTimer); hideMenu() })
 
 // Long press detection
 let longPressTimer = null
@@ -253,7 +133,6 @@ let isLongPress = false
 // Mouse handlers (desktop)
 const handleMouseDown = (e) => {
   if (!props.canEdit) return
-  
   isLongPress = false
   longPressTimer = setTimeout(() => {
     isLongPress = true
@@ -278,7 +157,6 @@ const handleMouseLeave = () => {
 // Touch handlers (mobile)
 const handleTouchStart = (e) => {
   if (!props.canEdit) return
-  
   isLongPress = false
   longPressTimer = setTimeout(() => {
     isLongPress = true
@@ -315,3 +193,42 @@ const handleClick = (e) => {
   // Otherwise, let the default <a> behavior happen (navigate to link)
 }
 </script>
+
+<style scoped>
+.bookmark-row { position: relative; width: 100%; max-width: 100%; display: flex; align-items: center; min-height: 42px; gap: 3px; padding: 0 4px 0 8px; border-radius: 9px; }
+.bookmark-row:hover, .bookmark-row:focus-within { background: var(--canvas); }
+.bookmark { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; min-width: 0; flex: 1; padding: 10px 0; }
+.can-edit .bookmark { user-select: none; }
+span.bookmark { opacity: .5; }
+a.bookmark:hover { color: var(--accent); }
+mark { background: #ffe6a4; color: #493811; border-radius: 3px; }
+.host { font-size: 12px; color: var(--muted); max-width: 39%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; }
+.link-drag-handle { display: grid; place-items: center; position: absolute; z-index: 1; left: 6px; width: 26px; height: 32px; cursor: grab; background: var(--canvas); border-radius: 5px; color: var(--muted); touch-action: none; }
+.link-drag-handle svg { width: 18px; }
+.bookmark-row:not(:hover) .link-drag-handle { opacity: 0; }
+.icon-control { width: 28px; height: 30px; }
+.icon-control svg { width: 16px; height: 16px; }
+.sub-links-trigger, .sub-selected .bookmark { color: #b06d08; }
+.dark .sub-links-trigger, .dark .sub-selected .bookmark { color: #ffd17a; }
+.sub-links-trigger.matched { background: #ffe6a4; color: #784209; }
+.sub-menu { position: relative; margin-left: auto; display: flex; }
+.sub-links-dropdown { position: absolute; z-index: 15; top: 100%; width: min(210px, 85vw); padding-top: 4px; }
+.sub-links-dropdown > div { background: var(--panel); border: 1px solid var(--line); padding: 4px; border-radius: 12px; box-shadow: 0 9px 30px #00130e21; max-height: 240px; overflow-y: auto; }
+.sub-links-dropdown :is(a,span) { display: block; font-size: 14px; line-height: 1.4; padding: 9px 12px; border-radius: 7px; overflow-wrap: anywhere; }
+.sub-links-dropdown a:hover { background: var(--tint); color: var(--accent); }
+.sub-links-dropdown span { opacity: .55; cursor: default; }
+.compact .bookmark-row { width: auto; padding-right: 0; min-height: 34px; }
+.compact .host { display: none; }
+.compact .bookmark { padding: 6px 0; gap: 7px; }
+@media (hover: hover) {
+  .bookmark-row:not(:hover):not(:focus-within) .edit-link { opacity: 0; pointer-events: none; }
+  .can-edit:not(:has(.sub-menu)) .host { margin-right: -30px; }
+  .can-edit:is(:hover,:focus-within):not(:has(.sub-menu)) .host { visibility: hidden; }
+}
+@media (pointer: coarse) {
+  .link-drag-handle { position: static; opacity: 1 !important; background: transparent; width: 22px; margin-left: -6px; color: var(--muted); }
+  .bookmark-row { min-height: 46px; }
+  .icon-control { width: 32px; height: 36px; }
+  .can-edit .host { display: none; }
+}
+</style>

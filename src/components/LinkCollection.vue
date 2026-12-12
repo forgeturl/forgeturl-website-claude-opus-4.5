@@ -3,71 +3,31 @@
     v-show="!shouldHide"
     :data-link-collection="canEdit ? collection.__idx : undefined"
     @dragover="canEdit && $event.preventDefault()"
-    class="flex flex-col border border-gray-200 dark:border-slate-700 rounded-xl p-4 hover:border-gray-900 dark:hover:border-violet-500 transition-colors relative group bg-white dark:bg-slate-800"
+    class="collection group"
   >
-    <!-- Drag Handle for Collection (top-left, only in edit mode) -->
-    <div 
-      v-if="canEdit"
-      class="collection-drag-handle absolute -top-2 -left-2 w-6 h-6 bg-white dark:bg-slate-700 border border-gray-300 dark:border-slate-600 rounded-full flex items-center justify-center cursor-move opacity-0 group-hover:opacity-100 transition-opacity"
-      @mousedown.stop
-      @touchstart.stop
-    >
-      <svg class="w-3 h-3 text-gray-400 dark:text-slate-400" fill="currentColor" viewBox="0 0 20 20">
-        <path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/>
-      </svg>
-    </div>
-
-    <!-- Copy/move Button (top-left offset, only in edit mode) -->
-    <button
-      v-if="canEdit"
-      type="button"
-      @click="handleTransferCollection"
-      class="absolute -top-2 left-6 w-6 h-6 bg-white dark:bg-slate-700 border border-gray-300 dark:border-slate-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:border-blue-300 dark:hover:border-blue-500 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all hover:scale-110"
-      :title="transferLabel || t('collection.transferCollection')"
-      :aria-label="transferLabel || t('collection.transferCollection')"
-    >
-      <svg class="w-3 h-3 text-gray-400 dark:text-slate-400 hover:text-blue-500 dark:hover:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-      </svg>
-    </button>
-
-    <div v-if="canEdit" class="absolute right-2 top-2 flex items-center">
-      <button type="button" class="flex size-7 items-center justify-center rounded-lg text-slate-400 hover:bg-violet-50 hover:text-violet-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500 dark:hover:bg-slate-700" :aria-label="t('modal.addLink')" :title="t('modal.addLink')" @click="emit('add-link')"><PlusIcon class="size-5" /></button>
-      <button type="button" class="flex size-7 items-center justify-center rounded-lg text-slate-400 hover:bg-violet-50 hover:text-violet-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500 dark:hover:bg-slate-700" :aria-label="t('modal.editFolderName')" :title="t('modal.editFolderName')" @click="openTitleModal"><PencilSquareIcon class="size-4" /></button>
-    </div>
-    <!-- Collection Title -->
-    <div class="mb-3" :class="canEdit ? 'px-14' : 'px-6'">
-      <h3 
-        v-if="collection.title"
-        class="text-base font-semibold text-gray-900 dark:text-slate-100 text-center"
-      >
-        <span
-          class="select-none"
-          :class="{ 'cursor-pointer hover:text-blue-600 dark:hover:text-violet-400 transition-colors': canEdit }"
-          @mousedown="handleTitleMouseDown"
-          @mouseup="handleTitleMouseUp"
-          @mouseleave="handleTitleMouseLeave"
-          @touchstart="handleTitleTouchStart"
-          @touchend="handleTitleTouchEnd"
-          @touchmove="handleTitleTouchMove"
-        >{{ collection.title }}</span>
+    <header class="collection-head">
+      <div :class="{ 'collection-drag-handle': canEdit }" :title="canEdit ? t('linkEditor.drag') : undefined">
+        <FolderIcon class="folder" :class="folderColors[collectionIndex % folderColors.length]" />
+        <ArrowsPointingOutIcon v-if="canEdit" class="move" />
+      </div>
+      <h3 :title="collection.title || t('collection.unnamedCollection')"
+        @mousedown="handleTitleMouseDown" @mouseup="handleTitleMouseUp" @mouseleave="handleTitleMouseLeave"
+        @touchstart="handleTitleTouchStart" @touchend="handleTitleTouchEnd" @touchmove="handleTitleTouchMove">
+        {{ collection.title || t('collection.unnamedCollection') }}
       </h3>
-      <h3 
-        v-else
-        class="text-base font-semibold text-gray-400 dark:text-slate-500 text-center"
-      >
-        <span
-          class="select-none"
-          :class="{ 'cursor-pointer hover:text-gray-600 dark:hover:text-slate-300 transition-colors': canEdit }"
-          @mousedown="handleTitleMouseDown"
-          @mouseup="handleTitleMouseUp"
-          @mouseleave="handleTitleMouseLeave"
-          @touchstart="handleTitleTouchStart"
-          @touchend="handleTitleTouchEnd"
-          @touchmove="handleTitleTouchMove"
-        >{{ t('collection.unnamedCollection') }}</span>
-      </h3>
-    </div>
+      <span class="link-count">{{ filteredLinksWithSublink.length }}</span>
+      <div v-if="canEdit" class="collection-actions">
+        <button type="button" class="icon-control" :title="transferLabel || t('collection.transferCollection')" @click="handleTransferCollection">
+          <DocumentDuplicateIcon />
+        </button>
+        <button type="button" class="icon-control" :title="t('modal.editFolderName')" @click="openTitleModal">
+          <PencilSquareIcon />
+        </button>
+        <button type="button" class="icon-control" :title="t('modal.addLink')" @click="emit('add-link')">
+          <PlusIcon />
+        </button>
+      </div>
+    </header>
 
     <!-- Links (Draggable in edit mode) -->
     <draggable
@@ -83,15 +43,18 @@
       :scrollSensitivity="100"
       :scrollSpeed="80"
       :bubbleScroll="true"
-      class="links-draggable flex flex-wrap grow content-start items-start gap-x-10 gap-y-2 min-h-[60px] relative -mx-4 -mb-4 pl-9 pr-4 pb-4"
-      @change="handleLinksChange"
+      class="links-draggable bookmark-list"
+      @add="handleLinksChange"
+      @remove="handleLinksChange"
+      @update="handleLinksChange"
       @start="handleDragStart"
       @end="handleDragEnd"
     >
       <template #item="{ element: link, index }">
         <LinkItem
-          v-show="linkMatchesQuery(link, searchQuery) && linkMatchesActiveSublink(link)"
+          v-show="matchesBookmark(link, searchQuery, activeSublink)"
           :link="link"
+          :data-link-key="link.__idx"
           :linkIndex="index"
           :canEdit="true"
           :searchQuery="searchQuery"
@@ -111,7 +74,7 @@
     </draggable>
 
     <!-- Links (Read-only) -->
-    <div v-else class="flex flex-wrap gap-x-10 gap-y-2">
+    <div v-else class="bookmark-list">
       <LinkItem
         v-for="(link, linkIndex) in filteredLinksWithSublink"
         :key="linkIndex"
@@ -145,8 +108,10 @@
 </template>
 
 <script setup>
-import { PencilSquareIcon, PlusIcon } from '@heroicons/vue/24/outline'
-import { ref, watch, computed } from 'vue'
+import { FolderIcon } from '@heroicons/vue/24/solid'
+import { matchesBookmark } from '@/utils/bookmarkSearch'
+import { ArrowsPointingOutIcon, DocumentDuplicateIcon, PencilSquareIcon, PlusIcon } from '@heroicons/vue/24/outline'
+import { ref, watch, computed, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import draggable from 'vuedraggable'
 import LinkItem from './LinkItem.vue'
@@ -199,49 +164,10 @@ watch(() => props.collection.links, (newLinks) => {
   localLinks.value = JSON.parse(JSON.stringify(newLinks || []))
 }, { immediate: true, deep: true })
 
-// Check if a link matches the search query
-const linkMatchesQuery = (link, query) => {
-  if (!query) return true
-  const lowerQuery = query.toLowerCase()
-  
-  // Check title
-  if (link.title?.toLowerCase().includes(lowerQuery)) return true
-  // Check URL
-  if (link.url?.toLowerCase().includes(lowerQuery)) return true
-  // Check tags
-  if (link.tags?.some(tag => tag.toLowerCase().includes(lowerQuery))) return true
-  // Check sub_links title and url
-  if (link.sub_links?.some(subLink => 
-    subLink.sub_title?.toLowerCase().includes(lowerQuery) ||
-    subLink.sub_url?.toLowerCase().includes(lowerQuery)
-  )) return true
-  
-  return false
-}
-
-// Check if a link has the active sublink
-const linkMatchesActiveSublink = (link) => {
-  if (!props.activeSublink) return true
-  return link.sub_links?.some(subLink => subLink.sub_title?.trim() === props.activeSublink)
-}
-
-// Filtered links based on search query
-const filteredLinks = computed(() => {
-  if (!props.searchQuery) return localLinks.value
-  return localLinks.value.filter(link => linkMatchesQuery(link, props.searchQuery))
-})
-
-// Filtered links based on both search query and active sublink
-const filteredLinksWithSublink = computed(() => {
-  let links = localLinks.value
-  if (props.searchQuery) {
-    links = links.filter(link => linkMatchesQuery(link, props.searchQuery))
-  }
-  if (props.activeSublink) {
-    links = links.filter(link => linkMatchesActiveSublink(link))
-  }
-  return links
-})
+const folderColors = ['text-amber-500', 'text-blue-500', 'text-emerald-500', 'text-violet-400', 'text-rose-400', 'text-orange-400']
+const filteredLinksWithSublink = computed(() =>
+  localLinks.value.filter(link => matchesBookmark(link, props.searchQuery, props.activeSublink))
+)
 
 // Should hide collection if no links match
 const shouldHide = computed(() => {
@@ -254,6 +180,7 @@ const showTitleModal = ref(false)
 
 // Long press for title (same behavior as LinkItem)
 let titleLongPressTimer = null
+onUnmounted(() => clearTimeout(titleLongPressTimer))
 const longPressDelay = 500
 
 // Mouse handlers (desktop) - long press to edit
@@ -329,10 +256,7 @@ const handleSaveLinkEdit = (updatedLink, done) => {
 }
 
 // Draggable handlers
-let currentDragIndex = -1
-
 const handleDragStart = (evt) => {
-  currentDragIndex = evt.oldIndex
   const link = localLinks.value[evt.oldIndex]
   emit('link-drag-start', {
     linkIndex: evt.oldIndex,
@@ -342,18 +266,60 @@ const handleDragStart = (evt) => {
 }
 
 const handleDragEnd = (evt) => {
-  currentDragIndex = -1
   emit('link-drag-end', evt)
 }
 
 const handleLinksChange = (evt) => {
-  // Emit the entire updated links array to parent
-  // This covers all cases: move within, add from other, remove to other
+  // Sortable also reports provisional moves on Escape. Only commit completed drops.
+  const event = evt.originalEvent
+  if (['dragend', 'touchcancel', 'pointercancel'].includes(event?.type)) {
+    localLinks.value = JSON.parse(JSON.stringify(props.collection.links || []))
+    return
+  }
+  // A quick drag can cross several rows during Sortable's swap delay. Respect
+  // the final row under the pointer if the preview stopped one row short.
+  if (evt.from === evt.to && event?.type === 'drop') {
+    const target = event.target.closest('[data-link-key]')?.dataset.linkKey
+    const original = props.collection.links
+    const index = original.findIndex(link => link.__idx === target)
+    if ((evt.oldIndex > evt.newIndex && index >= 0 && index < evt.newIndex) ||
+        (evt.oldIndex < evt.newIndex && index > evt.newIndex)) {
+      localLinks.value.splice(index, 0, ...localLinks.value.splice(evt.newIndex, 1))
+    }
+  }
   emit('links-changed', localLinks.value)
 }
 </script>
 
 <style scoped>
+.collection {
+  min-width: 0; position: relative; display: flex; flex-direction: column;
+  border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow);
+  transition: border-color .15s;
+}
+.collection:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.collection-head { display: flex; align-items: center; gap: 9px; margin: 0 16px; padding: 13px 0; min-height: 58px; border-bottom: 1px solid var(--line); }
+.collection-head > div:first-child { flex: none; padding: 4px 0; }
+.folder, .move { width: 21px; height: 21px; }
+.collection-drag-handle { cursor: grab; touch-action: none; }
+.move, .collection-drag-handle:hover .folder { display: none; }
+.collection-drag-handle:hover .move { display: block; color: var(--accent); }
+h3 { min-width: 0; font-weight: 650; font-size: 16px; letter-spacing: -.015em; user-select: none; overflow-wrap: anywhere; }
+.link-count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.collection-actions { display: flex; margin-left: auto; margin-right: -6px; }
+.collection-actions .icon-control { width: 31px; height: 31px; }
+.collection-actions svg { width: 16px; height: 16px; }
+.collection-actions button:last-child svg { width: 20px; height: 20px; }
+@media (hover: hover) {
+  .collection:not(:hover):not(:focus-within) .collection-actions button:not(:last-child) { opacity: 0; }
+}
+.bookmark-list { flex: 1; position: relative; display: flex; flex-direction: column; align-items: flex-start; align-content: flex-start; gap: 1px; padding: 8px 10px 12px; min-height: 68px; }
+.compact .bookmark-list { flex-flow: row wrap; column-gap: 8px; }
+@media (pointer: coarse) {
+  .collection-actions .icon-control { width: 35px; height: 36px; }
+  .collection-head { padding-block: 9px; }
+}
+
 /* Hide empty state hint when there are items being dragged in */
 .links-draggable:has(.sortable-ghost) .empty-state-hint,
 .links-draggable:has(.link-drag-handle) .empty-state-hint {
@@ -379,72 +345,12 @@ const handleLinksChange = (evt) => {
   pointer-events: none;
 }
 
-/* Drop indicator - blue vertical line */
+/* Keep the target height stable when moving a row between collections. */
 .link-drop-indicator {
-  display: inline-block !important;
-  width: 3px !important;
-  min-width: 3px !important;
-  max-width: 3px !important;
-  height: 18px !important;
-  min-height: 18px !important;
-  max-height: 18px !important;
-  padding: 0 !important;
-  margin: 0 6px !important;
-  background: #3b82f6 !important;
-  border-radius: 2px !important;
-  border: none !important;
-  opacity: 1 !important;
-  box-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
-  overflow: hidden !important;
-  position: relative !important;
-  vertical-align: middle !important;
-  flex: none !important;
-  align-self: center !important;
+  height: 42px !important;
+  border: 1px dashed var(--accent);
+  background: var(--tint);
+  border-radius: 8px;
 }
-
-.dark .link-drop-indicator {
-  background: #8b5cf6 !important;
-  box-shadow: 0 0 10px rgba(139, 92, 246, 0.6);
-}
-
-.link-drop-indicator,
-.link-drop-indicator * {
-  box-sizing: border-box !important;
-}
-
-.link-drop-indicator > *,
-.link-drop-indicator > div,
-.link-drop-indicator > a,
-.link-drop-indicator .link-drag-handle,
-.link-drop-indicator .inline-block {
-  display: none !important;
-  visibility: hidden !important;
-  width: 0 !important;
-  height: 0 !important;
-  opacity: 0 !important;
-  position: absolute !important;
-  pointer-events: none !important;
-}
-
-/* Animated glow effect on indicator */
-.link-drop-indicator::before {
-  content: '';
-  position: absolute;
-  top: -100%;
-  left: 0;
-  right: 0;
-  height: 100%;
-  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.9), transparent);
-  animation: link-indicator-glow 1s ease-in-out infinite;
-}
-
-@keyframes link-indicator-glow {
-  0% {
-    top: -100%;
-  }
-  100% {
-    top: 200%;
-  }
-}
-
+.link-drop-indicator > * { visibility: hidden; }
 </style>

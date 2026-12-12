@@ -1,45 +1,9 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-slate-50 via-purple-50/30 to-fuchsia-50/40 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800 relative overflow-hidden transition-colors duration-300">
-    <!-- Background decoration -->
-    <div class="absolute inset-0 overflow-hidden pointer-events-none">
-      <div class="absolute -top-24 -right-24 w-96 h-96 bg-gradient-to-br from-violet-200/40 to-fuchsia-200/40 dark:from-violet-500/20 dark:to-fuchsia-500/20 rounded-full blur-3xl"></div>
-      <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-gradient-to-tr from-purple-200/30 to-violet-200/30 dark:from-purple-500/15 dark:to-violet-500/15 rounded-full blur-3xl"></div>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="relative z-20 px-6 py-4 border-b border-gray-200/50 dark:border-slate-700/50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-sm">
-      <div class="max-w-4xl mx-auto flex items-center justify-between">
-        <router-link to="/" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
-          <div class="w-9 h-9 bg-gradient-to-br from-violet-500 to-fuchsia-500 rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/20">
-            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none">
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <span class="font-bold text-lg text-gray-800 dark:text-slate-200">
-            <span class="bg-gradient-to-r from-violet-600 to-fuchsia-600 bg-clip-text text-transparent">Forget</span>URL
-          </span>
-        </router-link>
-
-        <button
-          @click="toggleTheme"
-          class="p-2.5 rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border border-gray-200 dark:border-slate-700 text-gray-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 hover:text-gray-900 dark:hover:text-slate-100 transition-all duration-300 shadow-md"
-          :title="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
-        >
-          <svg v-if="isDark" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <svg v-else class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-          </svg>
-        </button>
-      </div>
-    </nav>
-
-    <!-- Content -->
-    <main class="relative z-10 px-6 py-12">
+  <div>
+    <SiteHeader />
+    <main class="px-4 py-10 md:py-16">
       <div class="max-w-4xl mx-auto">
-        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl dark:shadow-black/30 border border-gray-100 dark:border-slate-700 p-8 md:p-12">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 p-5 md:p-12">
           <!-- Header -->
           <div class="mb-10">
             <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-slate-100 mb-4">
@@ -198,10 +162,10 @@
               <div class="bg-gray-50 dark:bg-slate-700/50 rounded-xl p-6 border border-gray-100 dark:border-slate-600">
                 <p class="text-gray-700 dark:text-slate-200 font-medium mb-2">ForgetURL</p>
                 <p class="text-gray-600 dark:text-slate-300">
-                  Email: <a href="mailto:support@forgeturl.com" class="text-violet-600 dark:text-violet-400 hover:underline">support@forgeturl.com</a>
+                  Email: <a href="mailto:support@forgeturl.com" class="text-brand-600 dark:text-brand-400 hover:underline">support@forgeturl.com</a>
                 </p>
                 <p class="text-gray-600 dark:text-slate-300">
-                  Website: <a href="https://forgeturl.com" class="text-violet-600 dark:text-violet-400 hover:underline">https://forgeturl.com</a>
+                  Website: <a href="https://forgeturl.com" class="text-brand-600 dark:text-brand-400 hover:underline">https://forgeturl.com</a>
                 </p>
               </div>
             </section>
@@ -212,7 +176,7 @@
         <div class="mt-8 text-center">
           <router-link
             to="/"
-            class="inline-flex items-center gap-2 text-gray-600 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-400 transition-colors duration-200"
+            class="inline-flex items-center gap-2 text-gray-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-200"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -222,26 +186,11 @@
         </div>
       </div>
     </main>
-
-    <!-- Footer -->
-    <footer class="relative z-10 py-8 px-4 border-t border-gray-200 dark:border-slate-800">
-      <div class="max-w-4xl mx-auto text-center">
-        <p class="text-sm text-gray-500 dark:text-slate-500">
-          © {{ new Date().getFullYear() }} ForgetURL. All rights reserved.
-        </p>
-        <div class="mt-4 flex justify-center gap-6">
-          <router-link to="/privacy" class="text-sm text-gray-600 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-400 transition-colors">Privacy Policy</router-link>
-          <router-link to="/terms" class="text-sm text-violet-600 dark:text-violet-400 hover:underline">Terms of Service</router-link>
-        </div>
-      </div>
-    </footer>
+    <SiteFooter />
   </div>
 </template>
 
 <script setup>
-import { useTheme } from '@/composables/useTheme'
-
-const { isDark, toggleTheme } = useTheme()
+import SiteHeader from '@/components/SiteHeader.vue'
+import SiteFooter from '@/components/SiteFooter.vue'
 </script>
-
-

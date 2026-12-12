@@ -9,6 +9,19 @@ export default {
     backToHome: '首頁'
   },
   home: {
+    heading: '收藏好連結，',
+    accent: '隨時找得到',
+    summary: '用頁面和合輯整理書籤，隨手搜尋，一鍵分享。',
+    samples: '範例書籤',
+    design: '設計靈感',
+    development: '開發工具',
+    productivity: '效率協作',
+    list: '清單檢視',
+    compact: '精簡檢視',
+    empty: '新增連結或匯入瀏覽器書籤。',
+    tryDemo: '試用範例',
+    menu: '導覽選單',
+    productType: '線上書籤管理工具',
     tagline: '儲存連結，解放思緒',
     description:
       '簡潔優雅的書籤管理工具。告別雜亂的瀏覽器我的最愛——用智慧合集整理，秒速找到任意連結。',

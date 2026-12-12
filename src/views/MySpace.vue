@@ -17,7 +17,7 @@
     </div>
 
     <!-- Main Content Area -->
-    <div class="p-4 relative transition-colors duration-300">
+    <div class="board" :class="{ compact }">
       <!-- Drag Delete Zone -->
       <DragDeleteZone
         ref="deleteZoneRef"
@@ -27,7 +27,7 @@
       
       <!-- Loading -->
       <div v-if="pageLoading || (pageStore.loading && !pageStore.myPages.length)" class="flex justify-center py-24">
-        <div class="animate-spin rounded-full h-10 w-10 border-2 border-gray-900 dark:border-violet-400 border-t-transparent"></div>
+        <div class="animate-spin rounded-full h-10 w-10 border-2 border-gray-900 dark:border-brand-400 border-t-transparent"></div>
       </div>
 
       <div v-else-if="selectedPage?.is_not_found" role="alert" class="py-16 text-center text-sm text-gray-500 dark:text-slate-400">
@@ -51,168 +51,19 @@
 
       <!-- Page Detail View -->
       <div v-else-if="selectedPage" class="animate-fade-in">
-        <!-- Search Bar -->
-        <div 
-          v-if="showSearchBar"
-          ref="searchContainerRef"
-          class="mb-6 animate-fade-in"
-        >
-          <div class="relative max-w-2xl mx-auto">
-            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-              <svg class="w-5 h-5 text-gray-400 dark:text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </div>
-            <input
-              ref="searchInputRef"
-              v-model="searchQuery"
-              type="text"
-              :placeholder="t('page.searchPlaceholder')"
-              :aria-label="t('page.searchPlaceholder')"
-              class="w-full pl-12 pr-10 py-3 border border-gray-200 dark:border-slate-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-900 dark:focus:ring-violet-500 focus:border-transparent transition-all text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 bg-white dark:bg-slate-800"
-            />
-            <button
-              v-if="searchQuery"
-              :aria-label="t('modal.clear')"
-              @click="clearSearch"
-              class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:hover:text-slate-300 transition-colors"
-            >
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-          <p v-if="searchQuery && filteredCollectionsCount === 0" class="text-center text-gray-500 dark:text-slate-400 mt-4">
-            {{ t('page.noMatchingLinks') }}
-          </p>
-        </div>
-
-        <!-- Header -->
-        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4 gap-3">
-          <div class="flex-1">
-            <h1 
-              class="text-3xl font-bold text-gray-900 dark:text-slate-100 mb-2 select-none"
-              :class="{ 'cursor-pointer hover:text-blue-600 dark:hover:text-violet-400 transition-colors': canEdit }"
-              @mousedown="handlePageTitleMouseDown"
-              @mouseup="handlePageTitleMouseUp"
-              @mouseleave="handlePageTitleMouseLeave"
-              @touchstart="handlePageTitleTouchStart"
-              @touchend="handlePageTitleTouchEnd"
-              @touchmove="handlePageTitleTouchMove"
-            >
-              {{ selectedPage.title }}
-              <button v-if="canEdit" type="button" class="ml-2 inline-flex size-8 items-center justify-center rounded-lg align-middle text-slate-400 hover:bg-violet-50 hover:text-violet-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500 dark:hover:bg-slate-700" :aria-label="t('modal.editPageInfo')" :title="t('modal.editPageInfo')" @mousedown.stop @touchstart.stop @click.stop="showEditPageModal = true"><PencilSquareIcon class="size-4" /></button>
-            </h1>
-            <p 
-              v-if="selectedPage.brief" 
-              class="text-gray-500 dark:text-slate-400 select-none"
-              :class="{ 'cursor-pointer hover:text-gray-700 dark:hover:text-slate-300 transition-colors': canEdit }"
-              @mousedown="handlePageTitleMouseDown"
-              @mouseup="handlePageTitleMouseUp"
-              @mouseleave="handlePageTitleMouseLeave"
-              @touchstart="handlePageTitleTouchStart"
-              @touchend="handlePageTitleTouchEnd"
-              @touchmove="handlePageTitleTouchMove"
-            >
-              {{ selectedPage.brief }}
-            </p>
-            <p 
-              v-else-if="canEdit" 
-              class="text-gray-400 dark:text-slate-500 select-none cursor-pointer hover:text-gray-500 dark:hover:text-slate-400 transition-colors"
-              @mousedown="handlePageTitleMouseDown"
-              @mouseup="handlePageTitleMouseUp"
-              @mouseleave="handlePageTitleMouseLeave"
-              @touchstart="handlePageTitleTouchStart"
-              @touchend="handlePageTitleTouchEnd"
-              @touchmove="handlePageTitleTouchMove"
-            >
-              {{ t('page.addDescription') }}
-            </p>
-          </div>
-          
-          <!-- Action Buttons -->
-          <div class="flex flex-col items-end gap-1.5 sm:ml-6 flex-shrink-0">
-            <div class="flex items-center gap-1.5">
-              <button
-                ref="searchButtonRef"
-                :aria-label="t('page.searchPlaceholder')"
-                :aria-expanded="showSearchBar"
-                @click="toggleSearch"
-                data-search-button
-                class="btn-compact btn-secondary flex items-center justify-center w-8 h-8 focus:ring-0 focus:ring-offset-0"
-                :class="{ 'bg-gray-900 dark:bg-violet-600 text-white hover:bg-gray-800 dark:hover:bg-violet-500': showSearchBar }"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-              </button>
-              <button
-                v-if="canEdit"
-                :aria-label="t('modal.addLink')" @click="openAddLink()"
-                class="btn-compact btn-secondary flex items-center justify-center gap-1.5 h-8 w-8 sm:w-auto"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                </svg>
-                <span class="hidden sm:inline">{{ t('page.link') }}</span>
-              </button>
-              <button
-                v-if="canEdit"
-                :aria-label="t('page.collection')" @click="showAddCollectionModal = true"
-                class="btn-compact btn-secondary flex items-center justify-center gap-1.5 h-8 w-8 sm:w-auto"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7V3z" />
-                </svg>
-                <span class="hidden sm:inline">{{ t('page.collection') }}</span>
-              </button>
-              <button
-                :aria-label="t('page.share')" @click="showShareModal = true"
-                class="btn-compact btn-secondary flex items-center justify-center gap-1.5 h-8 w-8 sm:w-auto"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                </svg>
-                <span class="hidden sm:inline">{{ t('page.share') }}</span>
-              </button>
-            </div>
-            <!-- Sublinks Button -->
-            <div class="relative group">
-              <button
-                class="btn-compact btn-secondary flex items-center justify-center w-8 h-8 focus:ring-0 focus:ring-offset-0"
-                :class="activeSublink ? 'text-amber-500 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/30 border-amber-300 dark:border-amber-600' : 'text-amber-500 dark:text-amber-400'"
-                aria-label="Sublinks"
-                @click="activeSublink ? clearActiveSublink() : null"
-              >
-                <span class="text-xl font-bold">✦</span>
-              </button>
-              <div class="absolute right-0 mt-2 w-64 bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-30">
-                <div class="max-h-[150px] overflow-y-auto py-2">
-                  <!-- Clear filter option -->
-                  <div
-                    v-if="activeSublink"
-                    @click="clearActiveSublink"
-                    class="px-3 py-1.5 text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 cursor-pointer whitespace-nowrap border-b border-gray-100 dark:border-slate-700 mb-1"
-                  >
-                    ✕ {{ t('page.clearFilter') }}
-                  </div>
-                  <div
-                    v-for="item in sublinkUsageSorted"
-                    :key="item.title"
-                    @click="setActiveSublink(item.title)"
-                    class="px-3 py-1.5 text-sm cursor-pointer whitespace-nowrap hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
-                    :class="activeSublink === item.title ? 'text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/30 font-medium' : 'text-gray-700 dark:text-slate-200'"
-                  >
-                    {{ item.title }}（{{ item.count }}）
-                  </div>
-                  <div v-if="sublinkUsageSorted.length === 0" class="px-3 py-2 text-sm text-gray-400 dark:text-slate-400">
-                    {{ t('page.noSublinks') }}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <BoardHeader
+          v-model:query="searchQuery"
+          v-model:sublink="activeSublink"
+          v-model:compact="compact"
+          :page="selectedPage"
+          :collections="localCollections"
+          :editable="canEdit"
+          shareable
+          @edit="showEditPageModal = true"
+          @link="openAddLink()"
+          @collection="showAddCollectionModal = true"
+          @share="showShareModal = true"
+        />
 
         <!-- Collections Grid with Draggable (Edit mode) -->
         <draggable
@@ -226,7 +77,7 @@
           @start="handleCollectionDragStart"
           @end="handleCollectionDragEnd"
           @change="handleCollectionsChange"
-          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+          class="collections-grid"
         >
           <template #item="{ element: collection, index }">
             <LinkCollection
@@ -249,7 +100,7 @@
         </draggable>
 
         <!-- Collections Grid (Read-only mode) -->
-        <div v-else-if="selectedPage.collections && selectedPage.collections.length" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div v-else-if="selectedPage.collections && selectedPage.collections.length" class="collections-grid">
           <LinkCollection
             v-for="(collection, index) in selectedPage.collections"
             :key="index"
@@ -342,12 +193,13 @@
 </template>
 
 <script setup>
-import { PencilSquareIcon } from '@heroicons/vue/24/outline'
+import BoardHeader from '@/components/BoardHeader.vue'
+import { useBoardView } from '@/composables/useBoardView'
 import SaveStatus from '@/components/SaveStatus.vue'
 import { persistPageMutation, appendLinks } from '@/utils/pageMutation'
 import { onBeforeRouteLeave, onBeforeRouteUpdate } from 'vue-router'
 import { persistLinkEdit } from '@/utils/linkEditor'
-import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { isSharedEntry } from '@/utils/sharedPages'
@@ -419,104 +271,7 @@ let pageRequest = 0
 // Initialization flag - prevents watch from triggering getPage before getMySpace completes
 const initialized = ref(false)
 
-// Search state
-const showSearchBar = ref(false)
-const searchQuery = ref('')
-const searchInputRef = ref(null)
-const searchContainerRef = ref(null)
-const searchButtonRef = ref(null)
-
-// Handle click outside to close search bar
-const handleClickOutside = (event) => {
-  if (!showSearchBar.value) return
-  
-  // Check if click is outside search container and search button
-  const isOutsideContainer = searchContainerRef.value && !searchContainerRef.value.contains(event.target)
-  const isOutsideButton = !event.target.closest('[data-search-button]')
-  
-  if (isOutsideContainer && isOutsideButton) {
-    showSearchBar.value = false
-    searchQuery.value = ''
-  }
-}
-
-// Toggle search bar
-const toggleSearch = () => {
-  showSearchBar.value = !showSearchBar.value
-  if (showSearchBar.value) {
-    nextTick(() => {
-      searchInputRef.value?.focus()
-      // Add click outside listener
-      document.addEventListener('click', handleClickOutside)
-    })
-  } else {
-    searchQuery.value = ''
-    document.removeEventListener('click', handleClickOutside)
-  }
-}
-
-// Clear search
-const clearSearch = () => {
-  searchQuery.value = ''
-  searchInputRef.value?.focus()
-}
-
-// Count filtered collections (for showing "no results" message)
-const filteredCollectionsCount = computed(() => {
-  if (!searchQuery.value) return localCollections.value.length
-  
-  const query = searchQuery.value.toLowerCase()
-  return localCollections.value.filter(collection => {
-    const links = collection.links || []
-    return links.some(link => {
-      // Check title
-      if (link.title?.toLowerCase().includes(query)) return true
-      // Check URL
-      if (link.url?.toLowerCase().includes(query)) return true
-      // Check tags
-      if (link.tags?.some(tag => tag.toLowerCase().includes(query))) return true
-      // Check sub_links title and url
-      if (link.sub_links?.some(subLink => 
-        subLink.sub_title?.toLowerCase().includes(query) ||
-        subLink.sub_url?.toLowerCase().includes(query)
-      )) return true
-      return false
-    })
-  }).length
-})
-
-const sublinkUsageSorted = computed(() => {
-  const usageMap = new Map()
-  localCollections.value.forEach((collection) => {
-    const links = collection.links || []
-    links.forEach((link) => {
-      const subLinks = link.sub_links || []
-      subLinks.forEach((subLink) => {
-        const title = subLink.sub_title?.trim()
-        if (!title) return
-        usageMap.set(title, (usageMap.get(title) || 0) + 1)
-      })
-    })
-  })
-
-  return Array.from(usageMap.entries())
-    .map(([title, count]) => ({ title, count }))
-    .sort((a, b) => {
-      if (b.count !== a.count) return b.count - a.count
-      return a.title.localeCompare(b.title)
-    })
-})
-
-// Active sublink filter state
-const activeSublink = ref('')
-
-const setActiveSublink = (title) => {
-  activeSublink.value = title
-}
-
-const clearActiveSublink = () => {
-  activeSublink.value = ''
-}
+const { searchQuery, activeSublink, compact } = useBoardView(selectedPageId)
 
 // Alert modal state
 const alertModal = ref({
@@ -579,55 +334,6 @@ const canEdit = computed(() => !pageLoading.value && Array.isArray(selectedPage.
 
 // Local collections for editing (reactive copy)
 const localCollections = ref([])
-
-// Long press detection for page title/brief
-let pageTitleLongPressTimer = null
-const longPressDelay = 500
-
-// Mouse handlers (desktop) - long press to edit page info
-const handlePageTitleMouseDown = (e) => {
-  if (!canEdit.value) return
-  
-  pageTitleLongPressTimer = setTimeout(() => {
-    showEditPageModal.value = true
-  }, longPressDelay)
-}
-
-const handlePageTitleMouseUp = () => {
-  if (pageTitleLongPressTimer) {
-    clearTimeout(pageTitleLongPressTimer)
-    pageTitleLongPressTimer = null
-  }
-}
-
-const handlePageTitleMouseLeave = () => {
-  if (pageTitleLongPressTimer) {
-    clearTimeout(pageTitleLongPressTimer)
-    pageTitleLongPressTimer = null
-  }
-}
-
-// Touch handlers (mobile) - long press to edit page info
-const handlePageTitleTouchStart = (e) => {
-  if (!canEdit.value) return
-  pageTitleLongPressTimer = setTimeout(() => {
-    showEditPageModal.value = true
-  }, longPressDelay)
-}
-
-const handlePageTitleTouchEnd = () => {
-  if (pageTitleLongPressTimer) {
-    clearTimeout(pageTitleLongPressTimer)
-    pageTitleLongPressTimer = null
-  }
-}
-
-const handlePageTitleTouchMove = () => {
-  if (pageTitleLongPressTimer) {
-    clearTimeout(pageTitleLongPressTimer)
-    pageTitleLongPressTimer = null
-  }
-}
 
 // Auto save functionality. Every queued item is a complete snapshot so it can
 // finish safely even if the user switches to another page.
@@ -994,10 +700,6 @@ watch(() => route.query.page_id, id => {
   if (initialized.value && typeof id === 'string' && pageStore.myPages.some(page => page.page_id === id)) selectPage(id)
 })
 
-// Cleanup event listener on unmount
-onUnmounted(() => {
-  document.removeEventListener('click', handleClickOutside)
-})
 
 watch(() => pageStore.myPages, (pages) => {
   if (!initialized.value) return

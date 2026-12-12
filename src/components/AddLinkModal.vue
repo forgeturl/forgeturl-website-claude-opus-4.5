@@ -1,23 +1,43 @@
 <template>
-  <EditDialog v-model:show="dialogOpen" :title="t('modal.addLink')" :description="lt('addEditor.description')" :dirty="dirty" :busy="busy" :error="error" :submit-label="submitLabel" :can-submit="canSubmit" width="820px" @submit="save" @discard="discardDraft" @closed="invalidateFileRead">
+  <EditDialog v-model:show="dialogOpen" :title="t('modal.addLink')" :description="activeTab === 'single' ? lt('addEditor.description') : ''" :dirty="dirty" :busy="busy" :error="error" :submit-label="submitLabel" :can-submit="canSubmit" width="720px" @submit="save" @discard="discardDraft" @closed="invalidateFileRead">
     <div class="add-link-editor">
       <div v-if="recovery" class="mb-5 rounded-xl bg-amber-50 p-4 text-sm dark:bg-amber-950/40" role="status">
         <p class="font-medium">{{ lt('addEditor.foundDraft') }}</p>
-        <div class="mt-3 flex gap-4"><button type="button" class="font-medium text-violet-700 dark:text-violet-300" @click="restoreDraft">{{ lt('addEditor.restore') }}</button><button type="button" class="text-slate-500" @click="discardDraft">{{ lt('addEditor.discardDraft') }}</button></div>
+        <div class="mt-3 flex gap-4"><button type="button" class="font-medium text-brand-700 dark:text-brand-300" @click="restoreDraft">{{ lt('addEditor.restore') }}</button><button type="button" class="text-slate-500" @click="discardDraft">{{ lt('addEditor.discardDraft') }}</button></div>
       </div>
       <div v-if="savedNotice" class="mb-4 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300" role="status">{{ savedNotice }}</div>
       <fieldset :disabled="Boolean(recovery)" class="min-w-0">
       <div class="mb-4 grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-900/60" role="tablist" :aria-label="t('modal.addLink')">
-        <button v-for="(tab, index) in tabs" :id="`add-link-tab-${tab.key}`" :key="tab.key" type="button" role="tab" :aria-selected="activeTab === tab.key" :aria-controls="`add-link-panel-${tab.key}`" :tabindex="activeTab === tab.key ? 0 : -1" class="flex min-w-0 items-center justify-center gap-2 rounded-lg px-2 py-2.5 text-sm font-medium transition" :class="activeTab === tab.key ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'" @click="activeTab = tab.key" @keydown="onTabKey($event, index)">
-          <component :is="tab.icon" class="hidden size-4 sm:block" />{{ t(tab.label) }}<span v-if="hasData(tab.key)" class="size-1.5 shrink-0 rounded-full bg-violet-500" :aria-label="lt('addEditor.draft')" />
+        <button v-for="(tab, index) in tabs" :id="`add-link-tab-${tab.key}`" :key="tab.key" type="button" role="tab" :aria-selected="activeTab === tab.key" :aria-controls="`add-link-panel-${tab.key}`" :tabindex="activeTab === tab.key ? 0 : -1" class="flex min-w-0 items-center justify-center gap-2 rounded-lg px-2 py-2.5 text-sm font-medium transition" :class="activeTab === tab.key ? 'bg-white text-brand-700 shadow-sm dark:bg-slate-700 dark:text-brand-200' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'" @click="activeTab = tab.key" @keydown="onTabKey($event, index)">
+          <component :is="tab.icon" class="hidden size-4 shrink-0 sm:block" />{{ t(tab.label) }}<span v-if="hasData(tab.key)" class="size-1.5 shrink-0 rounded-full bg-brand-500" :aria-label="lt('addEditor.draft')" />
         </button>
       </div>
 
       <section v-show="activeTab === 'single'" id="add-link-panel-single" role="tabpanel" aria-labelledby="add-link-tab-single" class="space-y-3.5">
-        <label class="editor-field"><span>{{ t('modal.title') }} <span class="font-normal text-slate-400">{{ lt('addEditor.optional') }}</span></span><input v-model="single.title" type="text" class="editor-control" :placeholder="t('modal.linkTitle')" @input="titleEdited = true" /></label>
-        <label class="editor-field"><span>{{ t('modal.url') }} <span class="text-violet-500">*</span></span><div class="flex min-w-0 gap-2"><input v-model="single.url" data-add-url type="text" inputmode="url" autocomplete="url" class="editor-control min-w-0 flex-1" :placeholder="t('modal.linkUrl')" @input="updateSuggestedTitle" /><button type="button" class="editor-secondary shrink-0 !px-3" :aria-label="lt('addEditor.paste')" :title="lt('addEditor.paste')" @click="pasteUrl"><ClipboardDocumentIcon class="size-4" /></button></div></label>
+        <div class="editor-field">
+          <label for="new-bookmark-url">{{ t('modal.url') }} <span class="text-brand-600">*</span></label>
+          <div class="flex min-w-0 gap-2">
+            <div class="relative min-w-0 flex-1">
+              <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400">
+                <SiteMark v-if="single.url.trim()" :title="single.title" :url="single.url.trim()" />
+                <LinkIcon v-else class="size-5" />
+              </span>
+              <input id="new-bookmark-url" v-model="single.url" data-add-url type="text" inputmode="url"
+                autocomplete="url" autocapitalize="off" spellcheck="false" :required="activeTab === 'single'"
+                class="editor-control !pl-11" :placeholder="t('modal.linkUrl')" @input="updateSuggestedTitle" />
+            </div>
+            <button type="button" class="editor-secondary shrink-0 !px-3" :aria-label="lt('addEditor.paste')"
+              :title="lt('addEditor.paste')" @click="pasteUrl">
+              <ClipboardDocumentIcon class="size-4" />
+            </button>
+          </div>
+        </div>
+        <label class="editor-field">
+          <span>{{ t('modal.title') }} <span class="font-normal text-slate-500 dark:text-slate-400">{{ lt('addEditor.optional') }}</span></span>
+          <input v-model="single.title" type="text" class="editor-control" :placeholder="t('modal.linkTitle')" @input="titleEdited = true" />
+        </label>
         <div>
-          <button type="button" class="flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-violet-600 dark:text-slate-400" :aria-expanded="showTags" aria-controls="add-link-tags" @click="showTags = !showTags"><ChevronDownIcon class="size-4 transition-transform" :class="showTags ? 'rotate-180' : ''" />{{ t('modal.tags') }}<span v-if="tags" class="size-1.5 rounded-full bg-violet-500" /></button>
+          <button type="button" class="flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-brand-600 dark:text-slate-400" :aria-expanded="showTags" aria-controls="add-link-tags" @click="showTags = !showTags"><ChevronDownIcon class="size-4 transition-transform" :class="showTags ? 'rotate-180' : ''" />{{ t('modal.tags') }}<span v-if="tags" class="size-1.5 rounded-full bg-brand-500" /></button>
           <label v-if="showTags" id="add-link-tags" class="editor-field mt-3"><span class="sr-only">{{ t('modal.tags') }}</span><input v-model="tags" class="editor-control" :placeholder="t('modal.tagsPlaceholder')" /></label>
         </div>
 
@@ -31,14 +51,14 @@
         <div v-if="batchText.trim() && !batchLinks.length" class="rounded-xl bg-amber-50 p-3 text-sm text-amber-700 dark:bg-amber-950/30 dark:text-amber-300" role="status">{{ lt('addEditor.noBatchLinks') }}</div>
         <div v-if="batchLinks.length">
           <div class="mb-3 flex items-center justify-between text-sm"><h3 class="font-semibold">{{ t('modal.parsedLinks') }} <span class="ml-1 text-slate-400">{{ batchLinks.length }}</span></h3><button type="button" class="text-slate-500 hover:text-red-600" @click="clearBatch">{{ t('modal.clearAll') }}</button></div>
-          <div class="space-y-2"><div v-for="(link, index) in batchLinks" :key="link.url" class="flex items-center gap-3 rounded-xl border border-slate-200 p-3 dark:border-slate-700"><span class="w-5 shrink-0 text-center text-xs tabular-nums text-slate-400">{{ index + 1 }}</span><div class="min-w-0 flex-1"><input v-model="link.title" class="w-full rounded bg-transparent px-1 text-sm font-medium text-slate-800 outline-none focus:ring-2 focus:ring-violet-400 dark:text-slate-100" :aria-label="`${t('modal.title')} ${index + 1}`" /><p class="mt-1 truncate px-1 text-xs text-slate-500 dark:text-slate-400" :title="link.url">{{ link.url }}</p></div><button type="button" class="add-icon-button hover:!text-red-500" :aria-label="`${lt('addEditor.remove')} ${link.title}`" @click="removeBatchLink(index)"><XMarkIcon /></button></div></div>
+          <div class="space-y-2"><div v-for="(link, index) in batchLinks" :key="link.url" class="flex items-center gap-3 rounded-xl border border-slate-200 p-3 dark:border-slate-700"><span class="w-5 shrink-0 text-center text-xs tabular-nums text-slate-400">{{ index + 1 }}</span><div class="min-w-0 flex-1"><input v-model="link.title" class="w-full rounded bg-transparent px-1 text-sm font-medium text-slate-800 outline-none focus:ring-2 focus:ring-brand-400 dark:text-slate-100" :aria-label="`${t('modal.title')} ${index + 1}`" /><p class="mt-1 truncate px-1 text-xs text-slate-500 dark:text-slate-400" :title="link.url">{{ link.url }}</p></div><button type="button" class="add-icon-button hover:!text-red-500" :aria-label="`${lt('addEditor.remove')} ${link.title}`" @click="removeBatchLink(index)"><XMarkIcon /></button></div></div>
         </div>
       </section>
 
       <section v-show="activeTab === 'import'" id="add-link-panel-import" role="tabpanel" aria-labelledby="add-link-tab-import" class="space-y-4">
         <input ref="fileInput" type="file" accept=".html,.htm" class="sr-only" tabindex="-1" :aria-label="t('modal.selectBookmarksFile')" @change="selectFile" />
-        <button type="button" class="w-full rounded-2xl border-2 border-dashed px-5 py-8 text-center transition-colors" :class="dragOver ? 'border-violet-400 bg-violet-50 dark:bg-violet-950/30' : 'border-slate-200 hover:border-violet-300 dark:border-slate-600'" @click="fileInput?.click()" @dragover.prevent="dragOver = true" @dragleave.prevent="dragOver = false" @drop.prevent="dropFile"><ArrowUpTrayIcon class="mx-auto mb-3 size-8 text-violet-500" /><span class="block text-sm font-semibold">{{ readingFile ? lt('addEditor.reading') : t('modal.clickToUpload') }}</span><span class="mt-2 block text-xs leading-5 text-slate-500 dark:text-slate-400">{{ t('modal.orDragAndDrop') }} · HTML</span></button>
-        <div v-if="fileName" class="flex min-w-0 items-center gap-2 rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-900/50"><DocumentTextIcon class="size-4 shrink-0 text-violet-500" /><span class="min-w-0 flex-1 truncate" :title="fileName">{{ fileName }}</span><button type="button" class="add-icon-button" :aria-label="t('modal.clear')" @click="clearImport"><XMarkIcon /></button></div>
+        <button type="button" class="w-full rounded-2xl border-2 border-dashed px-5 py-8 text-center transition-colors" :class="dragOver ? 'border-brand-400 bg-brand-50 dark:bg-brand-950/30' : 'border-slate-200 hover:border-brand-300 dark:border-slate-600'" @click="fileInput?.click()" @dragover.prevent="dragOver = true" @dragleave.prevent="dragOver = false" @drop.prevent="dropFile"><ArrowUpTrayIcon class="mx-auto mb-3 size-8 text-brand-500" /><span class="block text-sm font-semibold">{{ readingFile ? lt('addEditor.reading') : t('modal.clickToUpload') }}</span><span class="mt-2 block text-xs leading-5 text-slate-500 dark:text-slate-400">{{ t('modal.orDragAndDrop') }} · HTML</span></button>
+        <div v-if="fileName" class="flex min-w-0 items-center gap-2 rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-900/50"><DocumentTextIcon class="size-4 shrink-0 text-brand-500" /><span class="min-w-0 flex-1 truncate" :title="fileName">{{ fileName }}</span><button type="button" class="add-icon-button" :aria-label="t('modal.clear')" @click="clearImport"><XMarkIcon /></button></div>
         <div v-if="importFolders.length" class="space-y-2"><p class="mb-3 text-sm font-medium">{{ lt('addEditor.importSummary', { links: totalImportLinks, folders: importFolders.length }) }}</p><details v-for="(folder, index) in importFolders" :key="index" class="rounded-xl border border-slate-200 px-4 dark:border-slate-700" :open="index === 0"><summary class="cursor-pointer py-3 text-sm font-medium">{{ folder.title }} <span class="ml-2 font-normal text-slate-400">{{ folder.links.length }}</span></summary><div class="space-y-2 border-t border-slate-100 py-3 dark:border-slate-700"><p v-for="(link, linkIndex) in folder.links.slice(0, 8)" :key="linkIndex" class="truncate text-xs text-slate-500 dark:text-slate-400" :title="link.url">{{ link.title }}</p><p v-if="folder.links.length > 8" class="text-xs text-slate-400">{{ lt('addEditor.moreLinks', { count: folder.links.length - 8 }) }}</p></div></details></div>
         <p v-else class="text-xs leading-6 text-slate-500 dark:text-slate-400">{{ lt('addEditor.importHint') }}</p>
         <p v-if="lockedCollectionId != null" class="text-xs leading-6 text-slate-500 dark:text-slate-400">{{ lt('addEditor.importIntoCollection') }}</p>
@@ -58,6 +78,7 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ArrowUpTrayIcon, ChevronDownIcon, ClipboardDocumentIcon, DocumentTextIcon, FolderIcon, LinkIcon, QueueListIcon, XMarkIcon } from '@heroicons/vue/24/outline'
+import SiteMark from './SiteMark.vue'
 import EditDialog from './EditDialog.vue'
 import SubLinkTable from './SubLinkTable.vue'
 import { useAuthStore } from '@/stores/auth'
@@ -68,7 +89,7 @@ const emit = defineEmits(['update:show', 'add', 'batch-add'])
 const { t } = useI18n({ useScope: 'global' })
 const { t: lt } = useI18n({ useScope: 'local', fallbackLocale: 'en', messages: {
   'zh-CN': { addEditor: {
-    description: '收好一个链接，也整理好与它相关的入口。', optional: '选填', paste: '从剪贴板粘贴', draft: '有未保存内容',
+    description: '粘贴网址后会自动填入标题，你可以随时修改。', optional: '选填', paste: '从剪贴板粘贴', draft: '有未保存内容',
     remove: '移除',
     batchPlaceholder: '每行一个网址，或粘贴包含网址的文字\nhttps://example.com\nhttps://example.org', batchHint: '自动去重；添加前可以修改每条链接的标题。', noBatchLinks: '未识别到有效的 http 或 https 网址，请检查粘贴内容。',
     reading: '正在读取…', importSummary: '{folders} 个文件夹 · {links} 条链接', moreLinks: '还有 {count} 条链接', importHint: '在浏览器的书签管理器中导出 HTML 文件。导入前会展示文件夹和链接预览；嵌套文件夹会合并到上一级。',
@@ -78,7 +99,7 @@ const { t: lt } = useI18n({ useScope: 'local', fallbackLocale: 'en', messages: {
     remainingDraft: '已保存。其他添加方式中还有未保存内容，已为你保留。', importUnavailable: '暂时无法导入，请稍后重试。', importIntoCollection: '导入的所有书签将加入当前合集。', collectionUnavailable: '合集已不可用'
   } },
   en: { addEditor: {
-    description: 'Save a link and keep its related destinations together.', optional: 'optional', paste: 'Paste from clipboard', draft: 'Unsaved content',
+    description: 'Paste a URL to suggest a title, then edit it if you like.', optional: 'optional', paste: 'Paste from clipboard', draft: 'Unsaved content',
     remove: 'Remove',
     batchPlaceholder: 'One URL per line, or paste text containing URLs\nhttps://example.com\nhttps://example.org', batchHint: 'Duplicates are removed. You can edit each title before adding.', noBatchLinks: 'No valid http or https URLs found. Check the pasted text.',
     reading: 'Reading file…', importSummary: '{folders} folders · {links} links', moreLinks: '{count} more links', importHint: 'Export an HTML file from your browser’s bookmark manager. Preview folders and links before importing. Nested folders are flattened into their parent.',
@@ -245,7 +266,7 @@ async function save() {
 
 <style scoped>
 .add-link-editor { min-width: 0; }
-.add-link-editor :is(button, input, select, textarea):focus-visible { outline: 2px solid #8b5cf6; outline-offset: 2px; }
+.add-link-editor :is(button, input, select, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .add-icon-button { display: inline-flex; flex: 0 0 auto; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 8px; color: #64748b; }
 .add-icon-button:hover { background: rgb(148 163 184 / 12%); }
 .add-icon-button:disabled { opacity: .25; cursor: not-allowed; }

@@ -17,12 +17,12 @@
         <label
           v-for="item in operations"
           :key="item.value"
-          class="relative flex cursor-pointer flex-col gap-3 rounded-xl border p-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-violet-400"
+          class="relative flex cursor-pointer flex-col gap-3 rounded-xl border p-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-400"
           :class="operation === item.value
-            ? 'border-violet-400 bg-violet-50 text-violet-700 dark:border-violet-500 dark:bg-violet-950/30 dark:text-violet-200'
+            ? 'border-brand-400 bg-brand-50 text-brand-700 dark:border-brand-500 dark:bg-brand-950/30 dark:text-brand-200'
             : 'border-slate-200 text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:text-slate-300'"
         >
-          <input v-model="operation" type="radio" :name="operationId" :value="item.value" class="absolute right-4 top-4 size-4 accent-violet-600" :disabled="loading" />
+          <input v-model="operation" type="radio" :name="operationId" :value="item.value" class="absolute right-4 top-4 size-4 accent-brand-600" :disabled="loading" />
           <component :is="item.icon" class="size-6" aria-hidden="true" />
           <span class="text-sm font-medium">{{ item.label }}</span>
         </label>
