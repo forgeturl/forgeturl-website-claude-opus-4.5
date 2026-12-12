@@ -39,6 +39,24 @@ export const useAuthStore = defineStore('auth', () => {
         storage.set(STORAGE_KEYS.USER_INFO, userInfo)
     }
 
+    const clearSession = () => {
+        usePageStore().clear()
+        user.value = null
+        token.value = null
+        storage.remove(STORAGE_KEYS.TOKEN)
+        storage.remove(STORAGE_KEYS.USER_INFO)
+    }
+
+    // A private read can report a missing session inside an HTTP 200 response.
+    // Never invalidate a newer sign-in or call the logout API on a rejected token.
+    const expireSession = (error, requestToken) => {
+        if (Number(error?.code) !== 40001 && error?.response?.status !== 401) return false
+        const current = storage.get(STORAGE_KEYS.TOKEN)
+        if (token.value !== requestToken || (current && current !== requestToken)) return false
+        clearSession()
+        return true
+    }
+
     // 登出
     const logout = async () => {
         try {
@@ -46,12 +64,7 @@ export const useAuthStore = defineStore('auth', () => {
         } catch (error) {
             console.error('Logout API error:', error)
         } finally {
-            usePageStore().clear()
-            // 无论API调用是否成功，都清除本地状态
-            user.value = null
-            token.value = null
-            storage.remove(STORAGE_KEYS.TOKEN)
-            storage.remove(STORAGE_KEYS.USER_INFO)
+            clearSession()
         }
     }
 
@@ -64,9 +77,12 @@ export const useAuthStore = defineStore('auth', () => {
     // 通过后端 /space/getUserInfo 刷新用户信息
     const refreshUser = async () => {
         if (!user.value?.uid) return
+        const requestToken = token.value
 
         try {
             const data = await getUserInfo(user.value.uid)
+            // getUserInfo also returns public profiles after expiry.
+            if (!requestToken || token.value !== requestToken || storage.get(STORAGE_KEYS.TOKEN) !== requestToken) return
             const userInfo = {
                 uid: data.uid,
                 username: data.username,
@@ -97,6 +113,7 @@ export const useAuthStore = defineStore('auth', () => {
         init,
         login,
         logout,
+        expireSession,
         updateUser,
         refreshUser,
         checkAuth

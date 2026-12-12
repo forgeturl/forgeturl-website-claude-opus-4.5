@@ -111,6 +111,8 @@ export default {
     step3Desc: 'Add a URL and title, paste links in batches, or import a browser bookmarks HTML file.'
   },
   auth: {
+    signInAgain: 'Sign in again',
+    sessionExpired: 'Your session has expired. Use the same account to return to this page.',
     getStarted: 'Get Started',
     chooseLogin: "Choose a login method. It's free.",
     signInWithGoogle: 'Sign in with Google',

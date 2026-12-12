@@ -1,5 +1,6 @@
 <template>
-  <AppLayout
+  <WorkspaceSignIn v-if="!authStore.isLoggedIn" />
+  <AppLayout v-else
     :pages="pageStore.myPages"
     :currentPageId="selectedPageId"
     :user="authStore.user"
@@ -210,6 +211,7 @@ import { useAutoSave } from '@/composables/useAutoSave'
 import { completeLinkDrop } from '@/utils/linkDrag'
 import draggable from 'vuedraggable'
 import AppLayout from '@/components/AppLayout.vue'
+import WorkspaceSignIn from '@/components/WorkspaceSignIn.vue'
 import CreatePageModal from '@/components/CreatePageModal.vue'
 import ShareModal from '@/components/ShareModal.vue'
 import LinkCollection from '@/components/LinkCollection.vue'
@@ -408,6 +410,7 @@ const selectPage = async (pageId) => {
   if (transferringCollection.value) return
   if (!pageId) return
   const request = ++pageRequest
+  const requestToken = authStore.token
   requestedPageId.value = pageId
   pageLoading.value = true; pageLoadError.value = ''
   try {
@@ -423,6 +426,7 @@ const selectPage = async (pageId) => {
     selectedPageId.value = pageId
   } catch (error) {
     if (request === pageRequest) {
+      if (authStore.expireSession(error, requestToken)) return
       if (pageStore.myPages.find(page => page.page_id === pageId)?.is_not_found) selectedPageId.value = pageId
       else pageLoadError.value = error.message || t('page.failedToLoadPage')
     }
@@ -679,6 +683,7 @@ const handleImportBookmarks = ({ folders }) => saveMutation(draft => {
 })
 
 const loadSpace = async () => {
+  const requestToken = authStore.token
   spaceLoadFailed.value = false; pageLoadError.value = ''
   try {
     await pageStore.fetchMySpace()
@@ -687,6 +692,7 @@ const loadSpace = async () => {
       await selectPage(target?.page_id || pageStore.myPages[0].page_id)
     }
   } catch (error) {
+    if (authStore.expireSession(error, requestToken)) return
     console.error('Failed to fetch space:', error)
     spaceLoadFailed.value = true
     pageLoadError.value = error.message || t('page.failedToLoadPage')

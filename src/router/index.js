@@ -110,7 +110,9 @@ router.beforeEach((to, from, next) => {
 
             // 跳转到我的空间，清除URL中的敏感参数
             sessionStorage.remove(STORAGE_KEYS.LOGIN_REDIRECT)
-            next({ path: safeLoginRedirect(to.query.redirect), replace: true })
+            // Vue Router ignores the query and hash embedded in a path field.
+            const { path, query, hash } = router.resolve(safeLoginRedirect(to.query.redirect))
+            next({ path, query, hash, replace: true })
             return
         } catch (err) {
             console.error('Failed to process wechat login token:', err)

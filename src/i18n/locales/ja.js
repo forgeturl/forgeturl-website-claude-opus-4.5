@@ -64,6 +64,8 @@ export default {
     step3Desc: 'URLを貼るだけで自動取得。既存ブックマークの一括インポートもOK。'
   },
   auth: {
+    signInAgain: 'もう一度ログインしてください',
+    sessionExpired: 'セッションの有効期限が切れました。同じアカウントでログインすると、このページに戻ります。',
     getStarted: 'はじめる',
     chooseLogin: 'お好きな方法でログイン。無料です。',
     signInWithGoogle: 'Googleでログイン',

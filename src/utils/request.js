@@ -4,6 +4,9 @@
 import axios from 'axios'
 import { API_BASE_URL, STORAGE_KEYS } from './config'
 import { storage, sessionStorage as sessionStore } from './storage'
+import i18n from '@/i18n'
+
+const isWorkspaceRead = url => url === '/space/getMySpace' || url === '/space/getPage'
 
 // 创建axios实例
 const request = axios.create({
@@ -62,7 +65,8 @@ request.interceptors.response.use(
                 return data.data || data
             } else {
                 // 业务错误
-                const error = new Error(data.msg || data.message || 'Request failed')
+                const fallback = isWorkspaceRead(response.config.url) ? i18n.global.t('page.failedToLoadPage') : 'Request failed'
+                const error = new Error(data.msg || data.message || fallback)
                 error.code = data.code
                 error.data = data
                 return Promise.reject(error)
@@ -72,6 +76,11 @@ request.interceptors.response.use(
         return data
     },
     (error) => {
+        // Let the workspace handle a 401 just like code 40001, keeping the return URL.
+        if (error.response?.status === 401 && isWorkspaceRead(error.config?.url)
+            && /^\/(?:my\/?$|page\/)/.test(window.location.pathname)) {
+            return Promise.reject(error)
+        }
         console.error('Response error:', error)
 
         // 处理HTTP错误

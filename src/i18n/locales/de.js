@@ -68,6 +68,8 @@ export default {
       'URL einfügen — Details werden automatisch geladen. Oder importieren Sie bestehende Lesezeichen auf einen Schlag.'
   },
   auth: {
+    signInAgain: 'Erneut anmelden',
+    sessionExpired: 'Deine Sitzung ist abgelaufen. Melde dich mit demselben Konto an, um zu dieser Seite zurückzukehren.',
     getStarted: 'Loslegen',
     chooseLogin: 'Wählen Sie eine Anmeldeart. Kostenlos.',
     signInWithGoogle: 'Mit Google anmelden',

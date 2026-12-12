@@ -1,5 +1,6 @@
 <template>
-  <AppLayout
+  <WorkspaceSignIn v-if="!authStore.isLoggedIn" />
+  <AppLayout v-else
     :pages="pageStore.myPages"
     :currentPageId="pageId"
     :user="authStore.user"
@@ -185,6 +186,7 @@ import { useAutoSave } from '@/composables/useAutoSave'
 import { completeLinkDrop } from '@/utils/linkDrag'
 import draggable from 'vuedraggable'
 import AppLayout from '@/components/AppLayout.vue'
+import WorkspaceSignIn from '@/components/WorkspaceSignIn.vue'
 import LinkCollection from '@/components/LinkCollection.vue'
 import ShareModal from '@/components/ShareModal.vue'
 import CreatePageModal from '@/components/CreatePageModal.vue'
@@ -341,6 +343,7 @@ watch(() => page.value, (newPage) => {
 let pageRequest = 0
 const loadPage = async () => {
   const request = ++pageRequest
+  const requestToken = authStore.token
   const id = pageId.value
   if (!id) {
     error.value = t('page.pageIdNotExist')
@@ -354,6 +357,7 @@ const loadPage = async () => {
     await pageStore.fetchPage(id)
   } catch (err) {
     if (request !== pageRequest) return
+    if (authStore.expireSession(err, requestToken)) return
     console.error('Load page error:', err)
     error.value = err.message || t('page.failedToLoadPage')
   } finally {
@@ -609,9 +613,11 @@ watch(pageId, (newId) => {
 
 // Load my space for sidebar
 onMounted(async () => {
+  const requestToken = authStore.token
   try {
     await pageStore.fetchMySpace()
   } catch (err) {
+    if (authStore.expireSession(err, requestToken)) return
     console.error('Failed to fetch space:', err)
   }
   loadPage()

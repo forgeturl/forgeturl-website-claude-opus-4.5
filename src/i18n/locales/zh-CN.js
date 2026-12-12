@@ -112,6 +112,8 @@ export default {
     step3Desc: '添加网址和标题、批量粘贴链接，或导入浏览器书签 HTML 文件。'
   },
   auth: {
+    signInAgain: '请重新登录',
+    sessionExpired: '登录状态已失效。用原账号登录后，会自动回到此页。',
     getStarted: '开始使用',
     chooseLogin: '选择登录方式，完全免费。',
     signInWithGoogle: '使用 Google 登录',

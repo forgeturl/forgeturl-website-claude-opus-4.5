@@ -69,6 +69,8 @@ export default {
       'Collez une URL pour récupérer automatiquement les détails, ou importez en masse vos favoris existants.'
   },
   auth: {
+    signInAgain: 'Reconnectez-vous',
+    sessionExpired: 'Votre session a expiré. Utilisez le même compte pour revenir à cette page.',
     getStarted: 'Commencer',
     chooseLogin: 'Choisissez un mode de connexion. C’est gratuit.',
     signInWithGoogle: 'Se connecter avec Google',

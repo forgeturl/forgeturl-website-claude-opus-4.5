@@ -68,6 +68,8 @@ export default {
       'Pega una URL para obtener los datos automáticamente o importa en bloque los que ya tienes.'
   },
   auth: {
+    signInAgain: 'Vuelve a iniciar sesión',
+    sessionExpired: 'Tu sesión ha caducado. Usa la misma cuenta para volver a esta página.',
     getStarted: 'Empezar',
     chooseLogin: 'Elige cómo iniciar sesión. Es gratis.',
     signInWithGoogle: 'Iniciar sesión con Google',

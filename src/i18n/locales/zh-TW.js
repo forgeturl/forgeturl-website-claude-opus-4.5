@@ -61,6 +61,8 @@ export default {
     step3Desc: '貼上網址自動擷取資訊，或批次匯入既有書籤。'
   },
   auth: {
+    signInAgain: '請重新登入',
+    sessionExpired: '登入狀態已失效。使用原帳號登入後，會自動回到此頁。',
     getStarted: '開始使用',
     chooseLogin: '選擇登入方式，完全免費。',
     signInWithGoogle: '使用 Google 登入',
