@@ -1,13 +1,6 @@
 <template>
   <div class="guide">
-    <SiteHeader>
-      <template #language>
-        <RouterLink :to="translation" @click="rememberLocale(other)" :hreflang="other" :lang="other" class="language">
-          <GlobeAltIcon /> {{ zh ? 'EN' : '中文' }}
-        </RouterLink>
-      </template>
-      <RouterLink class="start" :to="start">{{ auth.isLoggedIn ? t('home.mySpace') : t('home.signIn') }}</RouterLink>
-    </SiteHeader>
+    <SiteHeader />
     <main>
       <article>
         <nav :aria-label="zh ? '页面位置' : 'Breadcrumb'">
@@ -56,21 +49,18 @@
 <script setup>
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ArrowRightIcon, ArrowUpRightIcon, ChevronRightIcon, GlobeAltIcon } from '@heroicons/vue/20/solid'
+import { ArrowRightIcon, ArrowUpRightIcon, ChevronRightIcon } from '@heroicons/vue/20/solid'
 import SiteHeader from '@/components/SiteHeader.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
-import { rememberLocale } from '@/i18n/locale'
 import { useLocale } from '@/composables/useLocale'
 import { useAuthStore } from '@/stores/auth'
-import { guidePath, guidesFor } from '@/seo/guides'
+import { guidesFor } from '@/seo/guides'
 import { guideContent } from '@/seo/guideContent'
 
 const props = defineProps({ guide: { type: Object, required: true } })
 const { t } = useI18n()
 const auth = useAuthStore()
 const zh = computed(() => props.guide.locale === 'zh-CN')
-const other = computed(() => zh.value ? 'en' : 'zh-CN')
-const translation = computed(() => guidePath(props.guide.topic, other.value))
 const { homeLink: home, pageLink } = useLocale()
 const start = computed(() => auth.isLoggedIn ? '/my' : { ...home.value, hash: '#login' })
 const content = computed(() => guideContent[props.guide.locale][props.guide.topic])
@@ -78,8 +68,7 @@ const content = computed(() => guideContent[props.guide.locale][props.guide.topi
 
 <style scoped>
 .guide { background: var(--panel); }
-.language, .start, .sources a { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 550; }
-.language { color: var(--muted); font-size: 13px; padding: 7px; }
+.start, .sources a { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 550; }
 .start { background: var(--ink); color: var(--panel); padding: 8px 14px; border-radius: 9px; }
 .start:hover { opacity: .85; }
 main { display: grid; grid-template-columns: minmax(0, 1fr) 230px; align-items: start; width: min(1040px, 90%); margin: 0 auto; padding: 68px 0 90px; gap: 9%; }
@@ -116,7 +105,5 @@ aside a:hover, aside .router-link-active { color: var(--accent); background: var
 }
 @media (max-width: 440px) {
   .start { padding: 8px 10px; font-size: 13px; }
-  .language { padding: 4px; }
-  .language svg { display: none; }
 }
 </style>

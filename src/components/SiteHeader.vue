@@ -3,9 +3,9 @@
     <div class="public-bar">
       <BrandLogo beta />
       <nav class="public-links">
-        <RouterLink :to="homeLink">{{ t('nav.home') }}</RouterLink>
-        <a v-if="isHome" href="#guides">{{ t('home.guides') }}</a>
-        <RouterLink :to="pageLink('/changelog')">{{ t('nav.changelog') }}</RouterLink>
+        <RouterLink v-for="link in links" :key="link.label" :to="link.to" :aria-current="link.current">
+          {{ t(link.label) }}
+        </RouterLink>
         <a :href="feedback" target="_blank" rel="noopener noreferrer">{{ t('nav.feedback') }} <ArrowUpRightIcon /></a>
         <Popover class="relative" v-slot="{ open }">
           <PopoverButton as="template"><button type="button" class="flex items-center gap-1.5" :class="{ 'text-brand-600 dark:text-brand-300': open }">
@@ -19,15 +19,16 @@
         </Popover>
       </nav>
       <div class="header-actions">
-        <slot name="language"><LanguageSwitcher /></slot>
+        <LanguageSwitcher class="header-language" />
         <ThemeButton />
-        <slot />
+        <RouterLink v-if="auth.isLoggedIn" class="nav-login" to="/my">{{ t('home.mySpace') }}</RouterLink>
+        <button v-else type="button" class="nav-login" @click="showLogin = true">{{ t('home.signIn') }}</button>
         <Popover class="relative lg:hidden">
           <PopoverButton as="template"><button type="button" class="icon-control" :aria-label="t('home.menu')"><Bars3Icon /></button></PopoverButton>
           <PopoverPanel v-slot="{ close }"><div class="site-popover">
-            <RouterLink :to="homeLink" @click="close()">{{ t('nav.home') }}</RouterLink>
-            <a v-if="isHome" href="#guides" @click="close()">{{ t('home.guides') }}</a>
-            <RouterLink :to="pageLink('/changelog')" @click="close()">{{ t('nav.changelog') }}</RouterLink>
+            <RouterLink v-for="link in links" :key="link.label" :to="link.to" :aria-current="link.current" @click="close()">
+              {{ t(link.label) }}
+            </RouterLink>
             <a :href="feedback" target="_blank" rel="noopener noreferrer">{{ t('nav.feedback') }} <ArrowUpRightIcon /></a>
             <a v-for="repo in repos" :key="repo.path" :href="repo.path" target="_blank" rel="noopener noreferrer">
               GitHub · {{ t(repo.label) }} <ArrowUpRightIcon />
@@ -37,20 +38,41 @@
       </div>
     </div>
   </header>
+  <SiteLoginDialog v-model="showLogin" />
 </template>
 
 <script setup>
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/vue'
 import { ArrowUpRightIcon, Bars3Icon, ChevronDownIcon } from '@heroicons/vue/20/solid'
 import { useI18n } from 'vue-i18n'
 import { useLocale } from '@/composables/useLocale'
+import { useAuthStore } from '@/stores/auth'
+import SiteLoginDialog from './SiteLoginDialog.vue'
 import BrandLogo from './BrandLogo.vue'
 import ThemeButton from './ThemeButton.vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
 
-defineProps({ isHome: Boolean })
+const showLogin = defineModel('showLogin', { type: Boolean, default: false })
+const auth = useAuthStore()
+const route = useRoute()
 const { homeLink, pageLink } = useLocale()
 const { t } = useI18n()
+
+// Vue Router's active link ignores the hash, so distinguish the guides section from Home.
+const links = computed(() => {
+  const home = homeLink.value
+  const onHome = route.path === home.path
+  const onGuides = onHome && route.hash === '#guides'
+  const changelog = pageLink('/changelog')
+  return [
+    { label: 'nav.home', to: home, current: onHome && !onGuides ? 'page' : null },
+    { label: 'home.guides', to: { ...home, hash: '#guides' }, current: onGuides || route.path.includes('/guides/') ? 'location' : null },
+    { label: 'nav.changelog', to: changelog, current: route.path === changelog.path ? 'page' : null },
+  ]
+})
+
 const feedback = 'https://github.com/forgeturl/forgeturl-server/issues'
 const repos = [
   { label: 'nav.frontend', path: 'https://github.com/forgeturl/forgeturl-website-claude-opus-4.5' },
@@ -65,7 +87,13 @@ const repos = [
 .public-links { margin-left: auto; gap: clamp(18px, 2.35vw, 34px); font-size: 14px; font-weight: 500; color: var(--muted); }
 .public-links a, .site-popover a { display: flex; align-items: center; gap: .25rem; }
 .public-links svg, .site-popover svg { width: 14px; height: 14px; }
-.public-links a:hover, .public-links button:hover, .public-links .router-link-active { color: var(--ink); }
+.public-links a:hover, .public-links button:hover, .public-links [aria-current] { color: var(--ink); }
+.nav-login {
+  display: inline-flex; align-items: center; justify-content: center; padding: 0 18px; min-height: 37px;
+  border-radius: 9px; border: 1px solid var(--ink); font-size: 14px; font-weight: 590;
+  background: var(--ink); color: var(--panel);
+}
+.nav-login:hover { opacity: .85; }
 .header-actions { gap: 6px; }
 @media (min-width: 1024px) {
   .header-actions { margin-left: 25px; }
@@ -73,10 +101,25 @@ const repos = [
 }
 .site-popover { position: absolute; right: 0; top: calc(100% + 12px); width: max-content; min-width: 170px; max-width: 85vw; padding: 6px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 28px #12161f17; border-radius: 14px; font-size: 14px; }
 .site-popover a { justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 8px; }
+.site-popover a[aria-current] { color: var(--accent); }
 .site-popover a:hover { background: var(--tint); }
+@media (min-width: 1024px) and (max-width: 1120px) {
+  .public-links { gap: 16px; }
+  .header-actions { margin-left: 16px; }
+}
 @media (max-width: 1023px) { .public-links { display: none; } }
+@media (max-width: 760px) {
+  .nav-login { font-size: 13px; min-height: 34px; padding: 0 12px; }
+}
 @media (max-width: 639px) {
   .public-bar { height: 54px; width: calc(100% - 24px); }
   .header-actions { gap: 0; }
+}
+@media (max-width: 490px) {
+  .nav-login { max-width: 86px; padding-inline: 8px; line-height: 1.15; text-align: center; }
+}
+@media (max-width: 370px) {
+  .header-language :deep(.icon-control svg) { display: none; }
+  .nav-login { max-width: 72px; font-size: 12px; padding: 3px 5px; overflow-wrap: anywhere; }
 }
 </style>

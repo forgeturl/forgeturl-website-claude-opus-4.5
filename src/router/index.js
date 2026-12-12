@@ -93,7 +93,7 @@ const router = createRouter({
     scrollBehavior(to, from, saved) {
         if (saved) return saved
         if (to.hash === '#guides' || to.hash === '#demo') return { el: to.hash, top: 84 }
-        if (to.path !== from.path && !to.hash && !to.query.redirect) return { top: 0 }
+        if ((to.path !== from.path || from.hash === '#guides') && !to.hash && !to.query.redirect) return { top: 0 }
     },
     routes
 })

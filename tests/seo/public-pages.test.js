@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
+import { PUBLIC_PAGES } from '../../src/seo/site.js'
 
 const guidePaths = ['import', 'search', 'share'].flatMap(topic => ['/guides/', '/zh/guides/'].map(base => base + topic + '-bookmarks'))
 const output = new URL('../../dist/', import.meta.url)
@@ -35,6 +36,18 @@ test('both homepages contain indexable product content without running JavaScrip
     assert.ok(!scripts[0][1].includes('aggregateRating'))
     assert.match(html, /property="og:image"/)
     assert.match(html, /name="twitter:card"/)
+  }
+})
+
+test('every public document renders the same localized navigation and sign-in action before JS', () => {
+  for (const path of PUBLIC_PAGES) {
+    const html = read(path.slice(1) + (path.endsWith('/') ? 'index.html' : '.html'))
+    const header = html.match(/<header\b[^>]*class="public-header"[^>]*>([\s\S]*?)<\/header>/)?.[1]
+    assert.ok(header, path)
+    const home = path.startsWith('/zh/') ? '/zh/' : '/'
+    const links = [...header.matchAll(/<a [^>]*href="(\/[^"]*)"/g)].map(match => match[1])
+    assert.deepEqual(links, [home, home, home + '#guides', home + 'changelog'], path)
+    assert.match(header, /<button [^>]*class="nav-login"[^>]*>(登录|Sign In)<\/button>/, path)
   }
 })
 
