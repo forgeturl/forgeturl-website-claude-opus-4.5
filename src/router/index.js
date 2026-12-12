@@ -10,10 +10,16 @@ import { safeLoginRedirect } from '@/utils/loginRedirect'
 import { sessionStorage } from '@/utils/storage'
 import { watch } from 'vue'
 import { SUPPORTED_LOCALES } from '@/i18n'
+import { guidePages } from '@/seo/guides'
 import { applySeo, publicLocale } from '@/seo/site.js'
 
 // 路由配置
 const routes = [
+    ...Object.values(guidePages).map(guide => ({
+        path: guide.path,
+        component: () => import('@/views/Guide.vue'),
+        props: { guide }
+    })),
     {
         path: '/zh/',
         name: 'HomeZh',
@@ -85,6 +91,7 @@ const router = createRouter({
     history: createWebHistory(),
     scrollBehavior(to, from, saved) {
         if (saved) return saved
+        if (to.hash === '#guides' || to.hash === '#demo') return { el: to.hash, top: 84 }
         if (to.path !== from.path && !to.hash && !to.query.redirect) return { top: 0 }
     },
     routes
@@ -164,4 +171,3 @@ function updateRouteSeo(to) {
 watch(i18n.global.locale, () => updateRouteSeo(router.currentRoute.value))
 
 export default router
-

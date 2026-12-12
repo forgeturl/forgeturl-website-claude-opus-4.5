@@ -9,6 +9,17 @@ export default {
     backToHome: 'Inicio'
   },
   home: {
+    guides: 'Guías',
+    tools: 'Herramientas',
+    daily: 'Día a día',
+    learn: 'Aprender',
+    planning: 'Correo y agenda',
+    media: 'Música y vídeo',
+    cloud: 'Archivos en la nube',
+    docs: 'Documentación',
+    community: 'Comunidades',
+    frameworks: 'Frameworks',
+    demoSearch: 'Buscar en los ejemplos',
     heading: 'Guarda enlaces.',
     accent: 'Encuéntralos al instante.',
     summary: 'Organiza tus marcadores en colecciones, busca y comparte páginas con un clic.',

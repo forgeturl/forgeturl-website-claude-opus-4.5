@@ -19,6 +19,7 @@ const initial = computed(() => Array.from((props.title || '').trim() || host.val
 
 <script>
 const sites = {
+  'music.youtube.com': 'youtube-icon', 'docs.github.com': 'github-icon', 'developers.cloudflare.com': 'cloudflare-icon',
   'figma.com': 'figma', 'dribbble.com': 'dribbble-icon', 'framer.com': 'framer',
   'github.com': 'github-icon', 'vercel.com': 'vercel-icon', 'vuejs.org': 'vue', 'react.dev': 'react',
   'notion.so': 'notion-icon', 'notion.com': 'notion-icon', 'linear.app': 'linear-icon',

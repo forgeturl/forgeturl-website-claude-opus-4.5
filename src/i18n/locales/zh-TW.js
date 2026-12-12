@@ -9,6 +9,17 @@ export default {
     backToHome: '首頁'
   },
   home: {
+    guides: '使用指南',
+    tools: '常用工具',
+    daily: '日常生活',
+    learn: '技術閱讀',
+    planning: '行程與郵件',
+    media: '影音娛樂',
+    cloud: '雲端檔案',
+    docs: '開發文件',
+    community: '技術社群',
+    frameworks: '前端框架',
+    demoSearch: '搜尋範例書籤',
     heading: '收藏好連結，',
     accent: '隨時找得到',
     summary: '用頁面和合輯整理書籤，隨手搜尋，一鍵分享。',

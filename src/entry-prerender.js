@@ -4,6 +4,8 @@ import { createPinia } from 'pinia'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import { createSiteI18n } from './i18n/index.js'
 import App from './App.vue'
+import Guide from './views/Guide.vue'
+import { guidePages } from './seo/guides.js'
 import Home from './views/Home.vue'
 import PrivacyPolicy from './views/PrivacyPolicy.vue'
 import TermsOfService from './views/TermsOfService.vue'
@@ -15,6 +17,7 @@ export async function render(path, locale) {
   const router = createRouter({
     history: createMemoryHistory(),
     routes: [
+      ...Object.values(guidePages).map(guide => ({ path: guide.path, component: Guide, props: { guide } })),
       { path: '/', component: Home },
       { path: '/zh/', component: Home },
       { path: '/privacy', component: PrivacyPolicy },

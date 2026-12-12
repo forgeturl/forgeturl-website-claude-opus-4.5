@@ -4,6 +4,7 @@
       <BrandLogo beta />
       <nav class="public-links">
         <RouterLink :to="homeLink">{{ t('nav.home') }}</RouterLink>
+        <a v-if="isHome" href="#guides">{{ t('home.guides') }}</a>
         <RouterLink to="/changelog">{{ t('nav.changelog') }}</RouterLink>
         <a :href="feedback" target="_blank" rel="noopener noreferrer">{{ t('nav.feedback') }} <ArrowUpRightIcon /></a>
         <Popover class="relative" v-slot="{ open }">
@@ -18,13 +19,14 @@
         </Popover>
       </nav>
       <div class="header-actions">
-        <LanguageSwitcher />
+        <slot name="language"><LanguageSwitcher /></slot>
         <ThemeButton />
         <slot />
         <Popover class="relative lg:hidden">
           <PopoverButton as="template"><button type="button" class="icon-control" :aria-label="t('home.menu')"><Bars3Icon /></button></PopoverButton>
           <PopoverPanel v-slot="{ close }"><div class="site-popover">
             <RouterLink :to="homeLink" @click="close()">{{ t('nav.home') }}</RouterLink>
+            <a v-if="isHome" href="#guides" @click="close()">{{ t('home.guides') }}</a>
             <RouterLink to="/changelog" @click="close()">{{ t('nav.changelog') }}</RouterLink>
             <a :href="feedback" target="_blank" rel="noopener noreferrer">{{ t('nav.feedback') }} <ArrowUpRightIcon /></a>
             <a v-for="repo in repos" :key="repo.path" :href="repo.path" target="_blank" rel="noopener noreferrer">
@@ -46,6 +48,7 @@ import BrandLogo from './BrandLogo.vue'
 import ThemeButton from './ThemeButton.vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
 
+defineProps({ isHome: Boolean })
 const { homeLink } = useLocale()
 const { t } = useI18n()
 const feedback = 'https://github.com/forgeturl/forgeturl-server/issues'
@@ -56,16 +59,16 @@ const repos = [
 </script>
 
 <style scoped>
-.public-header { position: sticky; top: 0; z-index: 30; background: var(--panel); border-bottom: 1px solid var(--line); }
-.public-bar { width: min(1060px, 90%); height: 64px; margin: auto; display: flex; align-items: center; justify-content: space-between; }
+.public-header { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--panel) 94%, transparent); backdrop-filter: blur(16px); border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.public-bar { width: min(1136px, 91%); height: 70px; margin: auto; display: flex; align-items: center; justify-content: space-between; }
 .public-links, .header-actions { display: flex; align-items: center; }
-.public-links { margin-left: auto; gap: 26px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.public-links { margin-left: auto; gap: clamp(18px, 2.35vw, 34px); font-size: 14px; font-weight: 500; color: var(--muted); }
 .public-links a, .site-popover a { display: flex; align-items: center; gap: .25rem; }
 .public-links svg, .site-popover svg { width: 14px; height: 14px; }
 .public-links a:hover, .public-links button:hover, .public-links .router-link-active { color: var(--ink); }
 .header-actions { gap: 6px; }
 @media (min-width: 1024px) {
-  .header-actions { margin-left: 22px; }
+  .header-actions { margin-left: 25px; }
   .header-actions::before { content: ''; height: 20px; border-left: 1px solid var(--line); margin-right: 8px; }
 }
 .site-popover { position: absolute; right: 0; top: calc(100% + 12px); width: max-content; min-width: 170px; max-width: 85vw; padding: 6px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 28px #12161f17; border-radius: 14px; font-size: 14px; }

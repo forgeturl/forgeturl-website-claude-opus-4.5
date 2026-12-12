@@ -9,6 +9,17 @@ export default {
     backToHome: 'Accueil'
   },
   home: {
+    guides: 'Guides',
+    tools: 'Outils',
+    daily: 'Quotidien',
+    learn: 'Apprendre',
+    planning: 'E-mail et agenda',
+    media: 'Musique et vidéo',
+    cloud: 'Fichiers en ligne',
+    docs: 'Documentation',
+    community: 'Communautés',
+    frameworks: 'Frameworks',
+    demoSearch: 'Rechercher un exemple',
     heading: 'Gardez vos liens.',
     accent: 'Retrouvez-les vite.',
     summary: 'Classez vos favoris par collection, lancez une recherche et partagez une page en un clic.',

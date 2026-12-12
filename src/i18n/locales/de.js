@@ -9,6 +9,17 @@ export default {
     backToHome: 'Start'
   },
   home: {
+    guides: 'Anleitungen',
+    tools: 'Tools',
+    daily: 'Alltag',
+    learn: 'Lernen',
+    planning: 'E-Mail & Planung',
+    media: 'Musik & Video',
+    cloud: 'Cloudspeicher',
+    docs: 'Dokumentation',
+    community: 'Communitys',
+    frameworks: 'Frameworks',
+    demoSearch: 'Beispiele durchsuchen',
     heading: 'Links speichern.',
     accent: 'Schnell finden.',
     summary: 'Sortiere Lesezeichen in Sammlungen, durchsuche und teile ganze Seiten.',

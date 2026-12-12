@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 
+const guidePaths = ['import', 'search', 'share'].flatMap(topic => ['/guides/', '/zh/guides/'].map(base => base + topic + '-bookmarks'))
 const output = new URL('../../dist/', import.meta.url)
 const read = path => {
   const file = new URL(path, output)
@@ -56,8 +57,41 @@ test('crawler resources are valid files and sitemap contains public pages only',
   const sitemap = read('sitemap.xml')
   assert.match(sitemap, /<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9"/)
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1])
-  assert.deepEqual(urls.sort(), ['https://forgeturl.com/', 'https://forgeturl.com/zh/', 'https://forgeturl.com/privacy', 'https://forgeturl.com/terms', 'https://forgeturl.com/changelog'].sort())
+  assert.deepEqual(urls.sort(), ['https://forgeturl.com/', 'https://forgeturl.com/zh/', 'https://forgeturl.com/privacy', 'https://forgeturl.com/terms', 'https://forgeturl.com/changelog', ...guidePaths.map(path => 'https://forgeturl.com' + path)].sort())
   assert.ok(!sitemap.includes('lastmod'), 'Do not manufacture freshness dates')
+})
+
+test('each guide is a crawlable bilingual article with a matching answer, steps, table and breadcrumb', () => {
+  const titles = new Set()
+  for (const path of guidePaths) {
+    const zh = path.startsWith('/zh/')
+    const locale = zh ? 'zh-CN' : 'en'
+    const enPath = path.replace(/^\/zh\//, '/')
+    const html = read(path.slice(1) + '.html')
+    const canonical = 'https://forgeturl.com' + path
+    const article = html.match(/<article\b[^>]*>([\s\S]+?)<\/article>/)[1]
+    assert.equal((html.match(/<h1[\s>]/g) || []).length, 1)
+    assert.ok(html.includes('<html lang="' + locale + '"'))
+    assert.ok(html.includes('rel="canonical" href="' + canonical + '"'))
+    assert.ok(html.includes('hreflang="en" href="https://forgeturl.com' + enPath + '"'))
+    assert.ok(html.includes('hreflang="zh-CN" href="https://forgeturl.com/zh' + enPath + '"'))
+    assert.ok(html.includes('hreflang="x-default" href="https://forgeturl.com' + enPath + '"'))
+    assert.match(html, /name="robots" content="index, follow/)
+    assert.match(article, /class="answer"/)
+    assert.match(article, /<table\b/)
+    assert.equal((article.match(/<li[\s>]/g) || []).length, 3)
+    assert.ok(read(zh ? 'zh/index.html' : 'index.html').includes('href="' + path + '"'))
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1])['@graph']
+    const doc = graph.find(item => item['@type'] === 'TechArticle')
+    assert.ok(article.includes(doc.headline))
+    assert.equal(doc.url, canonical)
+    assert.equal(doc.inLanguage, locale)
+    assert.equal(graph.find(item => item['@type'] === 'BreadcrumbList').itemListElement.at(-1).item, canonical)
+    const title = html.match(/<title>(.+?)<\/title>/)[1]
+    assert.equal((title.match(/ForgetURL/g) || []).length, 1)
+    titles.add(title)
+  }
+  assert.equal(titles.size, 6)
 })
 
 test('private and invalid routes use a noindex shell instead of the indexable homepage', () => {

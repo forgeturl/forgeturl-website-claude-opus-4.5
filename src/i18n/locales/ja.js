@@ -9,6 +9,17 @@ export default {
     backToHome: 'ホーム'
   },
   home: {
+    guides: '使い方',
+    tools: 'ツール',
+    daily: '日常',
+    learn: '開発学習',
+    planning: '予定とメール',
+    media: '音楽と動画',
+    cloud: 'クラウド',
+    docs: 'ドキュメント',
+    community: 'コミュニティ',
+    frameworks: 'フレームワーク',
+    demoSearch: 'サンプルを検索',
     heading: 'リンクを保存。',
     accent: 'すぐに見つかる。',
     summary: 'ブックマークをコレクションにまとめて、検索も共有も簡単に。',
