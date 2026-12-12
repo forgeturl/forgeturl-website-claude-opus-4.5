@@ -15,12 +15,13 @@ const SUPPORTED_LOCALES = ['en', 'zh-CN', 'zh-TW', 'ja', 'es', 'pt', 'de', 'fr']
 
 function detectLocale() {
   if (typeof window === 'undefined') return 'en'
-  if (typeof window !== 'undefined') {
-    const published = publicLocale(window.location.pathname)
-    if (published) {
-      const selected = new URLSearchParams(window.location.search).get('lang')
-      return SUPPORTED_LOCALES.includes(selected) ? selected : published
-    }
+  const published = publicLocale(window.location.pathname)
+  const params = new URLSearchParams(window.location.search)
+  // The WeChat relay returns via / before the router opens a private page.
+  // Keep the workspace language during that handoff.
+  if (published && !(params.has('wechat_token') && params.has('wechat_user'))) {
+    const selected = params.get('lang')
+    return SUPPORTED_LOCALES.includes(selected) ? selected : published
   }
   try {
     const stored = localStorage.getItem(LOCALE_STORAGE_KEY)

@@ -79,6 +79,7 @@ async (page) => {
   await page.goto(origin + '/?' + relay)
   await restored()
   check(page.url() === origin + url, 'Lost query or hash after the WeChat relay')
+  check(await page.locator('html').getAttribute('lang') === 'zh-CN', 'WeChat changed the workspace language')
 
   scenario = 'temporary'
   await page.reload()
