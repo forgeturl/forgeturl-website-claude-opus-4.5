@@ -9,7 +9,7 @@ import i18n from '@/i18n'
 import { safeLoginRedirect } from '@/utils/loginRedirect'
 import { sessionStorage } from '@/utils/storage'
 import { watch } from 'vue'
-import { SUPPORTED_LOCALES } from '@/i18n'
+import { localizedPage, SUPPORTED_LOCALES } from '@/i18n/locale'
 import { guidePages } from '@/seo/guides'
 import { applySeo, publicLocale } from '@/seo/site.js'
 
@@ -73,24 +73,13 @@ const routes = [
         component: () => import('@/views/SharePage.vue'),
         meta: { titleKey: 'pageTitles.sharedPage' }
     },
-    {
-        path: '/privacy',
-        name: 'PrivacyPolicy',
-        component: () => import('@/views/PrivacyPolicy.vue'),
-        meta: { titleKey: 'pageTitles.privacyPolicy' }
-    },
-    {
-        path: '/terms',
-        name: 'TermsOfService',
-        component: () => import('@/views/TermsOfService.vue'),
-        meta: { titleKey: 'pageTitles.termsOfService' }
-    },
-    {
-        path: '/changelog',
-        name: 'Changelog',
-        component: () => import('@/views/Changelog.vue'),
-        meta: { titleKey: 'pageTitles.changelog' }
-    },
+    // Vue Router treats aliases as the same location, so switching language
+    // needs distinct route records even when both paths share a component.
+    ...[
+        { path: '/privacy', name: 'PrivacyPolicy', component: () => import('@/views/PrivacyPolicy.vue'), meta: { titleKey: 'pageTitles.privacyPolicy' } },
+        { path: '/terms', name: 'TermsOfService', component: () => import('@/views/TermsOfService.vue'), meta: { titleKey: 'pageTitles.termsOfService' } },
+        { path: '/changelog', name: 'Changelog', component: () => import('@/views/Changelog.vue'), meta: { titleKey: 'pageTitles.changelog' } }
+    ].flatMap(route => [route, { ...route, path: '/zh' + route.path, name: route.name + 'Zh' }]),
     {
         path: '/:pathMatch(.*)*',
         name: 'NotFound',
@@ -141,6 +130,21 @@ router.beforeEach((to, from, next) => {
         }
     }
 
+    // Resolve the language before loading a view. Keep authentication handoffs
+    // on their original URL, including the complete return path and parameters.
+    const published = publicLocale(to.path)
+    const requested = SUPPORTED_LOCALES.includes(to.query.lang) ? to.query.lang : null
+    if (published && !isLoginHandoff(to)) {
+        const usePreference = published === 'en' && (!from.matched.length || to.path === '/')
+        const code = requested || (usePreference ? i18n.global.locale.value : published)
+        const target = localizedPage(to.path, code, to.query, to.hash)
+        if (to.path !== target.path || (target.query.lang && target.query.lang !== to.query.lang)) {
+            if (requested === 'en') target.query.lang = requested
+            next({ ...target, replace: true })
+            return
+        }
+    }
+
     // 微信登录域名(forgeturl.brightguo.com)仅用于微信OAuth中转，
     // 需要认证的路由直接跳转回主站(forgeturl.com)
     if (to.meta.requiresAuth && isWechatLoginDomain()) {
@@ -164,10 +168,14 @@ router.beforeEach((to, from, next) => {
     next()
 })
 
+function isLoginHandoff(to) {
+    return to.path === '/' && ['redirect', 'wechat_login', 'avm_login', 'wechat_token', 'wechat_user'].some(key => key in to.query)
+}
+
 router.afterEach((to, from, failure) => {
     if (failure) return
     const published = publicLocale(to.path)
-    if (published) {
+    if (published && !isLoginHandoff(to)) {
         i18n.global.locale.value = SUPPORTED_LOCALES.includes(to.query.lang) ? to.query.lang : published
     }
     updateRouteSeo(to)
@@ -175,7 +183,7 @@ router.afterEach((to, from, failure) => {
 
 function updateRouteSeo(to) {
     applySeo(to.path, i18n.global.locale.value)
-    if (!publicLocale(to.path) && to.meta.titleKey) {
+    if (publicLocale(to.path) !== i18n.global.locale.value && to.meta.titleKey) {
         document.title = `${i18n.global.t(to.meta.titleKey)} - ForgetURL`
     }
 }

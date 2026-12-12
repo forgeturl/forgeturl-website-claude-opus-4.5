@@ -1,7 +1,8 @@
-import { guidePages, guidePath } from './guides.js'
+import { guidePages } from './guides.js'
 
 export const SITE_URL = 'https://forgeturl.com'
-export const PUBLIC_PAGES = ['/', '/zh/', '/privacy', '/terms', '/changelog', ...Object.keys(guidePages)]
+const documents = ['/privacy', '/terms', '/changelog']
+export const PUBLIC_PAGES = ['/', '/zh/', ...documents.flatMap(path => [path, '/zh' + path]), ...Object.keys(guidePages)]
 
 export const homeContent = {
   en: {
@@ -43,7 +44,7 @@ export const homeContent = {
 export function publicLocale(path) {
   if (guidePages[path]) return guidePages[path].locale
   if (path === '/zh' || path === '/zh/') return 'zh-CN'
-  if (PUBLIC_PAGES.includes(path)) return 'en'
+  if (PUBLIC_PAGES.includes(path)) return path.startsWith('/zh/') ? 'zh-CN' : 'en'
   return null
 }
 
@@ -51,20 +52,24 @@ export function pageSeo(path, locale = 'en') {
   const normalized = path === '/zh' ? '/zh/' : path
   const isHome = normalized === '/' || normalized === '/zh/'
   const guide = guidePages[normalized]
-  const content = homeContent[locale] || homeContent.en
+  const content = homeContent[locale] || (locale === 'zh-TW' ? homeContent['zh-CN'] : homeContent.en)
   const secondary = {
+    '/zh/privacy': ['隐私政策 — ForgetURL', '了解 ForgetURL 在线书签管理服务收集哪些信息、如何使用和保护你的数据，以及如何联系我们行使你的权利。'],
+    '/zh/terms': ['服务条款 — ForgetURL', '阅读 ForgetURL 的服务条款，了解账号管理、书签与分享内容的使用规则、用户责任和服务范围。'],
+    '/zh/changelog': ['更新日志 — ForgetURL 产品动态', '查看 ForgetURL 的最新版本与改进，了解书签整理、链接编辑、浏览器书签导入、搜索和分享功能的变化。'],
     '/privacy': ['Privacy Policy — ForgetURL', 'Read the ForgetURL privacy policy: what information the bookmark management service collects, how it is used, and how to contact us about your data.'],
     '/terms': ['Terms of Service — ForgetURL', 'Read the terms of service for using ForgetURL, including account responsibilities, acceptable use, shared content, and the bookmark management service.'],
     '/changelog': ['Changelog — ForgetURL Product Updates', 'Follow ForgetURL product updates, improvements, and fixes for bookmark organization, link editing, browser bookmark import, and sharing.']
   }[normalized]
-  const indexable = PUBLIC_PAGES.includes(normalized) && (!isHome || locale === 'en' || locale === 'zh-CN')
+  const indexable = PUBLIC_PAGES.includes(normalized) && publicLocale(normalized) === locale
   const canonical = indexable ? SITE_URL + normalized : null
   const heading = guide?.title || (isHome ? content.title : secondary?.[0]) || 'ForgetURL'
   const title = heading.includes('ForgetURL') ? heading : heading + ' | ForgetURL'
   const description = isHome ? content.description : guide?.description || secondary?.[1] || 'Open your ForgetURL bookmark workspace or shared page.'
-  const language = guide?.locale || (secondary ? 'en' : locale)
-  const translatedPath = lang => guide ? guidePath(guide.topic, lang) : lang === 'zh-CN' ? '/zh/' : '/'
-  const alternates = isHome || guide ? ['en', 'zh-CN', 'x-default'].map(lang => [lang, SITE_URL + translatedPath(lang)]) : []
+  const language = locale
+  const base = normalized.replace(/^\/zh\//, '/')
+  const translatedPath = lang => lang === 'zh-CN' ? '/zh' + base : base
+  const alternates = indexable ? ['en', 'zh-CN', 'x-default'].map(lang => [lang, SITE_URL + translatedPath(lang)]) : []
   const mainEntity = guide ? canonical + '#article' : isHome ? SITE_URL + '/#application' : null
   const graph = indexable ? [
     { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: 'ForgetURL', inLanguage: ['en', 'zh-CN'] },

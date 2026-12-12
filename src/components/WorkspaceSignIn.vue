@@ -14,9 +14,9 @@
       <p v-if="failed" role="alert" class="text-red-600 dark:text-red-400">{{ t('auth.loginFailed') }}</p>
       <small>
         {{ t('auth.termsAgreement') }}
-        <RouterLink to="/terms">{{ t('auth.termsOfService') }}</RouterLink>
+        <RouterLink :to="pageLink('/terms')">{{ t('auth.termsOfService') }}</RouterLink>
         {{ t('auth.and') }}
-        <RouterLink to="/privacy">{{ t('auth.privacyPolicy') }}</RouterLink>
+        <RouterLink :to="pageLink('/privacy')">{{ t('auth.privacyPolicy') }}</RouterLink>
       </small>
     </main>
   </div>
@@ -24,6 +24,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useLocale } from '@/composables/useLocale'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { LockClosedIcon } from '@heroicons/vue/24/outline'
@@ -38,6 +39,7 @@ import LoginProviders from './LoginProviders.vue'
 
 const route = useRoute()
 const { t } = useI18n()
+const { pageLink } = useLocale()
 const { startAuth } = useAuth()
 const loading = ref(false)
 const failed = ref(false)

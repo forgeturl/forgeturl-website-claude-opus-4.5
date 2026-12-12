@@ -4,7 +4,7 @@
       <h2>{{ content.heading }}</h2>
       <p class="intro">{{ content.intro }}</p>
       <div class="guides">
-        <RouterLink v-for="guide in guidesFor(lang)" :key="guide.path" :to="guide.path" :class="guide.topic">
+        <RouterLink v-for="guide in guidesFor(lang)" :key="guide.path" :to="pageLink(guide.path)" :class="guide.topic">
           <span class="symbol"><component :is="icons[guide.topic]" /></span>
           <h3>{{ guide.label }} <ArrowRightIcon /></h3>
           <p>{{ guide.teaser }}</p>
@@ -15,8 +15,8 @@
       <div>
         <h2>{{ content.faqTitle }}</h2>
         <nav aria-label="Homepage language">
-          <a href="/" lang="en" hreflang="en" :aria-current="zh ? undefined : 'page'">English</a>
-          <a href="/zh/" lang="zh-CN" hreflang="zh-CN" :aria-current="zh ? 'page' : undefined">简体中文</a>
+          <a href="/" @click.prevent="setLocale('en')" lang="en" hreflang="en" :aria-current="zh ? undefined : 'page'">English</a>
+          <a href="/zh/" @click.prevent="setLocale('zh-CN')" lang="zh-CN" hreflang="zh-CN" :aria-current="zh ? 'page' : undefined">简体中文</a>
         </nav>
       </div>
       <div>
@@ -44,10 +44,12 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ArrowDownTrayIcon, ArrowRightIcon, ArrowUpRightIcon, MagnifyingGlassIcon, PlusIcon, ShareIcon } from '@heroicons/vue/24/outline'
 import { homeContent } from '@/seo/site'
+import { useLocale } from '@/composables/useLocale'
 import { guidesFor } from '@/seo/guides'
 
 const icons = { import: ArrowDownTrayIcon, search: MagnifyingGlassIcon, share: ShareIcon }
 const { locale } = useI18n()
+const { pageLink, setLocale } = useLocale()
 const zh = computed(() => locale.value.startsWith('zh'))
 const lang = computed(() => zh.value ? 'zh-CN' : 'en')
 const content = computed(() => homeContent[lang.value])

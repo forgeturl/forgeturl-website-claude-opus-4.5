@@ -20,9 +20,11 @@ export async function render(path, locale) {
       ...Object.values(guidePages).map(guide => ({ path: guide.path, component: Guide, props: { guide } })),
       { path: '/', component: Home },
       { path: '/zh/', component: Home },
-      { path: '/privacy', component: PrivacyPolicy },
-      { path: '/terms', component: TermsOfService },
-      { path: '/changelog', component: Changelog },
+      ...['', '/zh'].flatMap(prefix => [
+        { path: prefix + '/privacy', component: PrivacyPolicy },
+        { path: prefix + '/terms', component: TermsOfService },
+        { path: prefix + '/changelog', component: Changelog }
+      ]),
       { path: '/:pathMatch(.*)*', component: NotFound }
     ]
   })

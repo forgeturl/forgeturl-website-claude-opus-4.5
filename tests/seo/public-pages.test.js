@@ -45,6 +45,15 @@ test('legal and changelog pages have their own HTML, canonical and language', ()
     assert.match(html, /<h1[\s>]/)
     assert.match(html, /<html lang="en"/)
     assert.ok(html.includes(`<link rel="canonical" href="https://forgeturl.com/${path}">`))
+    const chinese = read('zh/' + path + '.html')
+    assert.ok(chinese.includes({ privacy: '我们收集的信息', terms: '用户内容', changelog: '更快找到需要的书签' }[path]))
+    assert.match(chinese, /<html lang="zh-CN"/)
+    assert.ok(chinese.includes(`<link rel="canonical" href="https://forgeturl.com/zh/${path}">`))
+    for (const variant of [html, chinese]) {
+      assert.ok(variant.includes(`hreflang="zh-CN" href="https://forgeturl.com/zh/${path}"`))
+      assert.ok(variant.includes(`hreflang="en" href="https://forgeturl.com/${path}"`))
+    }
+    assert.ok(read('zh/index.html').includes(`href="/zh/${path}"`))
   }
 })
 
@@ -57,7 +66,7 @@ test('crawler resources are valid files and sitemap contains public pages only',
   const sitemap = read('sitemap.xml')
   assert.match(sitemap, /<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9"/)
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1])
-  assert.deepEqual(urls.sort(), ['https://forgeturl.com/', 'https://forgeturl.com/zh/', 'https://forgeturl.com/privacy', 'https://forgeturl.com/terms', 'https://forgeturl.com/changelog', ...guidePaths.map(path => 'https://forgeturl.com' + path)].sort())
+  assert.deepEqual(urls.sort(), ['https://forgeturl.com/', 'https://forgeturl.com/zh/', 'https://forgeturl.com/privacy', 'https://forgeturl.com/terms', 'https://forgeturl.com/changelog', 'https://forgeturl.com/zh/privacy', 'https://forgeturl.com/zh/terms', 'https://forgeturl.com/zh/changelog', ...guidePaths.map(path => 'https://forgeturl.com' + path)].sort())
   assert.ok(!sitemap.includes('lastmod'), 'Do not manufacture freshness dates')
 })
 

@@ -43,9 +43,9 @@
             <p v-if="error" role="alert">{{ error }}</p>
             <small>
               {{ t('auth.termsAgreement') }}
-              <RouterLink to="/terms">{{ t('auth.termsOfService') }}</RouterLink>
+              <RouterLink :to="pageLink('/terms')">{{ t('auth.termsOfService') }}</RouterLink>
               {{ t('auth.and') }}
-              <RouterLink to="/privacy">{{ t('auth.privacyPolicy') }}</RouterLink>
+              <RouterLink :to="pageLink('/privacy')">{{ t('auth.privacyPolicy') }}</RouterLink>
             </small>
           </DialogPanel>
         </div>
@@ -56,6 +56,7 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { useLocale } from '@/composables/useLocale'
 import { useI18n } from 'vue-i18n'
 import { useAuth } from '@/composables/useAuth'
 import { useRoute } from 'vue-router'
@@ -76,6 +77,7 @@ import HomeInformation from '@/components/HomeInformation.vue'
 const { startAuth } = useAuth()
 const route = useRoute()
 const { t } = useI18n()
+const { pageLink } = useLocale()
 const authStore = useAuthStore()
 const isLoggedIn = computed(() => authStore.isLoggedIn)
 const loading = ref(false)

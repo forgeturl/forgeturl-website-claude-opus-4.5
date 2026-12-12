@@ -2,7 +2,7 @@
   <div class="guide">
     <SiteHeader>
       <template #language>
-        <RouterLink :to="translation" :hreflang="other" :lang="other" class="language">
+        <RouterLink :to="translation" @click="rememberLocale(other)" :hreflang="other" :lang="other" class="language">
           <GlobeAltIcon /> {{ zh ? 'EN' : '中文' }}
         </RouterLink>
       </template>
@@ -12,7 +12,7 @@
       <article>
         <nav :aria-label="zh ? '页面位置' : 'Breadcrumb'">
           <RouterLink :to="home">ForgetURL</RouterLink><ChevronRightIcon />
-          <RouterLink :to="home + '#guides'">{{ t('home.guides') }}</RouterLink>
+          <RouterLink :to="{ ...home, hash: '#guides' }">{{ t('home.guides') }}</RouterLink>
         </nav>
         <h1>{{ guide.title }}</h1>
         <p class="answer">{{ content.answer }}</p>
@@ -44,7 +44,7 @@
       </article>
       <aside>
         <h2>{{ t('home.guides') }}</h2>
-        <RouterLink v-for="item in guidesFor(guide.locale)" :key="item.path" :to="item.path">
+        <RouterLink v-for="item in guidesFor(guide.locale)" :key="item.path" :to="pageLink(item.path)">
           {{ item.label }}<ChevronRightIcon />
         </RouterLink>
       </aside>
@@ -59,6 +59,8 @@ import { useI18n } from 'vue-i18n'
 import { ArrowRightIcon, ArrowUpRightIcon, ChevronRightIcon, GlobeAltIcon } from '@heroicons/vue/20/solid'
 import SiteHeader from '@/components/SiteHeader.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
+import { rememberLocale } from '@/i18n/locale'
+import { useLocale } from '@/composables/useLocale'
 import { useAuthStore } from '@/stores/auth'
 import { guidePath, guidesFor } from '@/seo/guides'
 import { guideContent } from '@/seo/guideContent'
@@ -69,8 +71,8 @@ const auth = useAuthStore()
 const zh = computed(() => props.guide.locale === 'zh-CN')
 const other = computed(() => zh.value ? 'en' : 'zh-CN')
 const translation = computed(() => guidePath(props.guide.topic, other.value))
-const home = computed(() => zh.value ? '/zh/' : '/')
-const start = computed(() => auth.isLoggedIn ? '/my' : home.value + '#login')
+const { homeLink: home, pageLink } = useLocale()
+const start = computed(() => auth.isLoggedIn ? '/my' : { ...home.value, hash: '#login' })
 const content = computed(() => guideContent[props.guide.locale][props.guide.topic])
 </script>
 

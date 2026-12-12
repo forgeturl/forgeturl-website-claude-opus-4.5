@@ -542,9 +542,9 @@
         <!-- Footer -->
         <p class="mt-6 text-center text-sm text-gray-500 dark:text-slate-500">
           {{ t('auth.termsAgreement') }}
-          <router-link to="/terms" class="text-violet-600 dark:text-violet-400 hover:underline">{{ t('auth.termsOfService') }}</router-link>
+          <router-link :to="pageLink('/terms')" class="text-violet-600 dark:text-violet-400 hover:underline">{{ t('auth.termsOfService') }}</router-link>
           {{ t('auth.and') }}
-          <router-link to="/privacy" class="text-violet-600 dark:text-violet-400 hover:underline">{{ t('auth.privacyPolicy') }}</router-link>
+          <router-link :to="pageLink('/privacy')" class="text-violet-600 dark:text-violet-400 hover:underline">{{ t('auth.privacyPolicy') }}</router-link>
         </p>
       </div>
     </section>
@@ -569,11 +569,11 @@
         
         <!-- Legal Links -->
         <div class="flex items-center justify-center gap-6 pt-4 border-t border-gray-100 dark:border-slate-700 mb-4">
-          <router-link to="/privacy" class="text-sm text-gray-600 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-400 transition-colors duration-200">
+          <router-link :to="pageLink('/privacy')" class="text-sm text-gray-600 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-400 transition-colors duration-200">
             {{ t('footer.privacyPolicy') }}
           </router-link>
           <span class="text-gray-300 dark:text-slate-600">|</span>
-          <router-link to="/terms" class="text-sm text-gray-600 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-400 transition-colors duration-200">
+          <router-link :to="pageLink('/terms')" class="text-sm text-gray-600 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-400 transition-colors duration-200">
             {{ t('footer.termsOfService') }}
           </router-link>
         </div>
@@ -614,6 +614,7 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
+import { useLocale } from '@/composables/useLocale'
 import { useI18n } from 'vue-i18n'
 import { useAuth } from '@/composables/useAuth'
 import { useTheme } from '@/composables/useTheme'
@@ -623,6 +624,7 @@ import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 const { startAuth } = useAuth()
 const { isDark, toggleTheme } = useTheme()
 const { t } = useI18n()
+const { pageLink } = useLocale()
 const loading = ref(false)
 const error = ref('')
 const loginSection = ref(null)

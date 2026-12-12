@@ -1,17 +1,19 @@
 <template>
   <footer class="site-footer">
     <BrandLogo />
-    <RouterLink to="/changelog">{{ t('nav.changelog') }}</RouterLink>
-    <RouterLink to="/privacy">{{ t('footer.privacyPolicy') }}</RouterLink>
-    <RouterLink to="/terms">{{ t('footer.termsOfService') }}</RouterLink>
+    <RouterLink :to="pageLink('/changelog')">{{ t('nav.changelog') }}</RouterLink>
+    <RouterLink :to="pageLink('/privacy')">{{ t('footer.privacyPolicy') }}</RouterLink>
+    <RouterLink :to="pageLink('/terms')">{{ t('footer.termsOfService') }}</RouterLink>
   </footer>
 </template>
 
 <script setup>
 import { useI18n } from 'vue-i18n'
+import { useLocale } from '@/composables/useLocale'
 import BrandLogo from './BrandLogo.vue'
 
 const { t } = useI18n()
+const { pageLink } = useLocale()
 </script>
 
 <style scoped>

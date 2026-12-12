@@ -17,9 +17,13 @@ async (page) => {
     if (url.pathname.includes('getPage')) data = { page: { page_id: 'seo-fixture', title: 'SEO fixture shared page', brief: '', version: 1, page_conf: { read_only: true, can_edit: false }, collections: [] } }
     await route.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Credentials': 'true', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' }, body: JSON.stringify({ code: 1, data }) })
   })
-  await page.goto(origin)
+  await page.goto(origin + '/robots.txt')
   await page.evaluate(() => { localStorage.clear(); localStorage.setItem('locale', 'zh-CN') })
-  await page.reload()
+  await page.goto(origin)
+  await page.waitForURL(origin + '/zh/')
+  await page.waitForSelector('html[lang="zh-CN"] #app[data-v-app]')
+  await page.goto(origin + '/?lang=en')
+  await page.waitForSelector('html[lang="en"] #app[data-v-app]')
   await page.getByRole('heading', { level: 1 }).filter({ hasText: 'Online bookmark manager' }).waitFor()
   check(await page.locator('html').getAttribute('lang') === 'en', 'English URL followed stored Chinese preference')
   await page.getByRole('button', { name: 'EN', exact: true }).click()
@@ -75,5 +79,5 @@ async (page) => {
     }
   } finally { await noJs.close() }
   check(errors.length === 0, errors.join('\n'))
-  return { passed: ['English URL overrides stored preference', 'Chinese switch and reload', 'Japanese UI retained', '390px layout and FAQ', 'SPA metadata cleanup in workspace', 'shared page remains noindex', '404 view', 'both languages readable without JS'], pageErrors: errors }
+  return { passed: ['Root uses saved language, explicit English overrides it', 'Chinese switch and reload', 'Japanese UI retained', '390px layout and FAQ', 'SPA metadata cleanup in workspace', 'shared page remains noindex', '404 view', 'both languages readable without JS'], pageErrors: errors }
 }

@@ -5,7 +5,7 @@
       <nav class="public-links">
         <RouterLink :to="homeLink">{{ t('nav.home') }}</RouterLink>
         <a v-if="isHome" href="#guides">{{ t('home.guides') }}</a>
-        <RouterLink to="/changelog">{{ t('nav.changelog') }}</RouterLink>
+        <RouterLink :to="pageLink('/changelog')">{{ t('nav.changelog') }}</RouterLink>
         <a :href="feedback" target="_blank" rel="noopener noreferrer">{{ t('nav.feedback') }} <ArrowUpRightIcon /></a>
         <Popover class="relative" v-slot="{ open }">
           <PopoverButton as="template"><button type="button" class="flex items-center gap-1.5" :class="{ 'text-brand-600 dark:text-brand-300': open }">
@@ -27,7 +27,7 @@
           <PopoverPanel v-slot="{ close }"><div class="site-popover">
             <RouterLink :to="homeLink" @click="close()">{{ t('nav.home') }}</RouterLink>
             <a v-if="isHome" href="#guides" @click="close()">{{ t('home.guides') }}</a>
-            <RouterLink to="/changelog" @click="close()">{{ t('nav.changelog') }}</RouterLink>
+            <RouterLink :to="pageLink('/changelog')" @click="close()">{{ t('nav.changelog') }}</RouterLink>
             <a :href="feedback" target="_blank" rel="noopener noreferrer">{{ t('nav.feedback') }} <ArrowUpRightIcon /></a>
             <a v-for="repo in repos" :key="repo.path" :href="repo.path" target="_blank" rel="noopener noreferrer">
               GitHub · {{ t(repo.label) }} <ArrowUpRightIcon />
@@ -49,7 +49,7 @@ import ThemeButton from './ThemeButton.vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
 
 defineProps({ isHome: Boolean })
-const { homeLink } = useLocale()
+const { homeLink, pageLink } = useLocale()
 const { t } = useI18n()
 const feedback = 'https://github.com/forgeturl/forgeturl-server/issues'
 const repos = [

@@ -1,6 +1,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { LOCALE_STORAGE_KEY, SUPPORTED_LOCALES } from '@/i18n/index.js'
+import { localizedPage, rememberLocale, SUPPORTED_LOCALES } from '@/i18n/locale.js'
+import { publicLocale } from '@/seo/site.js'
 import { useRoute, useRouter } from 'vue-router'
 
 const LOCALE_META = [
@@ -31,23 +32,17 @@ export function useLocale() {
   const setLocale = (code) => {
     if (!SUPPORTED_LOCALES.includes(code)) return
     locale.value = code
-    try {
-      localStorage.setItem(LOCALE_STORAGE_KEY, code)
-    } catch {
-      // ignore
-    }
-    if (route.path === '/' || route.path === '/zh/' || route.path === '/zh') {
-      const query = { ...route.query }
-      delete query.lang
-      if (code !== 'en' && code !== 'zh-CN') query.lang = code
-      router.replace({ path: code === 'zh-CN' ? '/zh/' : '/', query, hash: route.hash })
+    rememberLocale(code)
+    if (publicLocale(route.path)) {
+      router.replace(localizedPage(route.path, code, route.query, route.hash))
     }
   }
 
   const isZh = computed(() => locale.value.startsWith('zh'))
 
   return {
-    homeLink: computed(() => locale.value === 'zh-CN' ? '/zh/' : locale.value === 'en' ? '/' : { path: '/', query: { lang: locale.value } }),
+    homeLink: computed(() => localizedPage('/', locale.value)),
+    pageLink: path => localizedPage(path, locale.value),
     currentLocale,
     currentLocaleShort,
     supportedLocales,
