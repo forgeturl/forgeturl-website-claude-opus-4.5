@@ -9,11 +9,15 @@
       <fieldset :disabled="Boolean(recovery)" class="min-w-0">
       <div class="mb-4 grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-900/60" role="tablist" :aria-label="t('modal.addLink')">
         <button v-for="(tab, index) in tabs" :id="`add-link-tab-${tab.key}`" :key="tab.key" type="button" role="tab" :aria-selected="activeTab === tab.key" :aria-controls="`add-link-panel-${tab.key}`" :tabindex="activeTab === tab.key ? 0 : -1" class="flex min-w-0 items-center justify-center gap-2 rounded-lg px-2 py-2.5 text-sm font-medium transition" :class="activeTab === tab.key ? 'bg-white text-brand-700 shadow-sm dark:bg-slate-700 dark:text-brand-200' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'" @click="activeTab = tab.key" @keydown="onTabKey($event, index)">
-          <component :is="tab.icon" class="hidden size-4 shrink-0 sm:block" />{{ t(tab.label) }}<span v-if="hasData(tab.key)" class="size-1.5 shrink-0 rounded-full bg-brand-500" :aria-label="lt('addEditor.draft')" />
+          <component :is="tab.icon" class="hidden size-4 shrink-0 sm:block" />{{ t(tab.label) }}<span v-if="hasData(tab.key)" class="size-1.5 shrink-0 rounded-full bg-brand-600 dark:bg-brand-300" :aria-label="lt('addEditor.draft')" />
         </button>
       </div>
 
       <section v-show="activeTab === 'single'" id="add-link-panel-single" role="tabpanel" aria-labelledby="add-link-tab-single" class="space-y-3.5">
+        <label class="editor-field">
+          <span>{{ t('modal.title') }} <span class="font-normal text-slate-500 dark:text-slate-400">{{ lt('addEditor.optional') }}</span></span>
+          <input v-model="single.title" type="text" class="editor-control" :placeholder="lt('addEditor.description')" @input="titleEdited = true" />
+        </label>
         <div class="editor-field">
           <label for="new-bookmark-url">{{ t('modal.url') }} <span class="text-brand-600">*</span></label>
           <div class="flex min-w-0 gap-2">
@@ -32,12 +36,8 @@
             </button>
           </div>
         </div>
-        <label class="editor-field">
-          <span>{{ t('modal.title') }} <span class="font-normal text-slate-500 dark:text-slate-400">{{ lt('addEditor.optional') }}</span></span>
-          <input v-model="single.title" type="text" class="editor-control" :placeholder="lt('addEditor.description')" @input="titleEdited = true" />
-        </label>
         <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
-          <button type="button" class="flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-brand-600 dark:text-slate-400" :aria-expanded="showTags" aria-controls="add-link-tags" @click="showTags = !showTags"><ChevronDownIcon class="size-4 transition-transform" :class="showTags ? 'rotate-180' : ''" />{{ t('modal.tags') }}<span v-if="tags" class="size-1.5 rounded-full bg-brand-500" /></button>
+          <button type="button" class="flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-300" :aria-expanded="showTags" aria-controls="add-link-tags" @click="showTags = !showTags"><ChevronDownIcon class="size-4 transition-transform" :class="showTags ? 'rotate-180' : ''" />{{ t('modal.tags') }}<span v-if="tags" class="size-1.5 rounded-full bg-brand-600 dark:bg-brand-300" /></button>
           <label v-if="showTags" id="add-link-tags" class="editor-field w-full"><span class="sr-only">{{ t('modal.tags') }}</span><input v-model="tags" class="editor-control" :placeholder="t('modal.tagsPlaceholder')" /></label>
           <SubLinkTable compact :class="{ 'w-full': single.sub_links.length }" ref="subLinksTable" v-model="single.sub_links" :disabled="busy || Boolean(recovery)" :reset-key="tableEpoch" />
         </div>

@@ -9,7 +9,7 @@
         </div>
         <DialogDescription class="max-h-[60dvh] overflow-y-auto px-6 py-5 text-sm leading-6 text-slate-600 dark:text-slate-300">{{ message }}</DialogDescription>
         <div class="flex justify-end gap-3 border-t border-slate-100 bg-slate-50/70 p-4 sm:px-6 dark:border-slate-700 dark:bg-slate-900/30">
-          <button ref="safeButton" type="button" class="rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500" @click="handleClose">{{ confirmText || t('confirm') }}</button>
+          <button ref="safeButton" type="button" class="rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition active:scale-[0.98] hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 dark:bg-brand-300 dark:text-brand-950 dark:hover:bg-brand-200" @click="handleClose">{{ confirmText || t('confirm') }}</button>
         </div>
       </DialogPanel>
     </div>

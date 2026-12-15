@@ -62,15 +62,15 @@ p { line-height: 1.75; color: var(--muted); text-wrap: pretty; }
 #guides > h2, .intro { text-align: center; }
 .intro { margin: 14px auto 34px; max-width: 700px; text-wrap: balance; }
 .guides { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 21px; }
-.guides a { padding: 25px 26px 28px; border: 1px solid var(--line); border-radius: 16px; transition: border-color .2s,box-shadow .2s; }
-.guides a:hover { border-color: color-mix(in srgb,var(--accent) 45%,var(--line)); box-shadow: 0 8px 24px #2745920c; }
-.symbol { width: 42px; height: 42px; background: var(--tint); color: var(--accent); display: grid; place-items: center; border-radius: 12px; }
-.search .symbol { background: #9058ed16; color: #9464ea; }
-.share .symbol { background: #f3a1221c; color: #da8817; }
-.symbol svg { width: 23px; height: 23px; stroke-width: 1.8; }
+.guides a { padding: 25px 26px 28px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: var(--shadow); transition: border-color .18s var(--ease-out), box-shadow .18s var(--ease-out), transform .18s var(--ease-out); }
+.guides a:hover { border-color: color-mix(in srgb, var(--ink) 22%, var(--line)); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.symbol { width: 40px; height: 40px; background: var(--hover); border: 1px solid var(--line); color: var(--ink); display: grid; place-items: center; border-radius: 10px; }
+.search .symbol, .share .symbol { background: var(--hover); color: var(--ink); }
+.symbol svg { width: 21px; height: 21px; stroke-width: 1.8; }
 h3, summary { font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 h3 { font-size: 19px; margin: 18px 0 7px; letter-spacing: -.025em; }
-h3 svg, summary svg, .source svg { width: 18px; flex: none; color: var(--muted); stroke-width: 2; }
+h3 svg, summary svg, .source svg { width: 18px; flex: none; color: var(--muted); stroke-width: 2; transition: transform .18s var(--ease-out), color .15s; }
+.guides a:hover h3 svg { transform: translateX(3px); }
 a:hover :is(svg,h3), summary:hover { color: var(--accent); }
 .guides p { font-size: 15px; }
 .faq { padding: 78px 0; display: grid; grid-template-columns: 32% 1fr; gap: 7%; border-top: 1px solid var(--line); margin-top: 86px; }
@@ -82,12 +82,13 @@ summary { list-style: none; padding: 19px 0; cursor: pointer; }
 summary::-webkit-details-marker { display: none; }
 details[open] svg { transform: rotate(45deg); }
 details p { padding: 0 30px 19px 0; font-size: 15px; }
-.source { display: flex; background: var(--canvas); border-radius: 16px; gap: 16px; padding: 28px 32px; align-items: center; }
+.source { display: flex; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; gap: 16px; padding: 28px 32px; align-items: center; }
 .source div { flex: 1; }
 .source h2 { font-weight: 620; font-size: 19px; letter-spacing: -.02em; }
 .source p { font-size: 14px; margin-top: 4px; }
-.source a { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--panel); padding: 9px 13px; border-radius: 9px; font-size: 14px; font-weight: 550; }
-.source a:hover { color: var(--accent); }
+.source a { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--panel); box-shadow: var(--shadow); padding: 9px 13px; border-radius: 8px; font-size: 14px; font-weight: 550; transition: background-color .15s var(--ease-out), border-color .15s var(--ease-out), transform .12s var(--ease-out); }
+.source a:hover { background: var(--hover); color: var(--ink); }
+.source a:active { transform: scale(0.98); }
 .source svg { width: 15px; }
 @media (max-width: 870px) {
   .guides { gap: 12px; }

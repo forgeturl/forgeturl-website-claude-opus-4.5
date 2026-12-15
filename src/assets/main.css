@@ -5,32 +5,41 @@
 /* 全局样式 */
 @layer base {
     :root {
-        --canvas: #f8f9fb;
-        --panel: #fff;
-        --ink: #181a20;
-        --muted: #656b78;
-        --line: #e4e6eb;
-        --hover: #f2f3f6;
-        --accent: #3159dc;
-        --tint: #edf2ff;
-        --primary: #305be5;
-        --primary-hover: #244ac7;
-        --shadow: 0 1px 2px #141b2d08;
+        --canvas: #ffffff;
+        --sidebar-bg: #fafafa;
+        --panel: #ffffff;
+        --surface: #fafafa;
+        --ink: #09090b;
+        --muted: #71717a;
+        --line: #e4e4e7;
+        --hover: #f4f4f5;
+        --accent: #18181b;
+        --tint: #f4f4f5;
+        --primary: #18181b;
+        --primary-hover: #27272a;
+        --primary-fg: #fafafa;
+        --shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow-md: 0 8px 24px -4px rgb(0 0 0 / 0.08), 0 2px 6px -2px rgb(0 0 0 / 0.04);
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .dark {
         color-scheme: dark;
-        --canvas: #121316;
-        --panel: #1b1d21;
-        --ink: #f1f2f5;
-        --muted: #a7aeba;
-        --line: #31343b;
-        --hover: #282b31;
-        --accent: #9eb8ff;
-        --tint: #253253;
-        --primary: #4169ed;
-        --primary-hover: #365cdb;
-        --shadow: none;
+        --canvas: #09090b;
+        --sidebar-bg: #0c0c0e;
+        --panel: #0c0c0e;
+        --surface: #18181b;
+        --ink: #fafafa;
+        --muted: #a1a1aa;
+        --line: #27272a;
+        --hover: #27272a;
+        --accent: #fafafa;
+        --tint: #27272a;
+        --primary: #fafafa;
+        --primary-hover: #e4e4e7;
+        --primary-fg: #18181b;
+        --shadow: 0 1px 2px 0 rgb(0 0 0 / 0.35);
+        --shadow-md: 0 12px 30px -6px rgb(0 0 0 / 0.55);
     }
 
     :focus-visible {
@@ -52,7 +61,7 @@
 
     /* 选择文本样式 */
     ::selection {
-        @apply bg-gray-900 text-white dark:bg-brand-500 dark:text-white;
+        @apply bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-950;
     }
 }
 
@@ -61,29 +70,29 @@
 
     /* 按钮基础样式 */
     .btn {
-        @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
-        @apply dark:focus:ring-offset-slate-900;
+        @apply px-4 py-2 rounded-lg font-medium transition-all duration-150 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
+        @apply dark:focus:ring-offset-slate-950;
     }
 
     /* 紧凑按钮样式 */
     .btn-compact {
-        @apply px-2.5 py-1.5 rounded-lg font-medium text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed;
-        @apply dark:focus:ring-offset-slate-900;
+        @apply px-2.5 py-1.5 rounded-lg font-medium text-sm transition-all duration-150 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
+        @apply dark:focus:ring-offset-slate-950;
     }
 
     .btn-primary {
-        @apply bg-brand-600 text-white hover:bg-brand-700 focus:ring-brand-600;
-        @apply dark:bg-brand-300 dark:text-brand-950 dark:hover:bg-brand-200 dark:focus:ring-brand-500;
+        @apply bg-brand-600 text-white shadow-sm hover:bg-brand-700 focus:ring-gray-900;
+        @apply dark:bg-brand-300 dark:text-brand-950 dark:hover:bg-brand-200 dark:focus:ring-gray-300;
     }
 
     .btn-secondary {
-        @apply bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 hover:border-gray-300 focus:ring-gray-500;
-        @apply dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600 dark:hover:bg-slate-700 dark:hover:border-slate-500 dark:focus:ring-slate-500;
+        @apply bg-white text-gray-900 border border-gray-200 shadow-sm hover:bg-gray-100 hover:border-gray-300 focus:ring-gray-400;
+        @apply dark:bg-slate-900 dark:text-slate-100 dark:border-slate-800 dark:hover:bg-slate-800 dark:hover:border-slate-700 dark:focus:ring-slate-500;
     }
 
     .btn-ghost {
-        @apply bg-transparent text-gray-600 hover:bg-gray-100 hover:text-gray-900 focus:ring-gray-500;
-        @apply dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200;
+        @apply bg-transparent text-gray-600 hover:bg-gray-100 hover:text-gray-950 focus:ring-gray-400;
+        @apply dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100;
     }
 
     .btn-danger {
@@ -115,8 +124,8 @@
     }
 
     .link-primary {
-        @apply text-blue-600 hover:text-blue-700 transition-colors duration-200;
-        @apply dark:text-brand-400 dark:hover:text-brand-300;
+        @apply text-gray-900 underline underline-offset-4 hover:text-gray-600 transition-colors duration-150;
+        @apply dark:text-slate-100 dark:hover:text-slate-300;
     }
 }
 
@@ -181,6 +190,30 @@
     to {
         transform: translateY(0);
         opacity: 1;
+    }
+}
+
+@keyframes popoverIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes dialogIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
     }
 }
 
@@ -257,7 +290,8 @@ aside::-webkit-scrollbar-thumb:hover {
     height: 36px;
     border-radius: 7px;
     color: var(--muted);
-    transition: background-color .15s, color .15s;
+    transition: background-color .15s var(--ease-out), color .15s var(--ease-out), transform .12s var(--ease-out);
 }
 .icon-control:hover, .icon-control[aria-expanded=true] { background: var(--hover); color: var(--ink); }
+.icon-control:active:not(:disabled) { transform: scale(0.93); }
 .icon-control svg { width: 19px; height: 19px; }

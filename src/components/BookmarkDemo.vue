@@ -155,8 +155,8 @@ defineExpose({ explore })
 <style scoped>
 .demo {
   width: min(1096px, 88%); margin: 0 auto; padding: 0 25px 25px;
-  background: var(--panel); border: 1px solid color-mix(in srgb,var(--accent) 13%,var(--line));
-  border-radius: 21px; box-shadow: 0 0 0 7px #ffffff8c, 0 0 0 8px #4a64bd15, 0 16px 45px #27459214, 0 3px 7px #283a8408;
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 16px; box-shadow: 0 0 0 6px rgb(255 255 255 / 0.7), 0 0 0 7px rgb(24 24 27 / 0.06), 0 18px 40px -12px rgb(0 0 0 / 0.1), 0 2px 6px rgb(0 0 0 / 0.04);
 }
 :global(.dark .demo) { box-shadow: 0 0 0 7px #ffffff09, 0 0 0 8px #ffffff10, 0 18px 50px #0003; }
 .demo-bar, .boards, .boards button, h3 button, .links a { display: flex; align-items: center; }
@@ -176,10 +176,10 @@ defineExpose({ explore })
   .fold { transition: transform .2s; }
 }
 .boards svg { width: 18px; flex: none; stroke-width: 1.8; }
-.bookmark-search { width: min(310px, 30%); background: var(--canvas); border-color: var(--line); border-radius: 10px; }
+.bookmark-search { width: min(310px, 30%); background: var(--surface); border-color: var(--line); border-radius: 8px; }
 .bookmark-search:focus-within { border-color: var(--accent); background: var(--panel); }
 .demo-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; align-items: start; }
-.demo-column { border: 1px solid var(--line); border-radius: 13px; background: var(--panel); padding: 0 17px; }
+.demo-column { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 0 17px; }
 h3 button { gap: 9px; width: 100%; font-weight: 620; font-size: 15px; min-height: 52px; letter-spacing: -.02em; }
 .folder { transform-origin: 50% 80%; width: 21px; fill: #3676fc; }
 .violet .folder { fill: #885bee; }
@@ -189,7 +189,7 @@ h3 span { color: var(--muted); font-size: 12px; font-weight: 500; }
 button[aria-expanded=false] .fold { transform: rotate(-90deg); }
 .links { padding: 7px 0 10px; border-top: 1px solid var(--line); }
 .links a { min-height: 42px; padding: 6px; margin: 0 -6px; gap: 11px; font-weight: 500; font-size: 14px; border-radius: 7px; }
-.links a:is(:hover, :focus-visible) { background: var(--canvas); color: var(--accent); }
+.links a:is(:hover, :focus-visible) { background: var(--hover); color: var(--ink); }
 .host { color: var(--muted); margin-left: auto; font-weight: 400; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
 .links a svg { display: none; margin-left: auto; width: 16px; }
 .links a:is(:hover, :focus-visible) .host, .compact .host { display: none; }

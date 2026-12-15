@@ -89,20 +89,22 @@ const repos = [
 .public-links svg, .site-popover svg { width: 14px; height: 14px; }
 .public-links a:hover, .public-links button:hover, .public-links [aria-current] { color: var(--ink); }
 .nav-login {
-  display: inline-flex; align-items: center; justify-content: center; padding: 0 18px; min-height: 37px;
-  border-radius: 9px; border: 1px solid var(--ink); font-size: 14px; font-weight: 590;
-  background: var(--ink); color: var(--panel);
+  display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; min-height: 36px;
+  border-radius: 8px; border: 1px solid var(--primary); font-size: 14px; font-weight: 560;
+  background: var(--primary); color: var(--primary-fg); box-shadow: var(--shadow);
+  transition: background-color .15s var(--ease-out), transform .12s var(--ease-out);
 }
-.nav-login:hover { opacity: .85; }
+.nav-login:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+.nav-login:active { transform: scale(0.97); }
 .header-actions { gap: 6px; }
 @media (min-width: 1024px) {
   .header-actions { margin-left: 25px; }
   .header-actions::before { content: ''; height: 20px; border-left: 1px solid var(--line); margin-right: 8px; }
 }
-.site-popover { position: absolute; right: 0; top: calc(100% + 12px); width: max-content; min-width: 170px; max-width: 85vw; padding: 6px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 28px #12161f17; border-radius: 14px; font-size: 14px; }
-.site-popover a { justify-content: space-between; gap: 16px; padding: 10px 12px; border-radius: 8px; }
-.site-popover a[aria-current] { color: var(--accent); }
-.site-popover a:hover { background: var(--tint); }
+.site-popover { position: absolute; right: 0; top: calc(100% + 10px); width: max-content; min-width: 170px; max-width: 85vw; padding: 5px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-md); border-radius: 10px; font-size: 14px; animation: popoverIn .16s var(--ease-out); }
+.site-popover a { justify-content: space-between; gap: 16px; padding: 8px 11px; border-radius: 6px; transition: background-color .12s var(--ease-out), color .12s var(--ease-out); }
+.site-popover a[aria-current] { color: var(--accent); font-weight: 550; }
+.site-popover a:hover { background: var(--hover); }
 @media (min-width: 1024px) and (max-width: 1120px) {
   .public-links { gap: 16px; }
   .header-actions { margin-left: 16px; }

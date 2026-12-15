@@ -54,19 +54,20 @@ const demo = ref(null)
 </script>
 
 <style scoped>
-.home { background: var(--panel); --blue: #325cf3; --wash: #e8efff; --glow: #eae8ff; }
-:global(.dark .home) { --blue: #8eacff; --wash: #1c2c4e; --glow: #29274a; }
+.home { background: var(--canvas); --blue: var(--ink); --wash: #f4f4f5; --glow: #f4f4f5; }
+:global(.dark .home) { --blue: var(--ink); --wash: #18181b; --glow: #18181b; }
 .cta {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-  border-radius: 11px; padding: 0 23px; min-height: 48px;
-  font-size: 16px; font-weight: 590; color: white;
-  border: 1px solid #2049d8; background: linear-gradient(180deg,#426bff,#2c55e7);
-  box-shadow: inset 0 1px 0 #ffffff2b, 0 4px 10px #2a52cc24;
-  transition: transform .18s ease, box-shadow .18s ease;
+  border-radius: 10px; padding: 0 22px; min-height: 46px;
+  font-size: 15px; font-weight: 560; color: var(--primary-fg);
+  border: 1px solid var(--primary); background: var(--primary);
+  box-shadow: var(--shadow);
+  transition: transform .16s var(--ease-out), background-color .16s var(--ease-out), border-color .16s var(--ease-out), box-shadow .16s var(--ease-out);
 }
-.secondary { background: var(--panel); color: var(--ink); border-color: var(--line); box-shadow: 0 2px 5px #1b326609; }
-.cta:hover { transform: translateY(-2px); box-shadow: 0 6px 16px #2a52cc26; }
-.cta:active { transform: none; }
+.secondary { background: var(--panel); color: var(--ink); border-color: var(--line); box-shadow: var(--shadow); }
+.cta:hover { background: var(--primary-hover); border-color: var(--primary-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.secondary:hover { background: var(--hover); border-color: color-mix(in srgb, var(--ink) 18%, var(--line)); color: var(--ink); }
+.cta:active { transform: scale(0.98); }
 .cta svg { width: 19px; stroke-width: 2; }
 .hero { position: relative; isolation: isolate; overflow: clip; padding: 0 0 82px; }
 .hero::before, .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }

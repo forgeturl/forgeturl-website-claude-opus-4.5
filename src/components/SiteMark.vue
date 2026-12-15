@@ -33,10 +33,10 @@ const sites = {
 </script>
 
 <style scoped>
-.site-mark, .monogram { width: 22px; height: 22px; display: inline-grid; place-items: center; flex: none; border-radius: 6px; }
+.site-mark, .monogram { width: 22px; height: 22px; display: inline-grid; place-items: center; flex: none; border-radius: 6px; transition: transform .16s var(--ease-out), border-color .16s var(--ease-out); }
 .site-mark img { width: 18px; height: 18px; object-fit: contain; }
-.dark .site-mark:has(img) { background: #f4f5f7; }
+.dark .site-mark:has(img) { background: #fafafa; }
 .dark .site-mark img { width: 16px; height: 16px; }
 .monogram::before { content: attr(data-initial); }
-.monogram { background: var(--hover); color: var(--muted); font-size: 12px; font-weight: 600; }
+.monogram { background: var(--surface); border: 1px solid var(--line); color: var(--ink); font-size: 11px; font-weight: 600; }
 </style>

@@ -85,7 +85,7 @@
         :activeSublink="activeSublink"
       />
       <!-- Empty State for read-only -->
-      <div v-if="!filteredLinksWithSublink.length" class="w-full text-center py-4 text-gray-400 dark:text-slate-500 text-sm">
+      <div v-if="!filteredLinksWithSublink.length" class="empty-state-hint w-full text-center py-4 text-gray-400 dark:text-slate-500 text-sm">
         {{ t('collection.noLinksYet') }}
       </div>
     </div>
@@ -292,10 +292,12 @@ const handleLinksChange = (evt) => {
 <style scoped>
 .collection {
   min-width: 0; position: relative; display: flex; flex-direction: column;
-  border-radius: 11px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow);
-  transition: border-color .15s;
+  container-type: inline-size; container-name: collection;
+  border-radius: 12px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow);
+  transition: border-color .18s var(--ease-out), box-shadow .18s var(--ease-out);
 }
-.collection:hover { border-color: color-mix(in srgb, var(--ink) 12%, var(--line)); }
+.collection:hover { border-color: color-mix(in srgb, var(--ink) 18%, var(--line)); box-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.06); }
+.collection:has(.sub-links-dropdown) { z-index: 25; }
 .collection-head { display: flex; align-items: center; gap: 8px; margin: 0 15px; padding: 7px 0; min-height: 46px; border-bottom: 1px solid var(--line); }
 .collection-head > div:first-child { flex: none; padding: 4px 0; }
 .folder, .move { width: 18px; height: 18px; stroke-width: 1.8; color: var(--muted); }
@@ -306,13 +308,22 @@ h3 { min-width: 0; font-weight: 620; font-size: 15px; letter-spacing: -.015em; u
 .link-count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .collection-actions { display: flex; margin-left: auto; margin-right: -6px; }
 .collection-actions .icon-control { width: 31px; height: 31px; }
-.collection-actions svg { width: 16px; height: 16px; }
+.collection-actions svg { width: 16px; height: 16px; transition: transform .18s var(--ease-out); }
 .collection-actions button:last-child svg { width: 20px; height: 20px; }
+.collection-actions button:last-child:hover svg { transform: rotate(90deg); }
 @media (hover: hover) {
-  .collection:not(:hover):not(:focus-within) .collection-actions button:not(:last-child) { opacity: 0; }
+  .collection-actions button:not(:last-child) { transition: opacity .16s var(--ease-out), transform .16s var(--ease-out), background-color .15s, color .15s; }
+  .collection:not(:hover):not(:focus-within) .collection-actions button:not(:last-child) { opacity: 0; transform: translateX(3px); }
 }
-.bookmark-list { --row-height: 36px; flex: 1; position: relative; display: flex; flex-direction: column; align-items: flex-start; align-content: flex-start; gap: 0; padding: 5px 8px 7px; min-height: 52px; }
-.compact .bookmark-list { --row-height: 32px; flex-flow: row wrap; column-gap: 8px; }
+.bookmark-list { --row-height: 36px; flex: 1; position: relative; display: flex; flex-direction: column; align-items: flex-start; align-content: flex-start; gap: 2px; padding: 6px 8px 8px; min-height: 52px; }
+.compact .bookmark-list { --row-height: 34px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; align-content: start; gap: 6px; padding: 8px 10px 10px; }
+.compact .empty-state-hint { grid-column: 1 / -1; }
+@container collection (max-width: 339px) {
+  .compact .bookmark-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 360px) {
+  .compact .bookmark-list { grid-template-columns: minmax(0, 1fr); }
+}
 @media (pointer: coarse) {
   .bookmark-list, .compact .bookmark-list { --row-height: 44px; }
   .collection-actions .icon-control { width: 35px; height: 36px; }

@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-900">
+  <div class="min-h-screen flex items-center justify-center bg-[var(--canvas)]">
     <div class="text-center">
       <!-- Loading -->
       <div v-if="!error" class="animate-fade-in">

@@ -26,7 +26,7 @@ h2 span { color: var(--muted); font-size: 13px; font-weight: 400; padding-left: 
 .photo-row { gap: 14px; margin-top: 16px; }
 .photo-row img, .photo-row span { width: 52px; height: 52px; border-radius: 50%; color: white; font-size: 22px; display: grid; place-items: center; font-weight: 600; }
 .outline-btn { border-radius: 9px; padding: 7px 11px; font-weight: 500; font-size: 13px; border: 1px solid var(--line); gap: 7px; }
-.outline-btn:hover { background: var(--canvas); }
+.outline-btn:hover { background: var(--hover); }
 label { display: block; margin-top: 17px; font-weight: 550; }
 .input { display: block; width: 100%; margin-top: 7px; font-weight: 400; padding: 10px 12px; font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; outline: none; }
 textarea { resize: vertical; min-height: 72px; }
@@ -44,7 +44,7 @@ small, .counter { display: block; font-size: 12px; color: var(--muted); font-wei
 .palette svg { stroke-width: 3; }
 .link-heading { justify-content: space-between; margin-bottom: 8px; }
 .add { gap: 5px; font-weight: 600; }
-.empty-add { width: 100%; background: var(--canvas); color: var(--accent); font-size: 14px; border: 1px dashed color-mix(in srgb,var(--accent) 34%,var(--line)); padding: 19px 4px; gap: 6px; justify-content: center; border-radius: 12px; margin-top: 14px; }
+.empty-add { width: 100%; background: var(--surface); color: var(--accent); font-size: 14px; border: 1px dashed color-mix(in srgb,var(--accent) 34%,var(--line)); padding: 19px 4px; gap: 6px; justify-content: center; border-radius: 10px; margin-top: 14px; }
 .empty-add:hover { background: var(--tint); }
 li + li { border-top: 1px solid var(--line); }
 li { padding: 6px 0; }

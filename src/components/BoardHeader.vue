@@ -109,19 +109,21 @@ h1 button svg { width: 16px; height: 16px; }
 .sublink-filter, .board-action {
   display: inline-flex; justify-content: center; align-items: center; gap: 6px; padding: 0 13px;
   min-height: 36px; font-size: 14px; font-weight: 500; background: var(--panel); border: 1px solid var(--line);
-  color: var(--ink); border-radius: 8px; transition: background .15s, color .15s;
+  color: var(--ink); border-radius: 8px; box-shadow: var(--shadow);
+  transition: background-color .15s var(--ease-out), border-color .15s var(--ease-out), color .15s var(--ease-out), transform .12s var(--ease-out), box-shadow .15s var(--ease-out);
 }
+.board-action:active, .sublink-filter:active { transform: scale(0.97); }
 .board-action svg { width: 17px; height: 17px; stroke-width: 1.7; flex: none; }
-.sublink-filter { color: var(--muted); gap: 4px; padding: 0 8px; border-color: transparent; background: transparent; }
+.sublink-filter { color: var(--muted); gap: 4px; padding: 0 8px; border-color: transparent; background: transparent; box-shadow: none; }
 .sublink-filter span { display: block; max-width: 90px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .board-action:hover, .sublink-filter:hover { color: var(--ink); background: var(--hover); }
-.sublink-filter.active { color: var(--accent); background: var(--tint); }
-.primary { color: #fff; background: var(--primary); border-color: transparent; }
-.primary:hover { background: var(--primary-hover); color: #fff; }
-.filter-options { position: absolute; top: calc(100% + 6px); right: 0; width: 210px; max-height: 240px; overflow: auto; padding: 5px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 0 12px 40px #191b251c; z-index: 16; }
+.sublink-filter.active { color: var(--accent); background: var(--tint); border-color: var(--line); }
+.primary { color: var(--primary-fg); background: var(--primary); border-color: var(--primary); }
+.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--primary-fg); }
+.filter-options { position: absolute; top: calc(100% + 6px); right: 0; width: 210px; max-height: 240px; overflow: auto; padding: 5px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); box-shadow: var(--shadow-md); z-index: 16; animation: popoverIn .16s var(--ease-out); }
 .filter-options p { font-size: 12px; color: var(--muted); padding: 6px 10px; }
-.filter-options button { display: flex; justify-content: space-between; width: 100%; padding: 9px 10px; font-size: 14px; border-radius: 7px; }
-.filter-options button:hover, .filter-options button[aria-pressed=true] { background: var(--tint); color: var(--accent); }
+.filter-options button { display: flex; justify-content: space-between; width: 100%; padding: 8px 10px; font-size: 14px; border-radius: 6px; transition: background-color .12s var(--ease-out), color .12s var(--ease-out); }
+.filter-options button:hover, .filter-options button[aria-pressed=true] { background: var(--tint); color: var(--accent); font-weight: 500; }
 .board-empty { display: flex; flex-direction: column; align-items: center; padding: 64px 16px; gap: 12px; border-radius: 16px; border: 1px dashed var(--line); background: var(--panel); text-align: center; }
 .board-empty > svg { width: 42px; color: var(--accent); }
 .board-empty h2 { font-weight: 650; font-size: 20px; }

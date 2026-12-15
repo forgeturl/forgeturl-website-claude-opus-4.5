@@ -194,13 +194,13 @@ onUnmounted(() => { keepDraft(); removeGuard(); window.removeEventListener('befo
 </script>
 
 <style scoped>
-.editor-panel { max-height: min(940px, 92dvh); }
-.editor-input { @apply w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:focus:ring-brand-900; }
+.editor-panel { max-height: min(940px, 92dvh); border: 1px solid var(--line); animation: dialogIn .18s var(--ease-out); }
+.editor-input { @apply w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-slate-900 focus:ring-2 focus:ring-slate-200 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-slate-300 dark:focus:ring-slate-800; }
 .main-field { @apply grid grid-cols-[48px_minmax(0,1fr)] items-center gap-3 text-sm text-slate-600 dark:text-slate-300; }
-.icon-button { @apply flex size-8 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 disabled:cursor-not-allowed disabled:opacity-30 dark:hover:bg-slate-700 dark:hover:text-slate-100; }
+.icon-button { @apply flex size-8 items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 transition active:scale-95 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 disabled:cursor-not-allowed disabled:opacity-30 dark:hover:bg-slate-800 dark:hover:text-slate-100; }
 .icon-button svg { @apply size-[18px]; }
-.primary-button { @apply rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:cursor-not-allowed disabled:opacity-50; }
-.secondary-button { @apply rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200; }
+.primary-button { @apply rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition active:scale-[0.98] hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 dark:bg-brand-300 dark:text-brand-950 dark:hover:bg-brand-200; }
+.secondary-button { @apply rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 shadow-sm transition active:scale-[0.98] hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800; }
 @media (max-width: 639px) {
   .editor-panel { max-height: 95dvh; }
   .icon-button { @apply size-8; }

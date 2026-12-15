@@ -1,8 +1,8 @@
 <template>
-  <div class="min-h-screen bg-gray-50 dark:bg-slate-900 transition-colors duration-300">
+  <div class="min-h-screen bg-[var(--canvas)] transition-colors duration-200">
     <router-view />
     <!-- ICP 备案信息 - 仅在 forgeturl.brightguo.com 域名下显示 -->
-    <div v-if="showICP" class="fixed bottom-0 left-0 right-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border-t border-gray-200/50 dark:border-slate-700/50 py-2 text-center">
+    <div v-if="showICP" class="fixed bottom-0 left-0 right-0 z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-sm border-t border-gray-200/70 dark:border-slate-800/70 py-2 text-center">
       <a
         href="https://beian.miit.gov.cn/"
         target="_blank"

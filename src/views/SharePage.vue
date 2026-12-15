@@ -1,6 +1,6 @@
 <template>
-  <div class="min-h-screen bg-gray-50 dark:bg-slate-900">
-    <nav class="sticky top-0 z-20 border-b border-gray-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+  <div class="min-h-screen bg-[var(--canvas)]">
+    <nav class="sticky top-0 z-20 border-b border-[var(--line)] bg-[var(--panel)]">
       <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3 sm:px-8">
         <BrandLogo />
         <span v-if="pageConf" class="rounded-md bg-brand-50 px-2 py-1 text-xs font-medium text-brand-700 dark:bg-brand-900 dark:text-brand-200">

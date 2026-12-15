@@ -81,12 +81,13 @@ onUnmounted(() => document.removeEventListener('keydown', shortcut))
 .bookmark-search {
   display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 40px; padding: 0 12px;
   color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
-  box-shadow: var(--shadow); transition: box-shadow .15s, border-color .15s;
+  box-shadow: var(--shadow); transition: box-shadow .16s var(--ease-out), border-color .16s var(--ease-out);
 }
-.bookmark-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
+.bookmark-search:focus-within { border-color: var(--ink); box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 10%, transparent); }
 input { flex: 1; width: 0; min-width: 0; background: transparent; color: var(--ink); font-size: 14px; outline: none; }
 input::placeholder { color: var(--muted); }
-kbd { font-size: 12px; border: 1px solid var(--line); width: 22px; line-height: 21px; text-align: center; border-radius: 5px; }
+kbd { font-size: 11px; font-weight: 500; border: 1px solid var(--line); background: var(--surface); width: 22px; line-height: 20px; text-align: center; border-radius: 5px; transition: opacity .15s var(--ease-out); }
+.bookmark-search:focus-within kbd { opacity: 0.45; }
 button { margin: 0 -7px; }
 @media (max-width: 639px), (pointer: coarse) { kbd { display: none; } input { font-size: 16px; } }
 </style>

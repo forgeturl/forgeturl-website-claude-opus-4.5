@@ -53,7 +53,7 @@ h3 { margin-top: 20px; font-size: 17px; }
 p, ul { margin-top: 12px; color: color-mix(in srgb,var(--ink) 56%,var(--muted)); }
 ul { list-style: disc; padding-left: 22px; }
 li + li { margin-top: 5px; }
-address { font-style: normal; background: var(--canvas); border-radius: 12px; padding: 18px; margin-top: 18px; overflow-wrap: anywhere; }
+address { font-style: normal; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-top: 18px; overflow-wrap: anywhere; }
 address p { margin-top: 4px; }
 a { color: var(--accent); }
 a:hover { text-decoration: underline; }

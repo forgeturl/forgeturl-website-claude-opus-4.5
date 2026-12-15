@@ -1,5 +1,6 @@
 <template>
-  <div class="view-switch">
+  <div class="view-switch" :data-compact="compact ? 'true' : 'false'">
+    <span class="thumb" aria-hidden="true"></span>
     <button v-for="item in views" :key="item.key" type="button" :aria-pressed="compact === item.compact"
       :title="t(item.key)" class="icon-control" @click="compact = item.compact">
       <component :is="item.icon" />
@@ -20,8 +21,31 @@ const views = [
 </script>
 
 <style scoped>
-.view-switch { display: inline-flex; align-items: center; gap: 2px; }
-button { border-radius: 7px; width: 36px; height: 36px; }
-button svg { width: 18px; height: 18px; }
-button[aria-pressed=true] { background: var(--tint); color: var(--accent); }
+.view-switch {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(2, 32px);
+  align-items: center;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 8px;
+  background: var(--hover);
+  border: 1px solid var(--line);
+}
+.thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 32px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  transition: transform .2s var(--ease-out);
+  pointer-events: none;
+}
+.view-switch[data-compact='true'] .thumb { transform: translateX(34px); }
+button { position: relative; z-index: 1; border-radius: 6px; width: 32px; height: 30px; background: transparent !important; }
+button svg { width: 17px; height: 17px; }
+button[aria-pressed=true] { color: var(--ink); }
 </style>

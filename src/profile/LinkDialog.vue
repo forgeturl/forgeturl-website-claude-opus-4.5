@@ -125,7 +125,7 @@ function save() {
 .picker { display: flex; flex-direction: column; width: min(100%, 554px); max-height: min(80dvh, 710px); background: var(--panel); border-radius: 21px; padding: 20px 24px; font-size: 14px; }
 header, footer, .picked, .search { display: flex; gap: 10px; align-items: center; }
 header { margin-bottom: 18px; font-weight: 650; font-size: 18px; }
-.search { padding: 0 12px; background: var(--canvas); border-radius: 12px; border: 1px solid var(--line); }
+.search { padding: 0 12px; background: var(--surface); border-radius: 10px; border: 1px solid var(--line); }
 .search:focus-within, label input:focus { border-color: var(--accent); }
 .search svg { width: 19px; color: var(--muted); flex-shrink: 0; }
 input { min-width: 0; width: 100%; display: block; padding: 11px 0; background: transparent; outline: none; font-weight: 400; }
@@ -133,9 +133,9 @@ input { min-width: 0; width: 100%; display: block; padding: 11px 0; background: 
 h3 { color: var(--muted); font-size: 13px; font-weight: 550; margin: 20px 0 10px; }
 .platforms { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
 .platforms button, .picked { display: flex; gap: 9px; align-items: center; padding: 11px; border-radius: 11px; font-weight: 550; text-align: left; }
-.platforms button { background: var(--canvas); font-size: 13px; overflow-wrap: anywhere; }
+.platforms button { background: var(--surface); font-size: 13px; overflow-wrap: anywhere; }
 .platforms button:hover { color: var(--accent); background: var(--tint); }
-.picked { font-size: 16px; background: var(--canvas); }
+.picked { font-size: 16px; background: var(--surface); }
 label { display: block; margin-top: 18px; font-weight: 550; }
 label span, .destination { font-size: 12px; color: var(--muted); font-weight: 400; }
 label input { border: 1px solid var(--line); border-radius: 10px; padding-inline: 12px; margin-top: 7px; }

@@ -88,10 +88,10 @@ nav a:hover, .sources a:hover { text-decoration: underline; }
 table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; text-align: left; }
 th, td { padding: 12px 16px; font-size: 15px; }
 th { font-weight: 580; }
-thead { background: var(--canvas); }
+thead { background: var(--surface); }
 tbody :is(th, td) { border-top: 1px solid var(--line); }
 th:first-child { width: 37%; }
-.action { margin-top: 30px; min-height: 44px; padding-inline: 19px; background: var(--primary); color: white; }
+.action { margin-top: 30px; min-height: 44px; padding-inline: 19px; background: var(--primary); color: var(--primary-fg); }
 aside { position: sticky; top: 115px; border-left: 1px solid var(--line); padding-left: 20px; }
 aside h2 { font-size: 15px; margin: 0 12px 12px; }
 aside a { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; font-size: 14px; padding: 10px 12px; border-radius: 8px; color: var(--muted); }
