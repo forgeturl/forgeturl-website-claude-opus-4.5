@@ -1,10 +1,10 @@
 <template>
   <EditDialog :show="show" :title="t('modal.sharePage')" :description="page.title" :show-cancel="false" :busy="busy" :error="error" :submit-label="t('modal.close')" width="600px" @update:show="$emit('update:show', $event)" @submit="$emit('update:show', false)">
     <section v-for="item in modes" :key="item.type" class="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
-      <button type="button" class="flex w-full items-center gap-3 p-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500" :aria-expanded="expanded === item.type" @click="expanded = expanded === item.type ? '' : item.type">
-        <component :is="item.icon" class="size-5 shrink-0 text-brand-500" /><div class="min-w-0 flex-1"><h4 class="text-sm font-semibold">{{ t(item.title) }}</h4><p class="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{{ t(item.description) }}</p></div><span v-if="page[item.field]" class="text-xs text-emerald-600 dark:text-emerald-400">{{ local('enabled') }}</span><ChevronUpIcon v-if="expanded === item.type" class="size-4" /><ChevronDownIcon v-else class="size-4" />
+      <button type="button" class="flex w-full items-center gap-3 p-4 text-left transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500" :aria-expanded="expanded === item.type" @click="expanded = expanded === item.type ? '' : item.type">
+        <component :is="item.icon" class="size-5 shrink-0 text-brand-500 dark:text-slate-300" /><div class="min-w-0 flex-1"><h4 class="text-sm font-semibold">{{ t(item.title) }}</h4><p class="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{{ t(item.description) }}</p></div><span v-if="page[item.field]" class="text-xs text-emerald-600 dark:text-emerald-400">{{ local('enabled') }}</span><ChevronDownIcon class="size-4 transition-transform duration-200" :class="expanded === item.type ? 'rotate-180' : ''" />
       </button>
-      <div v-if="expanded === item.type" class="space-y-3 border-t border-slate-100 bg-slate-50/60 p-4 dark:border-slate-700 dark:bg-slate-900/20">
+      <div v-if="expanded === item.type" class="animate-fade-in space-y-3 border-t border-slate-100 bg-slate-50/60 p-4 dark:border-slate-700 dark:bg-slate-900/20">
         <template v-if="page[item.field]">
           <label class="editor-field"><span class="sr-only">{{ t(item.title) }}</span><input class="editor-control" :value="getShareUrl(page[item.field])" readonly @focus="$event.target.select()" /></label>
           <div v-if="revokeType !== item.type" class="flex flex-wrap items-center gap-2"><button type="button" class="editor-secondary" @click="copyLink(item.type, page[item.field])"><CheckIcon v-if="copiedType === item.type" class="size-4 text-emerald-600" /><ClipboardDocumentIcon v-else class="size-4" />{{ copiedType === item.type ? local('copied') : t('modal.copy') }}</button><button type="button" class="ml-auto rounded-lg px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30" @click="revokeType = item.type">{{ local('revoke') }}</button></div>
@@ -18,7 +18,7 @@
 <script setup>
 import { ref, watch, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { EyeIcon, PencilSquareIcon, ShieldCheckIcon, ChevronUpIcon, ChevronDownIcon, ClipboardDocumentIcon, CheckIcon, LinkIcon } from '@heroicons/vue/24/outline'
+import { EyeIcon, PencilSquareIcon, ShieldCheckIcon, ChevronDownIcon, ClipboardDocumentIcon, CheckIcon, LinkIcon } from '@heroicons/vue/24/outline'
 import EditDialog from './EditDialog.vue'
 import { usePageStore } from '@/stores/page'
 const props = defineProps({ show:Boolean, page:{type:Object,required:true}, beforeAction:Function })

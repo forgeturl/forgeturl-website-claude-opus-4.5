@@ -299,11 +299,12 @@ const handleLinksChange = (evt) => {
 .collection:hover { border-color: color-mix(in srgb, var(--ink) 18%, var(--line)); box-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.06); }
 .collection:has(.sub-links-dropdown) { z-index: 25; }
 .collection-head { display: flex; align-items: center; gap: 8px; margin: 0 15px; padding: 7px 0; min-height: 46px; border-bottom: 1px solid var(--line); }
-.collection-head > div:first-child { flex: none; padding: 4px 0; }
-.folder, .move { width: 18px; height: 18px; stroke-width: 1.8; color: var(--muted); }
+.collection-head > div:first-child { flex: none; padding: 4px 0; display: grid; place-items: center; }
+.folder, .move { grid-area: 1 / 1; width: 18px; height: 18px; stroke-width: 1.8; color: var(--muted); transition: opacity .15s var(--ease-out), transform .15s var(--ease-out), color .15s; }
 .collection-drag-handle { cursor: grab; touch-action: none; }
-.move, .collection-drag-handle:hover .folder { display: none; }
-.collection-drag-handle:hover .move { display: block; color: var(--accent); }
+.move { opacity: 0; transform: scale(0.85); pointer-events: none; }
+.collection-drag-handle:hover .folder { opacity: 0; transform: scale(0.85); }
+.collection-drag-handle:hover .move { opacity: 1; transform: scale(1); color: var(--accent); }
 h3 { min-width: 0; font-weight: 620; font-size: 15px; letter-spacing: -.015em; user-select: none; overflow-wrap: anywhere; }
 .link-count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .collection-actions { display: flex; margin-left: auto; margin-right: -6px; }
@@ -313,7 +314,7 @@ h3 { min-width: 0; font-weight: 620; font-size: 15px; letter-spacing: -.015em; u
 .collection-actions button:last-child:hover svg { transform: rotate(90deg); }
 @media (hover: hover) {
   .collection-actions button:not(:last-child) { transition: opacity .16s var(--ease-out), transform .16s var(--ease-out), background-color .15s, color .15s; }
-  .collection:not(:hover):not(:focus-within) .collection-actions button:not(:last-child) { opacity: 0; transform: translateX(3px); }
+  .collection:not(:hover):not(:focus-within) .collection-actions button:not(:last-child) { opacity: 0; transform: translateX(3px); pointer-events: none; }
 }
 .bookmark-list { --row-height: 36px; flex: 1; position: relative; display: flex; flex-direction: column; align-items: flex-start; align-content: flex-start; gap: 2px; padding: 6px 8px 8px; min-height: 52px; }
 .compact .bookmark-list { --row-height: 34px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; align-content: start; gap: 6px; padding: 8px 10px 10px; }

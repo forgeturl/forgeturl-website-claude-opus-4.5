@@ -139,10 +139,10 @@ nav { flex: 1; min-height: 0; overflow-y: auto; }
 .page-name svg { flex: none; width: 17px; height: 17px; }
 .page-name b { display: none; }
 .page-name:focus-visible { outline-offset: -3px; }
-.remove { width: 32px; height: 32px; }
+.remove { width: 32px; height: 32px; transition: opacity .15s var(--ease-out), background-color .15s, color .15s, transform .12s var(--ease-out); }
 .remove svg { width: 16px; height: 16px; }
 .remove:hover { color: #d84040; background: #e1525210; }
-@media (hover: hover) { .page-row:not(:hover):not(:focus-within) .remove { opacity: 0; } }
+@media (hover: hover) { .page-row:not(:hover):not(:focus-within) .remove { opacity: 0; pointer-events: none; } }
 .profile-entry { display: flex; align-items: center; gap: 10px; padding: 9px 10px; margin-bottom: 4px; border-radius: 8px; font-weight: 550; font-size: 14px; color: var(--muted); transition: background-color .15s var(--ease-out), color .15s var(--ease-out); }
 .profile-entry svg { color: var(--muted); transition: color .15s var(--ease-out); }
 .profile-entry:hover { color: var(--ink); background: var(--hover); }

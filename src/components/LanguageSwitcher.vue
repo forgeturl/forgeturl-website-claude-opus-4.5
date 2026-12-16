@@ -23,18 +23,18 @@
     >
       <div
         v-if="open"
-        class="absolute w-44 max-h-[min(72dvh,22rem)] overflow-y-auto bg-white dark:bg-slate-800 rounded-xl shadow-2xl dark:shadow-black/40 border border-gray-100 dark:border-slate-700 z-50"
+        class="absolute w-44 max-h-[min(72dvh,22rem)] overflow-y-auto bg-[var(--panel)] rounded-xl shadow-lg dark:shadow-black/50 border border-[var(--line)] z-50"
         :class="[dropUp ? 'bottom-full mb-2' : 'mt-2', alignLeft ? 'left-0' : 'right-0']"
       >
-        <div class="py-1">
+        <div class="p-1">
           <button
             v-for="locale in supportedLocales"
             :key="locale.code"
             @click="switchLocale(locale.code)"
-            class="w-full flex items-center gap-3 px-4 py-2 text-sm transition-colors duration-150"
+            class="w-full flex items-center gap-3 px-3 py-2 text-sm rounded-lg transition-colors duration-150"
             :class="currentLocale === locale.code
-              ? 'text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-900/30 font-medium'
-              : 'text-gray-700 dark:text-slate-200 hover:bg-gray-50 dark:hover:bg-slate-700'"
+              ? 'text-slate-950 dark:text-slate-50 bg-slate-100 dark:bg-slate-800 font-medium'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/70 dark:hover:bg-slate-800/70'"
           >
             <span class="w-6 text-center text-xs font-bold text-gray-400 dark:text-slate-500">{{ locale.short }}</span>
             <span>{{ locale.label }}</span>

@@ -24,9 +24,9 @@
 
   <div class="board-toolbar">
     <BookmarkSearch v-model="query" :placeholder="t('page.searchPlaceholder')" :short-placeholder="t('home.quickSearch')" />
-    <Popover v-if="options.length || sublink" class="relative">
+    <Popover v-if="options.length || sublink" class="relative" v-slot="{ open }">
       <PopoverButton as="template"><button type="button" class="sublink-filter" :class="{ active: sublink }" :title="t('modal.subLinks')">
-        <FunnelIcon class="size-5" /><span v-if="sublink">{{ sublink }}</span><ChevronDownIcon class="size-3" />
+        <FunnelIcon class="size-5" /><span v-if="sublink">{{ sublink }}</span><ChevronDownIcon class="size-3 transition-transform duration-200" :class="open ? 'rotate-180' : ''" />
       </button></PopoverButton>
       <PopoverPanel v-slot="{ close }"><div class="filter-options">
         <p>{{ t('modal.subLinks') }}</p>
@@ -113,7 +113,8 @@ h1 button svg { width: 16px; height: 16px; }
   transition: background-color .15s var(--ease-out), border-color .15s var(--ease-out), color .15s var(--ease-out), transform .12s var(--ease-out), box-shadow .15s var(--ease-out);
 }
 .board-action:active, .sublink-filter:active { transform: scale(0.97); }
-.board-action svg { width: 17px; height: 17px; stroke-width: 1.7; flex: none; }
+.board-action svg { width: 17px; height: 17px; stroke-width: 1.7; flex: none; transition: transform .18s var(--ease-out); }
+.board-action.primary:hover svg { transform: rotate(90deg); }
 .sublink-filter { color: var(--muted); gap: 4px; padding: 0 8px; border-color: transparent; background: transparent; box-shadow: none; }
 .sublink-filter span { display: block; max-width: 90px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .board-action:hover, .sublink-filter:hover { color: var(--ink); background: var(--hover); }

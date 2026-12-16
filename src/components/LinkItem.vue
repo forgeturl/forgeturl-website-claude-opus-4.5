@@ -215,6 +215,8 @@ mark { background: #fef08a; color: #422006; border-radius: 3px; padding: 0 1px; 
 .icon-control svg { width: 15px; height: 15px; }
 .sub-links-trigger, .sub-selected .bookmark { color: #b45309; }
 .dark .sub-links-trigger, .dark .sub-selected .bookmark { color: #fbbf24; }
+.sub-links-trigger svg { transition: transform .18s var(--ease-out); }
+.sub-links-trigger:hover svg, .sub-links-trigger[aria-expanded=true] svg { transform: scale(1.12) rotate(8deg); }
 .sub-links-trigger.matched { background: #fef08a; color: #713f12; }
 .sub-menu { position: relative; margin-left: auto; display: flex; }
 .sub-links-dropdown { position: absolute; z-index: 15; top: 100%; width: min(210px, 85vw); padding-top: 4px; animation: popoverIn .15s var(--ease-out); }
@@ -252,15 +254,25 @@ mark { background: #fef08a; color: #422006; border-radius: 3px; padding: 0 1px; 
 .compact .icon-control { width: 24px; height: 24px; border-radius: 5px; }
 .compact .icon-control svg { width: 14px; height: 14px; }
 @media (hover: hover) {
-  .edit-link { transition: opacity .15s var(--ease-out), background-color .15s, color .15s; }
+  .edit-link { transition: opacity .15s var(--ease-out), background-color .15s, color .15s, transform .12s var(--ease-out); }
   .bookmark-row:not(:hover):not(:focus-within) .edit-link { opacity: 0; pointer-events: none; }
-  .compact .bookmark-row:not(:hover):not(:focus-within) .edit-link { display: none; }
+  .compact .bookmark-row .edit-link {
+    position: absolute;
+    z-index: 1;
+    right: 32px;
+    background: var(--hover);
+    box-shadow: -8px 0 8px -2px var(--hover);
+  }
+  .compact .bookmark-row:not(:has(.sub-menu)) .edit-link { right: 6px; }
+  .compact .bookmark-row .edit-link:hover { background: color-mix(in srgb, var(--ink) 8%, var(--hover)); color: var(--ink); }
+  .compact .bookmark-row:has(.bookmark:focus-visible) .edit-link { background: var(--tint); box-shadow: -8px 0 8px -2px var(--tint); }
   .can-edit:not(:has(.sub-menu)) .host { margin-right: -30px; }
   .can-edit:is(:hover,:focus-within):not(:has(.sub-menu)) .host { visibility: hidden; }
 }
 @media (pointer: coarse) {
   .link-drag-handle { position: static; opacity: 1 !important; background: transparent; width: 22px; margin-left: -6px; color: var(--muted); }
   .compact .link-drag-handle { width: 20px; height: 32px; margin-left: -4px; background: transparent; }
+  .compact .bookmark-row .edit-link { position: static; background: transparent; box-shadow: none; }
   .bookmark { scroll-margin-top: 120px; }
   .icon-control { width: 32px; height: 36px; }
   .compact .icon-control { width: 28px; height: 32px; }

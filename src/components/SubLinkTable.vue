@@ -112,8 +112,8 @@ defineExpose({ focusField })
 .order-column { width: 92px; }
 .delete-column { width: 54px; }
 .sublink-table th { height: 46px; padding: 8px 13px; font-size: 13px; font-weight: 600; }
-.sublink-table :is(th, td) + :is(th, td) { border-left: 1px solid #e2e8f0; }
-.sublink-row { border-top: 1px solid #e2e8f0; transition: background-color .15s; }
+.sublink-table :is(th, td) + :is(th, td) { border-left: 1px solid var(--line); }
+.sublink-row { border-top: 1px solid var(--line); transition: background-color .15s; }
 .sublink-row:focus-within { background: var(--tint); }
 .sublink-table td { padding: 8px 6px; }
 .cell-input { width: 100%; min-width: 0; height: 38px; padding: 7px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: inherit; outline: none; font-size: 14px; }
