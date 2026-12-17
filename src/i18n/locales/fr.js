@@ -148,6 +148,13 @@ export default {
     noMatchingLinks: 'Aucun lien correspondant',
     noSublinks: 'Aucun sous-lien',
     clearFilter: 'Effacer le filtre',
+    folderStyle: 'Style de dossier',
+    folderStyles: {
+      colorful: 'Coloré',
+      soft: 'Badge doux',
+      outline: 'Contour coloré',
+      minimal: 'Minimaliste'
+    },
     link: 'Lien',
     collection: 'Collection',
     share: 'Partager',

@@ -7,7 +7,7 @@
   >
     <header class="collection-head">
       <div :class="{ 'collection-drag-handle': canEdit }" :title="canEdit ? t('linkEditor.drag') : undefined">
-        <FolderIcon class="folder" />
+        <FolderGlyph :style="folderStyle" :color="folderColor" class="folder" />
         <ArrowsPointingOutIcon v-if="canEdit" class="move" />
       </div>
       <h3 :title="collection.title || t('collection.unnamedCollection')"
@@ -109,10 +109,12 @@
 
 <script setup>
 import { matchesBookmark } from '@/utils/bookmarkSearch'
-import { FolderIcon, ArrowsPointingOutIcon, DocumentDuplicateIcon, PencilSquareIcon, PlusIcon } from '@heroicons/vue/24/outline'
+import { DEFAULT_FOLDER_STYLE, folderColorForIndex } from '@/utils/folderStyle'
+import { ArrowsPointingOutIcon, DocumentDuplicateIcon, PencilSquareIcon, PlusIcon } from '@heroicons/vue/24/outline'
 import { ref, watch, computed, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import draggable from 'vuedraggable'
+import FolderGlyph from './FolderGlyph.vue'
 import LinkItem from './LinkItem.vue'
 import CollectionTitleModal from './CollectionTitleModal.vue'
 import LinkEditModal from './LinkEditModal.vue'
@@ -142,7 +144,13 @@ const props = defineProps({
     type: String,
     default: ''
   },
+  folderStyle: {
+    type: String,
+    default: DEFAULT_FOLDER_STYLE
+  },
 })
+
+const folderColor = computed(() => folderColorForIndex(props.collectionIndex))
 
 const emit = defineEmits([
   'update-title',
@@ -300,9 +308,9 @@ const handleLinksChange = (evt) => {
 .collection:has(.sub-links-dropdown) { z-index: 25; }
 .collection-head { display: flex; align-items: center; gap: 8px; margin: 0 15px; padding: 7px 0; min-height: 46px; border-bottom: 1px solid var(--line); }
 .collection-head > div:first-child { flex: none; padding: 4px 0; display: grid; place-items: center; }
-.folder, .move { grid-area: 1 / 1; width: 18px; height: 18px; stroke-width: 1.8; color: var(--muted); transition: opacity .15s var(--ease-out), transform .15s var(--ease-out), color .15s; }
+.folder, .move { grid-area: 1 / 1; transition: opacity .15s var(--ease-out), transform .15s var(--ease-out), color .15s; }
 .collection-drag-handle { cursor: grab; touch-action: none; }
-.move { opacity: 0; transform: scale(0.85); pointer-events: none; }
+.move { width: 18px; height: 18px; stroke-width: 1.8; color: var(--muted); opacity: 0; transform: scale(0.85); pointer-events: none; }
 .collection-drag-handle:hover .folder { opacity: 0; transform: scale(0.85); }
 .collection-drag-handle:hover .move { opacity: 1; transform: scale(1); color: var(--accent); }
 h3 { min-width: 0; font-weight: 620; font-size: 15px; letter-spacing: -.015em; user-select: none; overflow-wrap: anywhere; }

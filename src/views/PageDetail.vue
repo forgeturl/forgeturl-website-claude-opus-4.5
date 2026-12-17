@@ -40,6 +40,7 @@
           v-model:query="searchQuery"
           v-model:sublink="activeSublink"
           v-model:compact="compact"
+          v-model:folderStyle="folderStyle"
           :page="page"
           :collections="localCollections"
           :editable="canEdit"
@@ -81,6 +82,7 @@
               :canEdit="canEdit"
               :searchQuery="searchQuery"
               :activeSublink="activeSublink"
+              :folderStyle="folderStyle"
               @update-title="(title, done) => updateCollectionTitle(index, title, done)"
               @update-link="(linkIndex, link, done) => updateLink(index, linkIndex, link, done)"
               @links-changed="(links) => updateCollectionLinks(index, links)"
@@ -103,6 +105,7 @@
             :canEdit="false"
             :searchQuery="searchQuery"
             :activeSublink="activeSublink"
+            :folderStyle="folderStyle"
           />
         </div>
 
@@ -231,7 +234,7 @@ const showCollectionTransferModal = ref(false)
 const transferCollectionIndex = ref(-1)
 const transferringCollection = ref(false)
 
-const { searchQuery, activeSublink, compact } = useBoardView(pageId)
+const { searchQuery, activeSublink, compact, folderStyle } = useBoardView(pageId)
 
 // Alert modal state
 const alertModal = ref({

@@ -145,6 +145,13 @@ export default {
     noMatchingLinks: 'Keine passenden Links gefunden',
     noSublinks: 'Keine Unterlinks',
     clearFilter: 'Filter zurücksetzen',
+    folderStyle: 'Ordnerstil',
+    folderStyles: {
+      colorful: 'Farbig',
+      soft: 'Sanftes Abzeichen',
+      outline: 'Farbige Kontur',
+      minimal: 'Minimalistisch'
+    },
     link: 'Link',
     collection: 'Sammlung',
     share: 'Teilen',

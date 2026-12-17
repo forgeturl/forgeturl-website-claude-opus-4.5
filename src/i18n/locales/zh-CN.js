@@ -189,6 +189,13 @@ export default {
     noMatchingLinks: '没有匹配的链接',
     noSublinks: '暂无子链接',
     clearFilter: '清除筛选',
+    folderStyle: '文件夹样式',
+    folderStyles: {
+      colorful: '多彩实心',
+      soft: '柔色徽章',
+      outline: '彩色线框',
+      minimal: '极简线框'
+    },
     link: '链接',
     collection: '合集',
     share: '分享',

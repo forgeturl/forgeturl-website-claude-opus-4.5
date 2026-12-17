@@ -56,6 +56,7 @@
           v-model:query="searchQuery"
           v-model:sublink="activeSublink"
           v-model:compact="compact"
+          v-model:folderStyle="folderStyle"
           :page="selectedPage"
           :collections="localCollections"
           :editable="canEdit"
@@ -89,6 +90,7 @@
               :canEdit="canEdit"
               :searchQuery="searchQuery"
               :activeSublink="activeSublink"
+              :folderStyle="folderStyle"
               @update-title="(title, done) => updateCollectionTitle(index, title, done)"
               @update-link="(linkIndex, link, done) => updateLink(index, linkIndex, link, done)"
               @links-changed="(links) => updateCollectionLinks(index, links)"
@@ -111,6 +113,7 @@
             :canEdit="false"
             :searchQuery="searchQuery"
             :activeSublink="activeSublink"
+            :folderStyle="folderStyle"
           />
         </div>
 
@@ -273,7 +276,7 @@ let pageRequest = 0
 // Initialization flag - prevents watch from triggering getPage before getMySpace completes
 const initialized = ref(false)
 
-const { searchQuery, activeSublink, compact } = useBoardView(selectedPageId)
+const { searchQuery, activeSublink, compact, folderStyle } = useBoardView(selectedPageId)
 
 // Alert modal state
 const alertModal = ref({

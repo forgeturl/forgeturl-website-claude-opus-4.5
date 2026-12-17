@@ -36,6 +36,7 @@
         </button>
       </div></PopoverPanel>
     </Popover>
+    <FolderStyleSwitch v-model="folderStyle" />
     <ViewSwitch v-model="compact" />
   </div>
 
@@ -61,7 +62,9 @@ import { BookmarkSquareIcon, ChevronDownIcon, FolderPlusIcon, MagnifyingGlassIco
 import { useI18n } from 'vue-i18n'
 import { matchesBookmark, sublinkOptions } from '@/utils/bookmarkSearch'
 import BookmarkSearch from './BookmarkSearch.vue'
+import FolderStyleSwitch from './FolderStyleSwitch.vue'
 import ViewSwitch from './ViewSwitch.vue'
+import { DEFAULT_FOLDER_STYLE } from '@/utils/folderStyle'
 
 const { t } = useI18n()
 const props = defineProps({
@@ -74,6 +77,7 @@ const emit = defineEmits(['share', 'link', 'collection', 'edit'])
 const query = defineModel('query', { type: String, required: true })
 const sublink = defineModel('sublink', { type: String, required: true })
 const compact = defineModel('compact', { type: Boolean, required: true })
+const folderStyle = defineModel('folderStyle', { type: String, default: DEFAULT_FOLDER_STYLE })
 const options = computed(() => sublinkOptions(props.collections))
 const noResults = computed(() => (query.value || sublink.value) &&
   !props.collections.some(group => group.links?.some(link => matchesBookmark(link, query.value, sublink.value))))

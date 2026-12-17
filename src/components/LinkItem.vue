@@ -245,10 +245,9 @@ mark { background: #fef08a; color: #422006; border-radius: 3px; padding: 0 1px; 
 .compact .bookmark-row:has(.sub-links-dropdown) { z-index: 20; }
 .compact .host { display: none; }
 .compact .bookmark { gap: 7px; font-size: 13px; }
-.compact .bookmark :deep(.site-mark),
-.compact .bookmark :deep(.monogram) { width: 20px; height: 20px; border-radius: 5px; }
+.compact .bookmark :deep(.site-mark) { width: 20px; height: 20px; border-radius: 5px; }
 .compact .bookmark :deep(.site-mark img) { width: 16px; height: 16px; }
-.compact .bookmark :deep(.monogram) { font-size: 11px; background: var(--panel); border: 1px solid var(--line); }
+.compact .bookmark :deep(.monogram) { font-size: 11px; }
 .compact .link-drag-handle { left: 5px; width: 24px; height: 24px; background: var(--hover); }
 .compact .link-drag-handle svg { width: 15px; }
 .compact .icon-control { width: 24px; height: 24px; border-radius: 5px; }

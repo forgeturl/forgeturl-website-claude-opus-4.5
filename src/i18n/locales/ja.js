@@ -141,6 +141,13 @@ export default {
     noMatchingLinks: '該当するリンクがありません',
     noSublinks: 'サブリンクなし',
     clearFilter: 'フィルターを解除',
+    folderStyle: 'フォルダースタイル',
+    folderStyles: {
+      colorful: 'カラフル',
+      soft: 'ソフトバッジ',
+      outline: 'カラーライン',
+      minimal: 'ミニマル'
+    },
     link: 'リンク',
     collection: 'コレクション',
     share: '共有',

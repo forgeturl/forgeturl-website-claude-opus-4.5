@@ -50,6 +50,7 @@
           v-model:query="searchQuery"
           v-model:sublink="activeSublink"
           v-model:compact="compact"
+          v-model:folderStyle="folderStyle"
           :page="page"
           :collections="localCollections"
         >
@@ -69,6 +70,7 @@
             :canEdit="canEdit"
             :searchQuery="searchQuery"
             :activeSublink="activeSublink"
+            :folderStyle="folderStyle"
             :transfer-label="t('collection.duplicateCollection')"
             @update-title="(title, done) => updateCollectionTitle(index, title, done)"
             @update-link="(linkIndex, link, done) => updateLink(index, linkIndex, link, done)"
@@ -135,7 +137,7 @@ const loading = ref(false)
 const error = ref('')
 const needLogin = ref(false)
 
-const { searchQuery, activeSublink, compact } = useBoardView(() => route.params.pageId)
+const { searchQuery, activeSublink, compact, folderStyle } = useBoardView(() => route.params.pageId)
 
 // Page config
 const pageConf = computed(() => page.value?.page_conf)

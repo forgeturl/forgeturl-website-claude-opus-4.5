@@ -188,6 +188,13 @@ export default {
     noMatchingLinks: 'No matching links found',
     noSublinks: 'No sublinks',
     clearFilter: 'Clear Filter',
+    folderStyle: 'Folder style',
+    folderStyles: {
+      colorful: 'Colorful',
+      soft: 'Soft badge',
+      outline: 'Colored outline',
+      minimal: 'Minimal'
+    },
     link: 'Link',
     collection: 'Collection',
     share: 'Share',

@@ -138,6 +138,13 @@ export default {
     noMatchingLinks: '沒有相符的連結',
     noSublinks: '尚無子連結',
     clearFilter: '清除篩選',
+    folderStyle: '資料夾樣式',
+    folderStyles: {
+      colorful: '多彩實心',
+      soft: '柔色徽章',
+      outline: '彩色線框',
+      minimal: '極簡線框'
+    },
     link: '連結',
     collection: '合集',
     share: '分享',
