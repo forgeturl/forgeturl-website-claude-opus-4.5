@@ -82,15 +82,16 @@ const repos = [
 
 <style scoped>
 .public-header { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--panel) 94%, transparent); backdrop-filter: blur(16px); border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
-.public-bar { width: min(1136px, 91%); height: 70px; margin: auto; display: flex; align-items: center; justify-content: space-between; }
-.public-links, .header-actions { display: flex; align-items: center; }
+.public-bar { width: min(1136px, 91%); height: 70px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.public-links, .header-actions { display: flex; align-items: center; flex-shrink: 0; }
 .public-links { margin-left: auto; gap: clamp(18px, 2.35vw, 34px); font-size: 14px; font-weight: 500; color: var(--muted); }
+.public-links a, .public-links button { white-space: nowrap; flex-shrink: 0; }
 .public-links a, .site-popover a { display: flex; align-items: center; gap: .25rem; }
-.public-links svg, .site-popover svg { width: 14px; height: 14px; }
+.public-links svg, .site-popover svg { width: 14px; height: 14px; flex-shrink: 0; }
 .public-links a:hover, .public-links button:hover, .public-links [aria-current] { color: var(--ink); }
 .nav-login {
-  display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; min-height: 36px;
-  border-radius: 8px; border: 1px solid var(--primary); font-size: 14px; font-weight: 560;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0 16px; min-height: 36px;
+  border-radius: 8px; border: 1px solid var(--primary); font-size: 14px; font-weight: 560; white-space: nowrap;
   background: var(--primary); color: var(--primary-fg); box-shadow: var(--shadow);
   transition: background-color .15s var(--ease-out), transform .12s var(--ease-out);
 }
@@ -118,7 +119,7 @@ const repos = [
   .header-actions { gap: 0; }
 }
 @media (max-width: 490px) {
-  .nav-login { max-width: 86px; padding-inline: 8px; line-height: 1.15; text-align: center; }
+  .nav-login { max-width: 86px; padding-inline: 8px; line-height: 1.15; text-align: center; white-space: normal; }
 }
 @media (max-width: 370px) {
   .header-language :deep(.icon-control svg) { display: none; }

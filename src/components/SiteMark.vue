@@ -192,11 +192,11 @@ const brandGlyphs = {
 .remote-icon.ready {
   opacity: 1;
 }
-:global(.dark) .site-mark:has(.public-icon),
-:global(.dark) .site-mark.has-remote {
+.dark .site-mark:has(.public-icon),
+.dark .site-mark.has-remote {
   background: #fafafa;
 }
-:global(.dark) .site-mark img {
+.dark .site-mark img {
   width: 16px;
   height: 16px;
 }
@@ -210,7 +210,7 @@ const brandGlyphs = {
   color: #ffffff;
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
 }
-:global(.dark) .brand-badge {
+.dark .brand-badge {
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
 }
 .brand-glyph {
@@ -239,7 +239,7 @@ const brandGlyphs = {
 .monogram::before {
   content: attr(data-initial);
 }
-:global(.dark) .monogram {
+.dark .monogram {
   background: color-mix(in srgb, var(--mono-color) 18%, var(--surface));
   border-color: color-mix(in srgb, var(--mono-color) 32%, var(--line));
 }
@@ -253,12 +253,12 @@ const brandGlyphs = {
 .tone-indigo { --mono-color: #4f46e5; }
 .tone-orange { --mono-color: #ea580c; }
 
-:global(.dark) .tone-blue { --mono-color: #60a5fa; }
-:global(.dark) .tone-violet { --mono-color: #a78bfa; }
-:global(.dark) .tone-amber { --mono-color: #fbbf24; }
-:global(.dark) .tone-emerald { --mono-color: #34d399; }
-:global(.dark) .tone-rose { --mono-color: #fb7185; }
-:global(.dark) .tone-cyan { --mono-color: #22d3ee; }
-:global(.dark) .tone-indigo { --mono-color: #818cf8; }
-:global(.dark) .tone-orange { --mono-color: #fb923c; }
+.dark .tone-blue { --mono-color: #60a5fa; }
+.dark .tone-violet { --mono-color: #a78bfa; }
+.dark .tone-amber { --mono-color: #fbbf24; }
+.dark .tone-emerald { --mono-color: #34d399; }
+.dark .tone-rose { --mono-color: #fb7185; }
+.dark .tone-cyan { --mono-color: #22d3ee; }
+.dark .tone-indigo { --mono-color: #818cf8; }
+.dark .tone-orange { --mono-color: #fb923c; }
 </style>

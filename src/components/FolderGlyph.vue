@@ -41,12 +41,12 @@ defineProps({
 .color-rose { --folder-color: #f43f5e; }
 .color-cyan { --folder-color: #06b6d4; }
 
-:global(.dark) .color-blue { --folder-color: #60a5fa; }
-:global(.dark) .color-violet { --folder-color: #a78bfa; }
-:global(.dark) .color-amber { --folder-color: #fbbf24; }
-:global(.dark) .color-emerald { --folder-color: #34d399; }
-:global(.dark) .color-rose { --folder-color: #fb7185; }
-:global(.dark) .color-cyan { --folder-color: #22d3ee; }
+.dark .color-blue { --folder-color: #60a5fa; }
+.dark .color-violet { --folder-color: #a78bfa; }
+.dark .color-amber { --folder-color: #fbbf24; }
+.dark .color-emerald { --folder-color: #34d399; }
+.dark .color-rose { --folder-color: #fb7185; }
+.dark .color-cyan { --folder-color: #22d3ee; }
 
 .solid-folder {
   width: 20px;
@@ -67,7 +67,7 @@ defineProps({
   border-radius: 7px;
   background: color-mix(in srgb, var(--folder-color) 13%, transparent);
 }
-:global(.dark) .style-soft {
+.dark .style-soft {
   background: color-mix(in srgb, var(--folder-color) 18%, transparent);
 }
 .style-soft .outline-folder {
