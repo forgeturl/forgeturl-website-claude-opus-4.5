@@ -46,7 +46,17 @@ function onSearchKey(event) {
   if (event.key === 'Enter' && !query.value.trim()) return
   event.preventDefault()
   const links = results()
-  if (event.key === 'Enter' && links.length === 1) links[0].click()
+  if (event.key === 'Enter' && links.length === 1) {
+    if (links[0].dataset.ambiguousSublinks === 'true') {
+      const trigger = links[0].closest('.bookmark-row')?.querySelector('.sub-links-trigger')
+      if (trigger) {
+        trigger.click()
+        trigger.focus()
+        return
+      }
+    }
+    links[0].click()
+  }
   else links.at(event.key === 'ArrowUp' ? -1 : 0)?.focus()
 }
 function shortcut(event) {
@@ -79,7 +89,7 @@ onUnmounted(() => document.removeEventListener('keydown', shortcut))
 
 <style scoped>
 .bookmark-search {
-  display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 40px; padding: 0 12px;
+  display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 36px; padding: 0 12px;
   color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
   box-shadow: var(--shadow); transition: box-shadow .16s var(--ease-out), border-color .16s var(--ease-out);
 }

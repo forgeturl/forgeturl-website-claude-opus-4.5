@@ -51,6 +51,7 @@ async (page) => {
       try {
         await page.goto(origin + path)
         await page.getByRole('heading', { name: 'middle集群服务', exact: true }).waitFor()
+        await page.getByRole('button', { name: '整理', exact: true }).click()
         const source = page.locator('.links-draggable').first().locator(':scope > div')
           .filter({ hasText: 'message-core' }).locator('.link-drag-handle')
         const start = await source.boundingBox()

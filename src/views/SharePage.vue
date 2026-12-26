@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-[var(--canvas)]">
+  <div class="board-page min-h-screen bg-[var(--canvas)]">
     <nav class="sticky top-0 z-20 border-b border-[var(--line)] bg-[var(--panel)]">
       <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3 sm:px-8">
         <BrandLogo />
@@ -14,7 +14,7 @@
       </div>
     </nav>
     <SaveStatus :saving="autoSave.isSaving.value" :saved="autoSave.showSavedMessage.value" :error="autoSave.saveError.value" @retry="retrySave" />
-    <main class="board !max-w-7xl" :class="{ compact }">
+    <main class="board !max-w-7xl" :class="{ compact, borderless: boardStyle === 'borderless', 'style-card': boardStyle === 'card' }">
       <!-- Loading -->
       <div v-if="loading" class="flex justify-center py-24">
         <div class="animate-spin rounded-full h-10 w-10 border-2 border-gray-900 border-t-transparent"></div>
@@ -51,8 +51,11 @@
           v-model:sublink="activeSublink"
           v-model:compact="compact"
           v-model:folderStyle="folderStyle"
+          v-model:boardStyle="boardStyle"
+          v-model:organizing="organizing"
           :page="page"
           :collections="localCollections"
+          :editable="canEdit"
         >
           <button v-if="pageConf?.can_edit && !authStore.isLoggedIn" class="btn-compact btn-primary" @click="goToLogin">
             {{ t('sharedSpace.loginToEdit') }}
@@ -60,7 +63,7 @@
         </BoardHeader>
 
         <!-- Collections Grid -->
-        <div class="collections-grid">
+        <div ref="collectionsGridRef" class="collections-grid">
           <LinkCollection
             v-for="(collection, index) in localCollections"
             :key="collection.__idx"
@@ -68,6 +71,7 @@
             :collectionIndex="index"
             :page-key="page?.page_id"
             :canEdit="canEdit"
+            :organizing="canEdit && organizing"
             :searchQuery="searchQuery"
             :activeSublink="activeSublink"
             :folderStyle="folderStyle"
@@ -75,6 +79,8 @@
             @update-title="(title, done) => updateCollectionTitle(index, title, done)"
             @update-link="(linkIndex, link, done) => updateLink(index, linkIndex, link, done)"
             @links-changed="(links) => updateCollectionLinks(index, links)"
+            @link-drag-start="handleLinkDragStart"
+            @link-drag-end="handleLinkDragEnd"
             @transfer-collection="copyCollection(index)"
             @add-link="openAddLink(collection.__idx)"
           />
@@ -102,6 +108,7 @@
 <script setup>
 import BoardHeader from '@/components/BoardHeader.vue'
 import { useBoardView } from '@/composables/useBoardView'
+import { useMasonryGrid } from '@/composables/useMasonryGrid'
 import BrandLogo from '@/components/BrandLogo.vue'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 import ThemeButton from '@/components/ThemeButton.vue'
@@ -116,6 +123,7 @@ import { useI18n } from 'vue-i18n'
 import { getPage, updatePage } from '@/api/space'
 import { useAutoSave } from '@/composables/useAutoSave'
 import { resolveNextPageVersion } from '@/utils/pageVersion'
+import { completeLinkDrop } from '@/utils/linkDrag'
 import { useAuthStore } from '@/stores/auth'
 import LinkCollection from '@/components/LinkCollection.vue'
 import AddLinkModal from '@/components/AddLinkModal.vue'
@@ -137,7 +145,13 @@ const loading = ref(false)
 const error = ref('')
 const needLogin = ref(false)
 
-const { searchQuery, activeSublink, compact, folderStyle } = useBoardView(() => route.params.pageId)
+const { searchQuery, activeSublink, compact, folderStyle, boardStyle } = useBoardView(() => route.params.pageId)
+const organizing = ref(false)
+const isDragging = ref(false)
+let dragLinkIdx = null
+watch(() => route.params.pageId, () => { organizing.value = false })
+const collectionsGridRef = ref(null)
+useMasonryGrid(collectionsGridRef, [compact, boardStyle, searchQuery, activeSublink, organizing], { paused: isDragging })
 
 // Page config
 const pageConf = computed(() => page.value?.page_conf)
@@ -269,6 +283,17 @@ const updateCollectionLinks = (index, links) => {
   if (!canEdit.value) return
   localCollections.value[index].links = links
   queueAutoSave()
+}
+
+const handleLinkDragStart = ({ linkIdx }) => {
+  isDragging.value = true
+  dragLinkIdx = linkIdx ?? null
+}
+
+const handleLinkDragEnd = (evt) => {
+  if (completeLinkDrop(localCollections.value, dragLinkIdx, evt)) queueAutoSave()
+  isDragging.value = false
+  dragLinkIdx = null
 }
 
 // Update link

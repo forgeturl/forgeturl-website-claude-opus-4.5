@@ -18,7 +18,7 @@
     </div>
 
     <!-- Main Content Area -->
-    <div class="board" :class="{ compact }">
+    <div class="board" :class="{ compact, borderless: boardStyle === 'borderless', 'style-card': boardStyle === 'card' }">
       <!-- Drag Delete Zone -->
       <DragDeleteZone
         ref="deleteZoneRef"
@@ -57,6 +57,8 @@
           v-model:sublink="activeSublink"
           v-model:compact="compact"
           v-model:folderStyle="folderStyle"
+          v-model:boardStyle="boardStyle"
+          v-model:organizing="organizing"
           :page="selectedPage"
           :collections="localCollections"
           :editable="canEdit"
@@ -70,7 +72,9 @@
         <!-- Collections Grid with Draggable (Edit mode) -->
         <draggable
           v-if="canEdit"
+          ref="collectionsGridRef"
           v-model="localCollections"
+          :disabled="!organizing || Boolean(searchQuery.trim() || activeSublink)"
           :group="{ name: 'collections' }"
           item-key="__idx"
           handle=".collection-drag-handle"
@@ -88,6 +92,7 @@
               :collectionIndex="index"
               :page-key="selectedPage?.page_id"
               :canEdit="canEdit"
+              :organizing="canEdit && organizing"
               :searchQuery="searchQuery"
               :activeSublink="activeSublink"
               :folderStyle="folderStyle"
@@ -103,7 +108,7 @@
         </draggable>
 
         <!-- Collections Grid (Read-only mode) -->
-        <div v-else-if="selectedPage.collections && selectedPage.collections.length" class="collections-grid">
+        <div v-else-if="selectedPage.collections && selectedPage.collections.length" ref="collectionsGridRef" class="collections-grid">
           <LinkCollection
             v-for="(collection, index) in selectedPage.collections"
             :key="index"
@@ -199,6 +204,7 @@
 <script setup>
 import BoardHeader from '@/components/BoardHeader.vue'
 import { useBoardView } from '@/composables/useBoardView'
+import { useMasonryGrid } from '@/composables/useMasonryGrid'
 import SaveStatus from '@/components/SaveStatus.vue'
 import { persistPageMutation, appendLinks } from '@/utils/pageMutation'
 import { onBeforeRouteLeave, onBeforeRouteUpdate } from 'vue-router'
@@ -276,7 +282,10 @@ let pageRequest = 0
 // Initialization flag - prevents watch from triggering getPage before getMySpace completes
 const initialized = ref(false)
 
-const { searchQuery, activeSublink, compact, folderStyle } = useBoardView(selectedPageId)
+const { searchQuery, activeSublink, compact, folderStyle, boardStyle } = useBoardView(selectedPageId)
+const organizing = ref(false)
+watch(selectedPageId, () => { organizing.value = false })
+const collectionsGridRef = ref(null)
 
 // Alert modal state
 const alertModal = ref({
@@ -324,6 +333,7 @@ const showConfirm = (message, options = {}) => {
 
 // Drag delete state
 const isDragging = ref(false)
+useMasonryGrid(collectionsGridRef, [compact, boardStyle, searchQuery, activeSublink, organizing], { paused: isDragging })
 const deleteZoneRef = ref(null)
 const dragType = ref(null) // 'collection' or 'link'
 const dragCollectionIdx = ref(null)

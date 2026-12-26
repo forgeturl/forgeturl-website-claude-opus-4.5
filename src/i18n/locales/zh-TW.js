@@ -138,6 +138,20 @@ export default {
     noMatchingLinks: '沒有相符的連結',
     noSublinks: '尚無子連結',
     clearFilter: '清除篩選',
+    allSublinks: '全部',
+    moreSublinks: '更多',
+    organize: '整理',
+    doneOrganizing: '完成',
+    viewOptions: '檢視',
+    density: '版面密度',
+    dragPaused: '篩選時暫停拖曳排序',
+    boardStyle: '外觀樣式',
+    boardStyles: {
+      borderless: '無界清單',
+      card: '卡片分組',
+      borderlessShort: '清單',
+      cardShort: '卡片'
+    },
     folderStyle: '資料夾樣式',
     folderStyles: {
       colorful: '多彩實心',

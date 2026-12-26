@@ -6,9 +6,9 @@
     class="collection group"
   >
     <header class="collection-head">
-      <div :class="{ 'collection-drag-handle': canEdit }" :title="canEdit ? t('linkEditor.drag') : undefined">
+      <div :class="{ 'collection-drag-handle': canDrag }" :title="canDrag ? t('linkEditor.drag') : undefined">
         <FolderGlyph :style="folderStyle" :color="folderColor" class="folder" />
-        <ArrowsPointingOutIcon v-if="canEdit" class="move" />
+        <ArrowsPointingOutIcon v-if="canDrag" class="move" />
       </div>
       <h3 :title="collection.title || t('collection.unnamedCollection')"
         @mousedown="handleTitleMouseDown" @mouseup="handleTitleMouseUp" @mouseleave="handleTitleMouseLeave"
@@ -17,10 +17,10 @@
       </h3>
       <span class="link-count">{{ filteredLinksWithSublink.length }}</span>
       <div v-if="canEdit" class="collection-actions">
-        <button type="button" class="icon-control" :title="transferLabel || t('collection.transferCollection')" @click="handleTransferCollection">
+        <button v-if="organizing" type="button" class="icon-control" :title="transferLabel || t('collection.transferCollection')" @click="handleTransferCollection">
           <DocumentDuplicateIcon />
         </button>
-        <button type="button" class="icon-control" :title="t('modal.editFolderName')" @click="openTitleModal">
+        <button v-if="organizing" type="button" class="icon-control" :title="t('modal.editFolderName')" @click="openTitleModal">
           <PencilSquareIcon />
         </button>
         <button type="button" class="icon-control" :title="t('modal.addLink')" @click="emit('add-link')">
@@ -33,6 +33,7 @@
     <draggable
       v-if="canEdit"
       v-model="localLinks"
+      :disabled="!canDrag"
       :group="{ name: 'links', pull: true, put: ['links'] }"
       item-key="__idx"
       handle=".link-drag-handle"
@@ -57,8 +58,11 @@
           :data-link-key="link.__idx"
           :linkIndex="index"
           :canEdit="true"
+          :organizing="canEdit && organizing"
+          :canDrag="canDrag"
           :searchQuery="searchQuery"
           :activeSublink="activeSublink"
+          :reserveSubSlot="hasSublinks"
           @edit="handleEditLink(index, link)"
         />
       </template>
@@ -83,6 +87,7 @@
         :canEdit="false"
         :searchQuery="searchQuery"
         :activeSublink="activeSublink"
+        :reserveSubSlot="hasSublinks"
       />
       <!-- Empty State for read-only -->
       <div v-if="!filteredLinksWithSublink.length" class="empty-state-hint w-full text-center py-4 text-gray-400 dark:text-slate-500 text-sm">
@@ -136,6 +141,10 @@ const props = defineProps({
     type: Boolean,
     default: false
   },
+  organizing: {
+    type: Boolean,
+    default: false
+  },
   searchQuery: {
     type: String,
     default: ''
@@ -171,8 +180,15 @@ watch(() => props.collection.links, (newLinks) => {
   localLinks.value = JSON.parse(JSON.stringify(newLinks || []))
 }, { immediate: true, deep: true })
 
+const isFiltered = computed(() => Boolean(props.searchQuery.trim() || props.activeSublink))
+const canDrag = computed(() => props.canEdit && props.organizing && !isFiltered.value)
+
 const filteredLinksWithSublink = computed(() =>
   localLinks.value.filter(link => matchesBookmark(link, props.searchQuery, props.activeSublink))
+)
+
+const hasSublinks = computed(() =>
+  filteredLinksWithSublink.value.some(link => link.sub_links?.length > 0)
 )
 
 // Should hide collection if no links match
@@ -191,7 +207,7 @@ const longPressDelay = 500
 
 // Mouse handlers (desktop) - long press to edit
 const handleTitleMouseDown = (e) => {
-  if (!props.canEdit) return
+  if (!props.canEdit || !props.organizing || e.button !== 0) return
   
   titleLongPressTimer = setTimeout(() => {
     openTitleModal()
@@ -214,7 +230,7 @@ const handleTitleMouseLeave = () => {
 
 // Touch handlers (mobile) - long press to edit
 const handleTitleTouchStart = (e) => {
-  if (!props.canEdit) return
+  if (!props.canEdit || !props.organizing) return
   titleLongPressTimer = setTimeout(() => {
     openTitleModal()
   }, longPressDelay)
@@ -300,10 +316,12 @@ const handleLinksChange = (evt) => {
 <style scoped>
 .collection {
   min-width: 0; position: relative; display: flex; flex-direction: column;
+  align-self: start; margin-bottom: 16px;
   container-type: inline-size; container-name: collection;
   border-radius: 12px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow);
   transition: border-color .18s var(--ease-out), box-shadow .18s var(--ease-out);
 }
+.dark .collection { background: #131316; }
 .collection:hover { border-color: color-mix(in srgb, var(--ink) 18%, var(--line)); box-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.06); }
 .collection:has(.sub-links-dropdown) { z-index: 25; }
 .collection-head { display: flex; align-items: center; gap: 8px; margin: 0 15px; padding: 7px 0; min-height: 46px; border-bottom: 1px solid var(--line); }
@@ -314,19 +332,47 @@ const handleLinksChange = (evt) => {
 .collection-drag-handle:hover .folder { opacity: 0; transform: scale(0.85); }
 .collection-drag-handle:hover .move { opacity: 1; transform: scale(1); color: var(--accent); }
 h3 { min-width: 0; font-weight: 620; font-size: 15px; letter-spacing: -.015em; user-select: none; overflow-wrap: anywhere; }
-.link-count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.link-count { font-size: 12px; line-height: 1.2; padding: 2px 6px; border-radius: 999px; background: var(--surface); color: var(--muted); font-variant-numeric: tabular-nums; }
 .collection-actions { display: flex; margin-left: auto; margin-right: -6px; }
 .collection-actions .icon-control { width: 31px; height: 31px; }
 .collection-actions svg { width: 16px; height: 16px; transition: transform .18s var(--ease-out); }
 .collection-actions button:last-child svg { width: 20px; height: 20px; }
 .collection-actions button:last-child:hover svg { transform: rotate(90deg); }
-@media (hover: hover) {
-  .collection-actions button:not(:last-child) { transition: opacity .16s var(--ease-out), transform .16s var(--ease-out), background-color .15s, color .15s; }
-  .collection:not(:hover):not(:focus-within) .collection-actions button:not(:last-child) { opacity: 0; transform: translateX(3px); pointer-events: none; }
-}
 .bookmark-list { --row-height: 36px; flex: 1; position: relative; display: flex; flex-direction: column; align-items: flex-start; align-content: flex-start; gap: 2px; padding: 6px 8px 8px; min-height: 52px; }
 .compact .bookmark-list { --row-height: 34px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; align-content: start; gap: 6px; padding: 8px 10px 10px; }
 .compact .empty-state-hint { grid-column: 1 / -1; }
+.borderless .collection {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  margin-bottom: 26px;
+}
+.dark .borderless .collection { background: transparent; }
+.borderless .collection:hover {
+  border-color: transparent;
+  box-shadow: none;
+}
+.borderless .collection-head {
+  margin: 0 0 6px;
+  padding: 0 2px 8px;
+  min-height: 36px;
+  border-bottom: 1px solid var(--line);
+}
+.borderless .link-count {
+  background: transparent;
+  padding: 0;
+  color: var(--muted);
+  opacity: 0.75;
+}
+.borderless .bookmark-list { padding: 0; gap: 1px; }
+.borderless.compact .bookmark-list { padding: 4px 0 0; gap: 6px; }
+@container board (max-width: 759px) {
+  .collection, .borderless .collection { margin-bottom: 0; }
+}
+@media (max-width: 660px) {
+  .collection, .borderless .collection { margin-bottom: 0; }
+}
 @container collection (max-width: 339px) {
   .compact .bookmark-list { grid-template-columns: minmax(0, 1fr); }
 }
@@ -372,4 +418,8 @@ h3 { min-width: 0; font-weight: 620; font-size: 15px; letter-spacing: -.015em; u
   border-radius: 8px;
 }
 .link-drop-indicator > * { visibility: hidden; }
+
+.collection-drop-indicator {
+  grid-row-end: span 18 !important;
+}
 </style>

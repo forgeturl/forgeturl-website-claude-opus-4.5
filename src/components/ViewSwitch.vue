@@ -26,16 +26,18 @@ const views = [
   display: inline-grid;
   grid-template-columns: repeat(2, 32px);
   align-items: center;
-  padding: 3px;
+  height: 36px;
+  padding: 2px;
   gap: 2px;
   border-radius: 8px;
   background: var(--hover);
   border: 1px solid var(--line);
+  flex: none;
 }
 .thumb {
   position: absolute;
-  top: 3px;
-  left: 3px;
+  top: 2px;
+  left: 2px;
   width: 32px;
   height: 30px;
   border-radius: 6px;

@@ -11,7 +11,7 @@
   >
     <SaveStatus :saving="autoSave.isSaving.value" :saved="autoSave.showSavedMessage.value" :error="autoSave.saveError.value" @retry="retrySave" />
 
-    <div class="board" :class="{ compact }">
+    <div class="board" :class="{ compact, borderless: boardStyle === 'borderless', 'style-card': boardStyle === 'card' }">
       <!-- Drag Delete Zone -->
       <DragDeleteZone
         ref="deleteZoneRef"
@@ -41,6 +41,8 @@
           v-model:sublink="activeSublink"
           v-model:compact="compact"
           v-model:folderStyle="folderStyle"
+          v-model:boardStyle="boardStyle"
+          v-model:organizing="organizing"
           :page="page"
           :collections="localCollections"
           :editable="canEdit"
@@ -54,7 +56,9 @@
         <!-- Collections Grid with Draggable -->
         <draggable
           v-if="canEdit"
+          ref="collectionsGridRef"
           v-model="localCollections"
+          :disabled="!organizing || Boolean(searchQuery.trim() || activeSublink)"
           :group="{ name: 'collections', pull: true, put: ['collections'] }"
           item-key="__idx"
           handle=".collection-drag-handle"
@@ -80,6 +84,7 @@
               :collectionIndex="index"
               :page-key="page?.page_id"
               :canEdit="canEdit"
+              :organizing="canEdit && organizing"
               :searchQuery="searchQuery"
               :activeSublink="activeSublink"
               :folderStyle="folderStyle"
@@ -95,7 +100,7 @@
         </draggable>
 
         <!-- Read-only mode -->
-        <div v-else class="collections-grid">
+        <div v-else ref="collectionsGridRef" class="collections-grid">
           <LinkCollection
             v-for="(collection, index) in localCollections"
             :key="index"
@@ -174,6 +179,7 @@
 <script setup>
 import BoardHeader from '@/components/BoardHeader.vue'
 import { useBoardView } from '@/composables/useBoardView'
+import { useMasonryGrid } from '@/composables/useMasonryGrid'
 import EditPageModal from '@/components/EditPageModal.vue'
 import SaveStatus from '@/components/SaveStatus.vue'
 import { persistPageMutation, appendLinks } from '@/utils/pageMutation'
@@ -234,7 +240,10 @@ const showCollectionTransferModal = ref(false)
 const transferCollectionIndex = ref(-1)
 const transferringCollection = ref(false)
 
-const { searchQuery, activeSublink, compact, folderStyle } = useBoardView(pageId)
+const { searchQuery, activeSublink, compact, folderStyle, boardStyle } = useBoardView(pageId)
+const organizing = ref(false)
+watch(pageId, () => { organizing.value = false })
+const collectionsGridRef = ref(null)
 
 // Alert modal state
 const alertModal = ref({
@@ -282,6 +291,7 @@ const showConfirm = (message, options = {}) => {
 
 // Drag delete state
 const isDragging = ref(false)
+useMasonryGrid(collectionsGridRef, [compact, boardStyle, searchQuery, activeSublink, organizing], { paused: isDragging })
 const deleteZoneRef = ref(null)
 const dragType = ref(null) // 'collection' or 'link'
 const dragCollectionIdx = ref(null)

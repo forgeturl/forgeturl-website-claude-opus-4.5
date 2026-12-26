@@ -145,6 +145,20 @@ export default {
     noMatchingLinks: 'No hay enlaces que coincidan',
     noSublinks: 'Sin subenlaces',
     clearFilter: 'Quitar filtro',
+    allSublinks: 'Todos',
+    moreSublinks: 'Más',
+    organize: 'Organizar',
+    doneOrganizing: 'Listo',
+    viewOptions: 'Vista',
+    density: 'Densidad',
+    dragPaused: 'Orden pausado al filtrar',
+    boardStyle: 'Estilo de tablero',
+    boardStyles: {
+      borderless: 'Sin bordes',
+      card: 'Tarjetas',
+      borderlessShort: 'Lista',
+      cardShort: 'Tarjetas'
+    },
     folderStyle: 'Estilo de carpeta',
     folderStyles: {
       colorful: 'Colorido',

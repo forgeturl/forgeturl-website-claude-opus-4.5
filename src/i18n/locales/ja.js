@@ -141,6 +141,20 @@ export default {
     noMatchingLinks: '該当するリンクがありません',
     noSublinks: 'サブリンクなし',
     clearFilter: 'フィルターを解除',
+    allSublinks: 'すべて',
+    moreSublinks: 'その他',
+    organize: '整理',
+    doneOrganizing: '完了',
+    viewOptions: '表示',
+    density: '表示密度',
+    dragPaused: '絞り込み中は並び替え停止',
+    boardStyle: '表示スタイル',
+    boardStyles: {
+      borderless: 'ボーダーレス',
+      card: 'カード',
+      borderlessShort: 'リスト',
+      cardShort: 'カード'
+    },
     folderStyle: 'フォルダースタイル',
     folderStyles: {
       colorful: 'カラフル',

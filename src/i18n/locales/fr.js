@@ -148,6 +148,20 @@ export default {
     noMatchingLinks: 'Aucun lien correspondant',
     noSublinks: 'Aucun sous-lien',
     clearFilter: 'Effacer le filtre',
+    allSublinks: 'Tous',
+    moreSublinks: 'Plus',
+    organize: 'Organiser',
+    doneOrganizing: 'Terminé',
+    viewOptions: 'Affichage',
+    density: 'Densité',
+    dragPaused: 'Tri en pause pendant le filtrage',
+    boardStyle: 'Style du tableau',
+    boardStyles: {
+      borderless: 'Sans bordure',
+      card: 'Cartes',
+      borderlessShort: 'Liste',
+      cardShort: 'Cartes'
+    },
     folderStyle: 'Style de dossier',
     folderStyles: {
       colorful: 'Coloré',

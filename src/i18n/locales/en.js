@@ -188,6 +188,20 @@ export default {
     noMatchingLinks: 'No matching links found',
     noSublinks: 'No sublinks',
     clearFilter: 'Clear Filter',
+    allSublinks: 'All',
+    moreSublinks: 'More',
+    organize: 'Organize',
+    doneOrganizing: 'Done',
+    viewOptions: 'View',
+    density: 'Density',
+    dragPaused: 'Sorting paused while filtering',
+    boardStyle: 'Board style',
+    boardStyles: {
+      borderless: 'Borderless',
+      card: 'Cards',
+      borderlessShort: 'List',
+      cardShort: 'Cards'
+    },
     folderStyle: 'Folder style',
     folderStyles: {
       colorful: 'Colorful',

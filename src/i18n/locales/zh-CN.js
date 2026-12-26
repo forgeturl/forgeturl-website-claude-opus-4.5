@@ -189,6 +189,20 @@ export default {
     noMatchingLinks: '没有匹配的链接',
     noSublinks: '暂无子链接',
     clearFilter: '清除筛选',
+    allSublinks: '全部',
+    moreSublinks: '更多',
+    organize: '整理',
+    doneOrganizing: '完成',
+    viewOptions: '视图',
+    density: '布局密度',
+    dragPaused: '筛选时暂停拖拽排序',
+    boardStyle: '外观样式',
+    boardStyles: {
+      borderless: '无界清单',
+      card: '卡片分组',
+      borderlessShort: '清单',
+      cardShort: '卡片'
+    },
     folderStyle: '文件夹样式',
     folderStyles: {
       colorful: '多彩实心',
